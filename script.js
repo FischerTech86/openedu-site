@@ -1,4 +1,4 @@
- /* ============================================================================
+/* ============================================================================
    REGRA ESTRITA: NÃO ADICIONE FUNÇÕES OU TELAS EXTRAS SEM SOLICITAÇÃO.
    ESCOPO: CHUVA DE ESTUDO NO FUNDO + LOGIN, CADASTRO E RECUPERAÇÃO NA TELA
    + LINKS DO GUIA INFERIOR.
