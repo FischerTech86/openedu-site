@@ -1,124 +1,47 @@
-.app-wrapper {
-  padding-bottom: 7.5rem;
+/* --- FORÇA VISUAL ESCURO IGUAL ÀS IMAGENS (SEM BLOCOS BRANCOS) --- */
+html, body {
+  background-color: #060b19 !important;
+  color: #f8fafc !important;
 }
 
-.secao-guia {
-  max-width: 1050px;
-  margin: 2rem auto 0;
-  padding: 2rem 1.5rem 1rem;
-  border-top: 1px solid #1e293b;
-}
-
-.secao-guia h2,
-.sub-guia {
-  text-align: center;
-}
-
-.sub-guia {
-  color: #94a3b8;
-  font-size: 0.88rem;
-  margin: 0.4rem 0 1.5rem;
-}
-
-.grid-guia {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 14px;
-}
-
-.card-guia {
-  background: #0b1224;
-  border: 1px solid #1e293b;
-  border-radius: 12px;
-  padding: 1.2rem;
-}
-
-.card-guia h4 {
-  color: #60a5fa;
-  margin-bottom: 0.5rem;
-  font-size: 0.95rem;
-}
-
-.card-guia p {
-  color: #94a3b8;
-  font-size: 0.82rem;
-  line-height: 1.45;
-}
-
-.lista-links-rapidos {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 0.5rem;
-}
-
-.lista-links-rapidos button {
-  background: #131c33;
-  color: #e2e8f0;
-  border: 1px solid #1e293b;
-  padding: 8px 10px;
-  border-radius: 8px;
-  cursor: pointer;
-  text-align: left;
-  font-size: 0.82rem;
-}
-
+.app-wrapper,
+#app-principal,
+#tela-materias,
+#tela-materia-detalhe,
+#tela-criador-ia,
+#tela-agenda,
+#tela-gabaritei-box,
+#tela-configuracoes,
+#secao-guia-app,
+.container-materias,
+.tela-cheia,
+.secao-guia,
+.caixa-estudo,
+.mensagens-box,
+.card-disciplina,
+.card-guia,
+.modal-box,
+.rodape-completo-baixo,
 .rodape-lateral-esq {
-  display: none;
+  background-color: #060b19;
+  color: #f8fafc;
 }
 
-@media (min-width: 1180px) {
-  .rodape-lateral-esq {
-    position: fixed;
-    left: 16px;
-    bottom: 92px;
-    z-index: 40;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    background: #0b1224;
-    border: 1px solid #1e293b;
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 0.78rem;
-    color: #94a3b8;
-  }
-
-  .rodape-lateral-esq strong {
-    color: #f8fafc;
-  }
+.card-disciplina,
+.card-guia,
+.caixa-estudo,
+.mensagens-box,
+.modal-box,
+.rodape-lateral-esq {
+  background-color: #0b1224 !important;
+  border-color: #1e293b !important;
 }
 
-.rodape-completo-baixo {
-  max-width: 1050px;
-  margin: 2rem auto 0;
-  padding: 1.2rem 1.5rem 2rem;
-  border-top: 1px solid #1e293b;
-  text-align: center;
-  color: #94a3b8;
-  font-size: 0.8rem;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.rodape-acoes {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.rodape-acoes button {
-  background: #0f172a;
-  color: #cbd5e1;
-  border: 1px solid #1e293b;
-  padding: 6px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 0.78rem;
-}
-
-.barra-inferior-fixa {
-  flex-wrap: wrap;
+.caixa-estudo input,
+.caixa-estudo textarea,
+.envio-box input,
+.lista-links-rapidos button {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #1e293b !important;
 }
