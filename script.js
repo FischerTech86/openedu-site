@@ -73,7 +73,7 @@ function garantirEstruturaConta(conta, usuario) {
       nomeExibicao: usuario,
       arroba: `@${usuario}`,
       avatar: "",
-      foco: "ENEM / Vestibular"
+      foco: "ENEM"
     };
   }
   if (!conta.oauth) {
@@ -179,7 +179,7 @@ function carregarDadosConfiguracoes() {
   const emailAtualEl = document.getElementById("config-email-atual");
 
   if (!usuario || !contas[usuario]) {
-    if (emailAtualEl) emailAtualEl.textContent = "Nenhuma conta cadastrada neste navegador";
+    if (emailAtualEl) emailAtualEl.textContent = "Nenhuma conta ativa";
     renderizarSessoes([]);
     return;
   }
@@ -199,7 +199,7 @@ function carregarDadosConfiguracoes() {
   document.getElementById("cfg-nome-exibicao").value = conta.perfil.nomeExibicao || "";
   document.getElementById("cfg-arroba").value = conta.perfil.arroba || `@${usuario}`;
   document.getElementById("cfg-avatar-url").value = conta.perfil.avatar || "";
-  document.getElementById("cfg-foco-estudo").value = conta.perfil.foco || "ENEM / Vestibular";
+  document.getElementById("cfg-foco-estudo").value = conta.perfil.foco || "ENEM";
 
   document.getElementById("cfg-notif-login").checked = Boolean(conta.notificacoes.login);
   document.getElementById("cfg-notif-estudo").checked = Boolean(conta.notificacoes.estudo);
@@ -209,7 +209,7 @@ function alterarEmailPrincipal() {
   const usuario = getUsuarioAlvo();
   const contas = getContas();
   if (!usuario || !contas[usuario]) {
-    mostrarAviso("msg-config", "Crie ou acesse uma conta primeiro para alterar o e-mail.");
+    mostrarAviso("msg-config", "Crie ou acesse uma conta primeiro.");
     return;
   }
 
@@ -218,11 +218,11 @@ function alterarEmailPrincipal() {
   const senhaAtual = document.getElementById("cfg-senha-atual-email").value.trim();
 
   if (!novoEmail || !confirmarEmail || !senhaAtual) {
-    mostrarAviso("msg-config", "Preencha novo e-mail, confirmação do e-mail e senha atual.");
+    mostrarAviso("msg-config", "Preencha novo e-mail, confirmação e senha atual.");
     return;
   }
   if (novoEmail !== confirmarEmail) {
-    mostrarAviso("msg-config", "A confirmação do novo e-mail não coincide.");
+    mostrarAviso("msg-config", "A confirmação do e-mail não confere.");
     return;
   }
   if (contas[usuario].senha !== senhaAtual) {
@@ -236,7 +236,7 @@ function alterarEmailPrincipal() {
   document.getElementById("cfg-confirmar-email").value = "";
   document.getElementById("cfg-senha-atual-email").value = "";
   carregarDadosConfiguracoes();
-  mostrarAviso("msg-config", "E-mail principal atualizado com sucesso.");
+  mostrarAviso("msg-config", "E-mail principal atualizado.");
 }
 
 function atualizarForcaSenha() {
@@ -269,7 +269,7 @@ function alterarSenhaConta() {
   const usuario = getUsuarioAlvo();
   const contas = getContas();
   if (!usuario || !contas[usuario]) {
-    mostrarAviso("msg-config", "Crie ou acesse uma conta primeiro para alterar a senha.");
+    mostrarAviso("msg-config", "Crie ou acesse uma conta primeiro.");
     return;
   }
 
@@ -306,8 +306,8 @@ function alterarSenhaConta() {
 function atualizarBotoesOAuth(oauth) {
   const g = document.getElementById("btn-oauth-google");
   const a = document.getElementById("btn-oauth-apple");
-  if (g) g.textContent = oauth.google ? "Google: Vinculado (Desvincular)" : "Google: Desvinculado (Vincular)";
-  if (a) a.textContent = oauth.apple ? "Apple: Vinculado (Desvincular)" : "Apple: Desvinculado (Vincular)";
+  if (g) g.textContent = oauth.google ? "Google: Vinculado" : "Google: Desvinculado";
+  if (a) a.textContent = oauth.apple ? "Apple: Vinculado" : "Apple: Desvinculado";
 }
 
 function alternarOAuth(provedor) {
@@ -334,7 +334,7 @@ function salvarSeguranca2FA() {
   const metodo = document.getElementById("cfg-2fa-metodo").value;
   contas[usuario].doisFatores = metodo;
   salvarContas(contas);
-  mostrarAviso("msg-config", `2FA atualizado para: ${metodo}.`);
+  mostrarAviso("msg-config", `2FA salvo: ${metodo}.`);
 }
 
 function renderizarSessoes(sessoes) {
@@ -361,7 +361,7 @@ function sairOutrosDispositivos() {
   ];
   salvarContas(contas);
   renderizarSessoes(contas[usuario].sessoes);
-  mostrarAviso("msg-config", "Sessões de outros dispositivos encerradas.");
+  mostrarAviso("msg-config", "Outros dispositivos desconectados.");
 }
 
 function salvarPerfilEstudo() {
@@ -396,7 +396,7 @@ function salvarNotificacoes() {
   };
   contas[usuario] = conta;
   salvarContas(contas);
-  mostrarAviso("msg-config", "Preferências de notificação salvas.");
+  mostrarAviso("msg-config", "Preferências salvas.");
 }
 
 function exportarDadosLGPD() {
@@ -422,13 +422,13 @@ function excluirContaDefinitivamente() {
   const usuario = getUsuarioAlvo();
   const contas = getContas();
   if (!usuario || !contas[usuario]) {
-    mostrarAviso("msg-config", "Nenhuma conta ativa encontrada para excluir.");
+    mostrarAviso("msg-config", "Nenhuma conta ativa para excluir.");
     return;
   }
 
   const confirmacao = document.getElementById("cfg-confirmar-exclusao").value.trim();
   if (confirmacao !== "EXCLUIR") {
-    mostrarAviso("msg-config", "Digite EXCLUIR exatamente para confirmar a exclusão.");
+    mostrarAviso("msg-config", "Digite EXCLUIR exatamente para confirmar.");
     return;
   }
 
