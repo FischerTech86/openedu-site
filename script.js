@@ -1,6 +1,7 @@
-/* ============================================================================
+ /* ============================================================================
    REGRA ESTRITA: NÃO ADICIONE FUNÇÕES OU TELAS EXTRAS SEM SOLICITAÇÃO.
-   ESCOPO: CHUVA DE ESTUDO NO FUNDO + LOGIN, CADASTRO E RECUPERAÇÃO NA TELA.
+   ESCOPO: CHUVA DE ESTUDO NO FUNDO + LOGIN, CADASTRO E RECUPERAÇÃO NA TELA
+   + LINKS DO GUIA INFERIOR.
    ============================================================================ */
 
 const SIMBOLOS_ESTUDO = [
@@ -110,4 +111,21 @@ function recuperarSenha() {
   }
 
   mostrarAviso("resultado-recuperacao", `Sua senha para <strong>${usuario}</strong> é: <strong>${conta.senha}</strong>`);
+}
+
+function abrirInfoGuia(titulo, texto) {
+  const caixa = document.getElementById("caixa-info-guia");
+  const tituloEl = document.getElementById("titulo-info-guia");
+  const textoEl = document.getElementById("texto-info-guia");
+  if (!caixa || !tituloEl || !textoEl) return;
+
+  tituloEl.textContent = titulo;
+  textoEl.textContent = texto;
+  caixa.style.display = "block";
+  caixa.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function fecharInfoGuia() {
+  const caixa = document.getElementById("caixa-info-guia");
+  if (caixa) caixa.style.display = "none";
 }
