@@ -1,73 +1,157 @@
-function esconderTodasTelasApp() {
-  ["tela-materias", "tela-materia-detalhe", "tela-criador-ia", "tela-agenda", "tela-gabaritei-box", "tela-configuracoes"].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.style.display = "none";
-  });
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Inter, Arial, sans-serif;
 }
 
-function abrirTelaSecundaria(idTela) {
-  esconderTodasTelasApp();
-  const tela = document.getElementById(idTela);
-  if (tela) tela.style.display = "block";
-
-  if (idTela === "tela-agenda") renderizarAgenda();
-  if (idTela === "tela-gabaritei-box") selecionarCanalBox(canalBoxAtual);
-  if (idTela === "tela-configuracoes") carregarConfiguracoesConta();
-  if (window.lucide) lucide.createIcons();
+.auth-wrapper {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #eef2f6;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 16px 16px;
+  padding: 1rem;
 }
 
-function carregarConfiguracoesConta() {
-  const usuario = localStorage.getItem("gabaritei_user_ativo") || "";
-  const contas = JSON.parse(localStorage.getItem("gabaritei_contas") || "{}");
-  const conta = contas[usuario] || {};
-
-  const nomeEl = document.getElementById("config-usuario-nome");
-  const emailInput = document.getElementById("config-novo-email");
-  const senhaInput = document.getElementById("config-nova-senha");
-  const statusEl = document.getElementById("status-configuracao");
-
-  if (nomeEl) nomeEl.textContent = usuario || "Não identificado";
-  if (emailInput) emailInput.value = conta.email || "";
-  if (senhaInput) senhaInput.value = conta.senha || "";
-  if (statusEl) statusEl.textContent = "";
+.fundo-estudo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-function salvarConfiguracoesConta() {
-  const usuario = localStorage.getItem("gabaritei_user_ativo");
-  const statusEl = document.getElementById("status-configuracao");
-  if (!usuario) return;
+.item-caindo {
+  position: absolute;
+  top: -40px;
+  color: rgba(37, 99, 235, 0.2);
+  font-weight: 700;
+  user-select: none;
+  will-change: transform;
+  animation: cairEstudo linear infinite;
+}
 
-  const novoEmail = document.getElementById("config-novo-email").value.trim().toLowerCase();
-  const novaSenha = document.getElementById("config-nova-senha").value.trim();
-  const contas = JSON.parse(localStorage.getItem("gabaritei_contas") || "{}");
-
-  if (!contas[usuario] || !novoEmail || !novaSenha) {
-    if (statusEl) statusEl.textContent = "Preencha e-mail e senha válidos.";
-    return;
+@keyframes cairEstudo {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+    opacity: 0;
   }
-
-  contas[usuario].email = novoEmail;
-  contas[usuario].senha = novaSenha;
-  localStorage.setItem("gabaritei_contas", JSON.stringify(contas));
-  if (statusEl) statusEl.textContent = "Configurações salvas com sucesso.";
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(20deg);
+    opacity: 0;
+  }
 }
 
-function limparDadosLocaisApp() {
-  const usuario = localStorage.getItem("gabaritei_user_ativo") || "convidado";
-  localStorage.removeItem(`gabaritei_materias_ia_${usuario}`);
-  localStorage.removeItem(`gabaritei_agenda_${usuario}`);
-  voltarParaMaterias();
+.auth-card {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  width: 100%;
+  max-width: 360px;
+  padding: 2.2rem 1.8rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
 }
 
-function irParaGuiaApp() {
-  voltarParaMaterias();
-  const guia = document.getElementById("secao-guia-app");
-  if (guia) guia.scrollIntoView({ behavior: "smooth" });
+.logo-azul {
+  color: #1d4ed8;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  margin-bottom: 0.9rem;
 }
 
-function abrirDocumentoGuia(titulo, texto) {
-  abrirTelaSecundaria("tela-materia-detalhe");
-  document.getElementById("titulo-materia-atual").textContent = titulo;
-  document.querySelector(".abas-estudo").style.display = "none";
-  document.getElementById("conteudo-aba-estudo").innerHTML = `<p>${texto}</p>`;
+.badge-boas-vindas {
+  background: #e2e8f0;
+  color: #334155;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 7px;
+  border-radius: 6px;
+  margin-bottom: 1.2rem;
+}
+
+.subtitulo-auth {
+  text-align: center;
+  color: #1e293b;
+  font-size: 0.95rem;
+  margin-bottom: 1.2rem;
+}
+
+.auth-card label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+.auth-card input {
+  width: 100%;
+  background: #e2e8f0;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 12px;
+  margin-bottom: 14px;
+  color: #0f172a;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.auth-card input:focus {
+  box-shadow: 0 0 0 2px #2563eb;
+}
+
+.btn-azul {
+  background: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.btn-azul:hover {
+  background: #1e40af;
+}
+
+.link-auth {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #2563eb;
+  text-decoration: none;
+  margin-top: 12px;
+}
+
+.link-auth:hover {
+  text-decoration: underline;
+}
+
+.resultado-senha {
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+  color: #1e3a8a;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 0.82rem;
+  margin-bottom: 12px;
+  word-break: break-word;
 }
