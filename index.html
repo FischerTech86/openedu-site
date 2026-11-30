@@ -1,4 +1,175 @@
-    <!-- TELA CONFIGURAÇÕES (TELA CHEIA) -->
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabaritei</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- TELA DE LOGIN / CADASTRO / RECUPERAÇÃO -->
+  <section id="tela-auth" class="auth-wrapper">
+    <div id="fundo-estudo" class="fundo-estudo" aria-hidden="true"></div>
+
+    <div id="box-login" class="auth-card">
+      <h1 class="logo-azul">GABARITEI</h1>
+      <div class="badge-boas-vindas">Bem-vindo ao Gabaritei</div>
+
+      <label for="login-usuario">Usuário</label>
+      <input type="text" id="login-usuario" placeholder="Seu usuário">
+
+      <label for="login-senha">Senha</label>
+      <input type="password" id="login-senha" placeholder="•••">
+
+      <button type="button" class="btn-azul" onclick="fazerLogin()">Acessar o Gabaritei</button>
+      <a href="#" class="link-auth" onclick="alternarAuth('box-recuperar'); return false;">Esqueceu a senha?</a>
+      <a href="#" class="link-auth" onclick="alternarAuth('box-cadastro'); return false;">Não tem conta? Crie uma aqui</a>
+    </div>
+
+    <div id="box-cadastro" class="auth-card" style="display: none;">
+      <h1 class="logo-azul">GABARITEI</h1>
+      <h3 class="subtitulo-auth">Criar Conta</h3>
+
+      <label for="cad-usuario">Nome de Usuário</label>
+      <input type="text" id="cad-usuario" placeholder="Escolha um usuário">
+
+      <label for="cad-email">E-mail</label>
+      <input type="email" id="cad-email" placeholder="Seu e-mail">
+
+      <label for="cad-senha">Senha</label>
+      <input type="password" id="cad-senha" placeholder="Crie uma senha">
+
+      <button type="button" class="btn-azul" onclick="criarConta()">Cadastrar e Acessar</button>
+      <a href="#" class="link-auth" onclick="alternarAuth('box-login'); return false;">Já tem conta? Entrar</a>
+    </div>
+
+    <div id="box-recuperar" class="auth-card" style="display: none;">
+      <h1 class="logo-azul">GABARITEI</h1>
+      <h3 class="subtitulo-auth">Recuperar Senha</h3>
+
+      <label for="rec-usuario">Nome de Usuário</label>
+      <input type="text" id="rec-usuario" placeholder="Seu usuário">
+
+      <label for="rec-email">E-mail</label>
+      <input type="email" id="rec-email" placeholder="Seu e-mail cadastrado">
+
+      <div id="resultado-recuperacao" class="resultado-senha" style="display: none;"></div>
+
+      <button type="button" class="btn-azul" onclick="exibirSenhaNaTela()">Mostrar Minha Senha</button>
+      <a href="#" class="link-auth" onclick="alternarAuth('box-login'); return false;">Voltar para o login</a>
+    </div>
+  </section>
+
+  <!-- APP PRINCIPAL (TELA CHEIA) -->
+  <div id="app-principal" class="app-wrapper" style="display: none;">
+    <header class="topo-app">
+      <h1>Boas-vindas ao Gabaritei!</h1>
+      <p>Escolha o nível de ensino ou crie uma nova matéria/curso com IA</p>
+
+      <div class="seletor-niveis">
+        <button type="button" class="btn-nivel ativo" data-nivel="fund1" onclick="selecionarNivel('fund1', this)">
+          <strong>1º ao 5º Ano</strong>
+          <span>FUNDAMENTAL I</span>
+        </button>
+        <button type="button" class="btn-nivel" data-nivel="fund2" onclick="selecionarNivel('fund2', this)">
+          <strong>6º ao 9º Ano</strong>
+          <span>FUNDAMENTAL II</span>
+        </button>
+        <button type="button" class="btn-nivel" data-nivel="medio" onclick="selecionarNivel('medio', this)">
+          <strong>1º ao 3º Ano</strong>
+          <span>ENSINO MÉDIO</span>
+        </button>
+        <button type="button" class="btn-nivel" data-nivel="superior" onclick="selecionarNivel('superior', this)">
+          <strong>Ensino Superior</strong>
+          <span>GRADUAÇÃO</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TELA 1: GRADE DE MATÉRIAS -->
+    <main id="tela-materias" class="container-materias">
+      <div id="grade-conteudos"></div>
+      <div id="lista-materias-ia"></div>
+
+      <div class="area-sair">
+        <button type="button" class="btn-sair-branco" onclick="sair()">Sair do Sistema</button>
+      </div>
+    </main>
+
+    <!-- TELA 2: DETALHE DA MATÉRIA (EXPLICAÇÕES / PERGUNTAS / PROVAS) -->
+    <section id="tela-materia-detalhe" class="tela-cheia" style="display: none;">
+      <div class="barra-topo-voltar">
+        <button type="button" class="btn-voltar" onclick="voltarParaMaterias()">← Voltar</button>
+        <h2 id="titulo-materia-atual">Matéria</h2>
+      </div>
+
+      <div class="abas-estudo">
+        <button type="button" onclick="trocarAbaEstudo('explicacoes')">Explicações</button>
+        <button type="button" onclick="trocarAbaEstudo('perguntas')">Perguntas</button>
+        <button type="button" onclick="trocarAbaEstudo('provas')">Provas</button>
+      </div>
+
+      <div id="conteudo-aba-estudo" class="caixa-estudo"></div>
+    </section>
+
+    <!-- TELA 3: CRIADOR DE MATÉRIA OU CURSO COM IA -->
+    <section id="tela-criador-ia" class="tela-cheia" style="display: none;">
+      <div class="barra-topo-voltar">
+        <button type="button" class="btn-voltar" onclick="voltarParaMaterias()">← Voltar</button>
+        <h2>Criar Matéria ou Curso com IA</h2>
+      </div>
+
+      <div class="caixa-estudo">
+        <label for="ia-nome-tema">Nome da Matéria, Curso ou Tema Livre</label>
+        <input type="text" id="ia-nome-tema" placeholder="Ex: Robótica com Arduino, Cálculo I, História do Brasil...">
+
+        <label for="ia-topicos">Tópicos principais (separados por vírgula)</label>
+        <input type="text" id="ia-topicos" placeholder="Ex: Sensores, Lógica, Circuitos, Projetos">
+
+        <button type="button" class="btn-azul" onclick="salvarMateriaCriadaIA()">Salvar no Meu Painel</button>
+      </div>
+    </section>
+
+    <!-- TELA 4: AGENDA -->
+    <section id="tela-agenda" class="tela-cheia" style="display: none;">
+      <div class="barra-topo-voltar">
+        <button type="button" class="btn-voltar" onclick="voltarParaMaterias()">← Voltar</button>
+        <h2>Agenda de Estudos</h2>
+      </div>
+
+      <div class="caixa-estudo">
+        <input type="text" id="agenda-tarefa" placeholder="Nova meta ou revisão...">
+        <input type="datetime-local" id="agenda-data">
+        <button type="button" class="btn-azul" onclick="adicionarTarefaAgenda()">Adicionar na Agenda</button>
+        <ul id="lista-agenda" class="lista-itens"></ul>
+      </div>
+    </section>
+
+    <!-- TELA 5: GABARITEI BOX -->
+    <section id="tela-gabaritei-box" class="tela-cheia" style="display: none;">
+      <div class="barra-topo-voltar">
+        <button type="button" class="btn-voltar" onclick="voltarParaMaterias()">← Voltar</button>
+        <h2>Gabaritei Box</h2>
+      </div>
+
+      <div class="canais-box">
+        <button type="button" onclick="selecionarCanalBox('geral')"># Geral</button>
+        <button type="button" onclick="selecionarCanalBox('duvidas')"># Dúvidas</button>
+        <button type="button" onclick="selecionarCanalBox('robotica')"># Robótica & Exatas</button>
+        <button type="button" onclick="selecionarCanalBox('feedback')"># Feedback</button>
+      </div>
+
+      <div id="mensagens-box" class="mensagens-box"></div>
+
+      <div class="envio-box">
+        <input type="text" id="input-mensagem-box" placeholder="Digite sua mensagem..." onkeydown="enviarComEnterBox(event)">
+        <button type="button" class="btn-azul" onclick="enviarMensagemBox()">Enviar</button>
+      </div>
+    </section>
+
+    <!-- TELA 6: CONFIGURAÇÕES -->
     <section id="tela-configuracoes" class="tela-cheia" style="display: none;">
       <div class="barra-topo-voltar">
         <button type="button" class="btn-voltar" onclick="voltarParaMaterias()">← Voltar</button>
@@ -62,6 +233,7 @@
         </div>
       </div>
     </section>
+
     <aside class="rodape-lateral-esq">
       <strong>Gabaritei</strong>
       <span>FichTeck • Estudos</span>
@@ -82,3 +254,8 @@
       <button type="button" onclick="abrirTelaSecundaria('tela-gabaritei-box')">Gabaritei Box</button>
       <button type="button" onclick="abrirTelaSecundaria('tela-configuracoes')">Configurações</button>
     </nav>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
