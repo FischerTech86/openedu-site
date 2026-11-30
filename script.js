@@ -1,169 +1,113 @@
 /* ============================================================================
-   REGRA ESTRITA: NÃO ALTERE A ESTRUTURA VISUAL DO CARD BRANCO NEM ADICIONE
-   ELEMENTOS NÃO SOLICITADOS. APENAS FUNDO ESCURO PONTILHADO + CHUVA DE ESTUDO.
+   REGRA ESTRITA: NÃO ADICIONE FUNÇÕES OU TELAS EXTRAS SEM SOLICITAÇÃO.
+   ESCOPO: CHUVA DE ESTUDO NO FUNDO + LOGIN, CADASTRO E RECUPERAÇÃO NA TELA.
    ============================================================================ */
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: "Segoe UI", Inter, Arial, sans-serif;
-}
+const SIMBOLOS_ESTUDO = [
+  "A", "B", "C", "D", "E", "F", "G", "H", "M", "N", "P", "Q", "S", "X", "Y", "Z",
+  "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
+  "+", "−", "×", "÷", "=", "π", "∑", "√", "Δ", "∞", "α", "β", "H₂O", "E=mc²"
+];
 
-.auth-wrapper {
-  position: relative;
-  overflow: hidden;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #060b19;
-  background-image: radial-gradient(#1e293b 1.25px, transparent 1.25px);
-  background-size: 16px 16px;
-  padding: 1.25rem;
-}
+document.addEventListener("DOMContentLoaded", () => {
+  criarChuvaEstudo();
+});
 
-.fundo-estudo {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
+function criarChuvaEstudo() {
+  const container = document.getElementById("fundo-estudo");
+  if (!container) return;
+  container.innerHTML = "";
 
-.item-caindo {
-  position: absolute;
-  top: -40px;
-  color: rgba(96, 165, 250, 0.24);
-  font-weight: 700;
-  user-select: none;
-  will-change: transform;
-  animation: cairEstudo linear infinite;
-}
-
-@keyframes cairEstudo {
-  0% {
-    transform: translateY(-40px) rotate(0deg);
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  88% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(105vh) rotate(22deg);
-    opacity: 0;
+  const total = 26;
+  for (let i = 0; i < total; i++) {
+    const item = document.createElement("span");
+    item.className = "item-caindo";
+    item.textContent = SIMBOLOS_ESTUDO[i % SIMBOLOS_ESTUDO.length];
+    item.style.left = `${Math.round((i / total) * 100)}%`;
+    item.style.animationDuration = `${8 + (i % 6) * 1.5}s`;
+    item.style.animationDelay = `${-((i % 8) * 1.3)}s`;
+    item.style.fontSize = `${15 + (i % 4) * 5}px`;
+    container.appendChild(item);
   }
 }
 
-.auth-card {
-  position: relative;
-  z-index: 1;
-  background: #ffffff;
-  width: 100%;
-  max-width: 360px;
-  padding: 2.2rem 1.8rem;
-  border-radius: 16px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-  display: flex;
-  flex-direction: column;
+function mostrarAviso(idElemento, texto) {
+  const el = document.getElementById(idElemento);
+  if (!el) return;
+  el.style.display = "block";
+  el.innerHTML = texto;
 }
 
-.logo-azul {
-  color: #1d4ed8;
-  text-align: center;
-  font-size: 1.55rem;
-  font-weight: 800;
-  letter-spacing: 0.4px;
-  margin-bottom: 0.9rem;
+function alternarAuth(idBox) {
+  ["box-login", "box-cadastro", "box-recuperar"].forEach(id => {
+    const box = document.getElementById(id);
+    if (box) box.style.display = id === idBox ? "flex" : "none";
+  });
+
+  ["msg-login", "msg-cadastro", "resultado-recuperacao"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.display = "none";
+      el.textContent = "";
+    }
+  });
 }
 
-.badge-boas-vindas {
-  background: #e6ecf5;
-  color: #334155;
-  text-align: center;
-  font-size: 0.78rem;
-  font-weight: 500;
-  padding: 7px 10px;
-  border-radius: 6px;
-  margin-bottom: 1.25rem;
+function criarConta() {
+  const usuario = document.getElementById("cad-usuario").value.trim().toLowerCase();
+  const email = document.getElementById("cad-email").value.trim().toLowerCase();
+  const senha = document.getElementById("cad-senha").value.trim();
+
+  if (!usuario || !email || !senha) {
+    mostrarAviso("msg-cadastro", "Preencha nome de usuário, e-mail e senha.");
+    return;
+  }
+
+  const contas = JSON.parse(localStorage.getItem("gabaritei_contas") || "{}");
+  if (contas[usuario]) {
+    mostrarAviso("msg-cadastro", "Este nome de usuário já está cadastrado.");
+    return;
+  }
+
+  contas[usuario] = { email, senha };
+  localStorage.setItem("gabaritei_contas", JSON.stringify(contas));
+  localStorage.setItem("gabaritei_user_ativo", usuario);
+  mostrarAviso("msg-cadastro", `Conta <strong>${usuario}</strong> criada com sucesso!`);
 }
 
-.subtitulo-auth {
-  text-align: center;
-  color: #1e293b;
-  font-size: 0.92rem;
-  font-weight: 700;
-  margin-bottom: 1.25rem;
+function fazerLogin() {
+  const usuario = document.getElementById("login-usuario").value.trim().toLowerCase();
+  const senha = document.getElementById("login-senha").value.trim();
+  const contas = JSON.parse(localStorage.getItem("gabaritei_contas") || "{}");
+
+  if (!usuario || !senha) {
+    mostrarAviso("msg-login", "Digite seu usuário e senha.");
+    return;
+  }
+
+  if (contas[usuario] && contas[usuario].senha === senha) {
+    localStorage.setItem("gabaritei_user_ativo", usuario);
+    mostrarAviso("msg-login", `Bem-vindo, <strong>${usuario}</strong>! Login confirmado.`);
+  } else {
+    mostrarAviso("msg-login", "Usuário ou senha incorretos.");
+  }
 }
 
-.auth-card label {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: #475569;
-  margin-bottom: 5px;
-}
+function recuperarSenha() {
+  const usuario = document.getElementById("rec-usuario").value.trim().toLowerCase();
+  const email = document.getElementById("rec-email").value.trim().toLowerCase();
+  const contas = JSON.parse(localStorage.getItem("gabaritei_contas") || "{}");
 
-.auth-card input {
-  width: 100%;
-  background: #e6ecf5;
-  border: none;
-  border-radius: 8px;
-  padding: 11px 12px;
-  margin-bottom: 14px;
-  color: #0f172a;
-  font-size: 0.88rem;
-  outline: none;
-}
+  if (!usuario || !email) {
+    mostrarAviso("resultado-recuperacao", "Informe o nome de usuário e o e-mail cadastrado.");
+    return;
+  }
 
-.auth-card input::placeholder {
-  color: #64748b;
-}
+  const conta = contas[usuario];
+  if (!conta || conta.email !== email) {
+    mostrarAviso("resultado-recuperacao", "Usuário ou e-mail não encontrados.");
+    return;
+  }
 
-.auth-card input:focus {
-  box-shadow: 0 0 0 2px #2563eb;
-}
-
-.btn-azul {
-  background: #1d4ed8;
-  color: #ffffff;
-  border: none;
-  border-radius: 999px;
-  padding: 11px 14px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 2px;
-}
-
-.btn-azul:hover {
-  background: #1e40af;
-}
-
-.link-auth {
-  text-align: center;
-  font-size: 0.76rem;
-  color: #2563eb;
-  text-decoration: none;
-  margin-top: 12px;
-}
-
-.link-auth:hover {
-  text-decoration: underline;
-}
-
-.resultado-senha,
-.aviso-auth {
-  background: #eff6ff;
-  border: 1px solid #93c5fd;
-  color: #1e3a8a;
-  border-radius: 8px;
-  padding: 10px;
-  font-size: 0.8rem;
-  margin-bottom: 12px;
-  word-break: break-word;
-  text-align: center;
+  mostrarAviso("resultado-recuperacao", `Sua senha para <strong>${usuario}</strong> é: <strong>${conta.senha}</strong>`);
 }
