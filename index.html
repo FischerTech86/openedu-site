@@ -70,30 +70,29 @@
       <a href="#" class="link-auth" onclick="alternarAuth('box-login'); return false;">Voltar para o login</a>
     </section>
 
-    <!-- PAINEL COMPLETO DE CONFIGURAÇÕES -->
+    <!-- PAINEL DE CONFIGURAÇÕES -->
     <section id="box-configuracoes" class="config-panel" style="display: none;">
       <div class="config-topo">
-        <h2>⚙️ Configurações da Conta</h2>
+        <h2>⚙️ Configurações</h2>
         <button type="button" class="btn-fechar-config" onclick="fecharConfiguracoes()">Voltar</button>
       </div>
 
       <div id="msg-config" class="aviso-config" style="display: none;"></div>
 
-      <!-- 1. CREDENCIAIS E ACESSO -->
       <div class="config-bloco">
         <h3>1. Credenciais e Acesso</h3>
-        <p class="config-sub">E-mail principal atual: <strong id="config-email-atual">Nenhum e-mail salvo</strong></p>
+        <p class="config-sub">E-mail principal atual: <strong id="config-email-atual">Nenhuma conta ativa</strong></p>
 
         <label for="cfg-novo-email">Novo e-mail principal</label>
-        <input type="email" id="cfg-novo-email" placeholder="Digite o novo e-mail">
+        <input type="email" id="cfg-novo-email" placeholder="Novo e-mail">
 
         <label for="cfg-confirmar-email">Confirmar novo e-mail</label>
-        <input type="email" id="cfg-confirmar-email" placeholder="Repita o novo e-mail">
+        <input type="email" id="cfg-confirmar-email" placeholder="Confirmar novo e-mail">
 
-        <label for="cfg-senha-atual-email">Senha atual (para alterar e-mail)</label>
-        <input type="password" id="cfg-senha-atual-email" placeholder="Sua senha atual">
+        <label for="cfg-senha-atual-email">Senha atual</label>
+        <input type="password" id="cfg-senha-atual-email" placeholder="Digite sua senha atual">
 
-        <button type="button" class="btn-config-acao" onclick="alterarEmailPrincipal()">Atualizar E-mail</button>
+        <button type="button" class="btn-config-acao" onclick="alterarEmailPrincipal()">Salvar Novo E-mail</button>
 
         <hr class="config-divisor">
 
@@ -109,9 +108,9 @@
         <span id="texto-forca-senha" class="texto-forca-senha">Força da senha: --</span>
 
         <label for="cfg-confirmar-senha">Confirmar nova senha</label>
-        <input type="password" id="cfg-confirmar-senha" placeholder="Confirme a nova senha">
+        <input type="password" id="cfg-confirmar-senha" placeholder="Confirmar nova senha">
 
-        <button type="button" class="btn-config-acao" onclick="alterarSenhaConta()">Salvar Nova Senha</button>
+        <button type="button" class="btn-config-acao" onclick="alterarSenhaConta()">Alterar Senha</button>
 
         <hr class="config-divisor">
 
@@ -122,49 +121,45 @@
         </div>
       </div>
 
-      <!-- 2. SEGURANÇA DA CONTA -->
       <div class="config-bloco">
         <h3>2. Segurança da Conta</h3>
 
         <label for="cfg-2fa-metodo">Autenticação em Dois Fatores (2FA)</label>
         <select id="cfg-2fa-metodo" onchange="salvarSeguranca2FA()">
           <option value="desativado">Desativado</option>
-          <option value="app">Aplicativo autenticador (TOTP)</option>
+          <option value="app">Aplicativo autenticador</option>
           <option value="email">Código por e-mail</option>
         </select>
 
-        <p class="config-sub" style="margin-top: 12px;">Sessões Ativas:</p>
+        <p class="config-sub" style="margin-top: 10px;">Sessões Ativas:</p>
         <ul id="lista-sessoes-ativas" class="lista-sessoes"></ul>
 
-        <button type="button" class="btn-config-secundario" onclick="sairOutrosDispositivos()">Sair de todos os outros dispositivos</button>
+        <button type="button" class="btn-config-secundario" onclick="sairOutrosDispositivos()">Sair de todos os dispositivos</button>
       </div>
 
-      <!-- 3. DADOS DO PERFIL DE ESTUDO -->
       <div class="config-bloco">
         <h3>3. Dados do Perfil de Estudo</h3>
 
         <label for="cfg-nome-exibicao">Nome de exibição</label>
-        <input type="text" id="cfg-nome-exibicao" placeholder="Ex: Lucas Silva">
+        <input type="text" id="cfg-nome-exibicao" placeholder="Seu nome de exibição">
 
         <label for="cfg-arroba">Nome de usuário (@usuario)</label>
-        <input type="text" id="cfg-arroba" placeholder="@estudante">
+        <input type="text" id="cfg-arroba" placeholder="@usuario">
 
-        <label for="cfg-avatar-url">Foto de avatar (URL ou arquivo)</label>
-        <input type="text" id="cfg-avatar-url" placeholder="Ex: ./avatar.png ou https://...">
+        <label for="cfg-avatar-url">Foto de avatar (URL)</label>
+        <input type="text" id="cfg-avatar-url" placeholder="./avatar.png ou URL">
 
-        <label for="cfg-foco-estudo">Objetivo ou Nível de Estudo</label>
+        <label for="cfg-foco-estudo">Objetivo ou Nível</label>
         <select id="cfg-foco-estudo">
-          <option value="ENEM / Vestibular">ENEM / Vestibular</option>
+          <option value="ENEM">ENEM</option>
           <option value="Concursos">Concursos</option>
           <option value="Programação">Programação</option>
           <option value="Idiomas">Idiomas</option>
-          <option value="Ensino Escolar">Ensino Escolar</option>
         </select>
 
-        <button type="button" class="btn-config-acao" onclick="salvarPerfilEstudo()">Salvar Perfil de Estudo</button>
+        <button type="button" class="btn-config-acao" onclick="salvarPerfilEstudo()">Salvar Perfil</button>
       </div>
 
-      <!-- 4. PRIVACIDADE E GERENCIAMENTO DA CONTA -->
       <div class="config-bloco">
         <h3>4. Privacidade e Gerenciamento da Conta</h3>
 
@@ -175,14 +170,12 @@
 
         <label class="toggle-linha">
           <input type="checkbox" id="cfg-notif-estudo" onchange="salvarNotificacoes()">
-          <span>Lembretes de estudo e revisões por e-mail</span>
+          <span>Lembretes de estudo por e-mail</span>
         </label>
 
         <div class="zona-perigo">
           <h4>Zona de Perigo</h4>
-          <p class="config-sub">Exporte seus dados salvos (LGPD) ou exclua a conta com confirmação dupla.</p>
-
-          <button type="button" class="btn-config-secundario" onclick="exportarDadosLGPD()">Exportar meus dados (JSON)</button>
+          <button type="button" class="btn-config-secundario" onclick="exportarDadosLGPD()">Exportar dados (LGPD)</button>
 
           <div class="exclusao-dupla">
             <label for="cfg-confirmar-exclusao">Digite <strong>EXCLUIR</strong> para confirmar:</label>
