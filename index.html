@@ -9,10 +9,10 @@
 <body>
 
   <main class="auth-wrapper">
-    <!-- LOGIN -->
+    <div id="fundo-estudo" class="fundo-estudo" aria-hidden="true"></div>
+
+    <!-- CARD LOGIN -->
     <section id="box-login" class="auth-card">
-      <!-- Se quiser usar uma imagem de logo, descomente a linha abaixo e coloque logo.png no GitHub -->
-      <!-- <img src="./logo.png" alt="Logo Gabaritei" class="logo-imagem"> -->
       <h1 class="logo-azul">GABARITEI</h1>
       <div class="badge-boas-vindas">Bem-vindo ao Gabaritei</div>
 
@@ -22,12 +22,14 @@
       <label for="login-senha">Senha</label>
       <input type="password" id="login-senha" placeholder="•••">
 
+      <div id="msg-login" class="aviso-auth" style="display: none;"></div>
+
       <button type="button" class="btn-azul" onclick="fazerLogin()">Acessar o Gabaritei</button>
       <a href="#" class="link-auth" onclick="alternarAuth('box-recuperar'); return false;">Esqueceu a senha?</a>
       <a href="#" class="link-auth" onclick="alternarAuth('box-cadastro'); return false;">Você não tem outra conta? Crie uma aqui</a>
     </section>
 
-    <!-- CRIAR CONTA -->
+    <!-- CARD CRIAR CONTA -->
     <section id="box-cadastro" class="auth-card" style="display: none;">
       <h1 class="logo-azul">GABARITEI</h1>
       <h3 class="subtitulo-auth">Criar Conta</h3>
@@ -41,11 +43,13 @@
       <label for="cad-senha">Senha</label>
       <input type="password" id="cad-senha" placeholder="Crie uma senha">
 
+      <div id="msg-cadastro" class="aviso-auth" style="display: none;"></div>
+
       <button type="button" class="btn-azul" onclick="criarConta()">Cadastrar e Acessar</button>
       <a href="#" class="link-auth" onclick="alternarAuth('box-login'); return false;">Já tem uma conta? Acesse aqui</a>
     </section>
 
-    <!-- RECUPERAR SENHA -->
+    <!-- CARD RECUPERAR SENHA -->
     <section id="box-recuperar" class="auth-card" style="display: none;">
       <h1 class="logo-azul">GABARITEI</h1>
       <h3 class="subtitulo-auth">Recuperar Senha</h3>
