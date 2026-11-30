@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gabaritei — Login</title>
+  <title>Gabaritei</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
-  <section id="tela-auth" class="auth-wrapper">
-    <div id="fundo-estudo" class="fundo-estudo" aria-hidden="true"></div>
-
+  <main class="auth-wrapper">
     <!-- LOGIN -->
-    <div id="box-login" class="auth-card">
+    <section id="box-login" class="auth-card">
+      <!-- Se quiser usar uma imagem de logo, descomente a linha abaixo e coloque logo.png no GitHub -->
+      <!-- <img src="./logo.png" alt="Logo Gabaritei" class="logo-imagem"> -->
       <h1 class="logo-azul">GABARITEI</h1>
       <div class="badge-boas-vindas">Bem-vindo ao Gabaritei</div>
 
@@ -25,10 +25,10 @@
       <button type="button" class="btn-azul" onclick="fazerLogin()">Acessar o Gabaritei</button>
       <a href="#" class="link-auth" onclick="alternarAuth('box-recuperar'); return false;">Esqueceu a senha?</a>
       <a href="#" class="link-auth" onclick="alternarAuth('box-cadastro'); return false;">Você não tem outra conta? Crie uma aqui</a>
-    </div>
+    </section>
 
     <!-- CRIAR CONTA -->
-    <div id="box-cadastro" class="auth-card" style="display: none;">
+    <section id="box-cadastro" class="auth-card" style="display: none;">
       <h1 class="logo-azul">GABARITEI</h1>
       <h3 class="subtitulo-auth">Criar Conta</h3>
 
@@ -43,10 +43,10 @@
 
       <button type="button" class="btn-azul" onclick="criarConta()">Cadastrar e Acessar</button>
       <a href="#" class="link-auth" onclick="alternarAuth('box-login'); return false;">Já tem uma conta? Acesse aqui</a>
-    </div>
+    </section>
 
     <!-- RECUPERAR SENHA -->
-    <div id="box-recuperar" class="auth-card" style="display: none;">
+    <section id="box-recuperar" class="auth-card" style="display: none;">
       <h1 class="logo-azul">GABARITEI</h1>
       <h3 class="subtitulo-auth">Recuperar Senha</h3>
 
@@ -60,8 +60,8 @@
 
       <button type="button" class="btn-azul" onclick="recuperarSenha()">Recuperar Minha Senha</button>
       <a href="#" class="link-auth" onclick="alternarAuth('box-login'); return false;">Voltar para o login</a>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <script src="./script.js"></script>
 </body>
