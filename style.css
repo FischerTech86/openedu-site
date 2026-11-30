@@ -1,47 +1,103 @@
-/* --- FORÇA VISUAL ESCURO IGUAL ÀS IMAGENS (SEM BLOCOS BRANCOS) --- */
-html, body {
-  background-color: #060b19 !important;
-  color: #f8fafc !important;
+const SIMBOLOS_ESTUDO = [
+  "A", "B", "C", "D", "E", "F", "G", "H", "M", "N", "P", "Q", "S", "X", "Y", "Z",
+  "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
+  "+", "−", "×", "÷", "=", "π", "∑", "√", "Δ", "∞", "α", "β"
+];
+
+document.addEventListener("DOMContentLoaded", () => {
+  criarChuvaEstudo();
+});
+
+function criarChuvaEstudo() {
+  const container = document.getElementById("fundo-estudo");
+  if (!container) return;
+  container.innerHTML = "";
+
+  const total = 24;
+  for (let i = 0; i < total; i++) {
+    const item = document.createElement("span");
+    item.className = "item-caindo";
+    item.textContent = SIMBOLOS_ESTUDO[i % SIMBOLOS_ESTUDO.length];
+    item.style.left = `${Math.round((i / total) * 100)}%`;
+    item.style.animationDuration = `${8 + (i % 6) * 1.6}s`;
+    item.style.animationDelay = `${-((i % 8) * 1.4)}s`;
+    item.style.fontSize = `${16 + (i % 4) * 5}px`;
+    container.appendChild(item);
+  }
 }
 
-.app-wrapper,
-#app-principal,
-#tela-materias,
-#tela-materia-detalhe,
-#tela-criador-ia,
-#tela-agenda,
-#tela-gabaritei-box,
-#tela-configuracoes,
-#secao-guia-app,
-.container-materias,
-.tela-cheia,
-.secao-guia,
-.caixa-estudo,
-.mensagens-box,
-.card-disciplina,
-.card-guia,
-.modal-box,
-.rodape-completo-baixo,
-.rodape-lateral-esq {
-  background-color: #060b19;
-  color: #f8fafc;
+function alternarAuth(idBox) {
+  ["box-login", "box-cadastro", "box-recuperar"].forEach(id => {
+    const box = document.getElementById(id);
+    if (box) box.style.display = id === idBox ? "flex" : "none";
+  });
+
+  const res = document.getElementById("resultado-recuperacao");
+  if (res) {
+    res.style.display = "none";
+    res.textContent = "";
+  }
 }
 
-.card-disciplina,
-.card-guia,
-.caixa-estudo,
-.mensagens-box,
-.modal-box,
-.rodape-lateral-esq {
-  background-color: #0b1224 !important;
-  border-color: #1e293b !important;
+function criarConta() {
+  const usuario = document.getElementById("cad-usuario").value.trim().toLowerCase();
+  const email = document.getElementById("cad-email").value.trim().toLowerCase();
+  const senha = document.getElementById("cad-senha").value.trim();
+
+  if (!usuario || !email || !senha) {
+    alert("Preencha nome de usuário, e-mail e senha.");
+    return;
+  }
+
+  const contas = JSON.parse(localStorage.getItem("gabaritei_contas") || "{}");
+  if (contas[usuario]) {
+    alert("Este nome de usuário já existe.");
+    return;
+  }
+
+  contas[usuario] = { email, senha };
+  localStorage.setItem("gabaritei_contas", JSON.stringify(contas));
+  localStorage.setItem("gabaritei_user_ativo", usuario);
+  alert(`Conta criada para "${usuario}"!`);
 }
 
-.caixa-estudo input,
-.caixa-estudo textarea,
-.envio-box input,
-.lista-links-rapidos button {
-  background-color: #0f172a !important;
-  color: #f8fafc !important;
-  border-color: #1e293b !important;
+function fazerLogin() {
+  const usuario = document.getElementById("login-usuario").value.trim().toLowerCase();
+  const senha = document.getElementById("login-senha").value.trim();
+  const contas = JSON.parse(localStorage.getItem("gabaritei_contas") || "{}");
+
+  if (!usuario || !senha) {
+    alert("Digite seu usuário e senha.");
+    return;
+  }
+
+  if (contas[usuario] && contas[usuario].senha === senha) {
+    localStorage.setItem("gabaritei_user_ativo", usuario);
+    alert(`Login realizado como "${usuario}".`);
+  } else {
+    alert("Usuário ou senha incorretos.");
+  }
+}
+
+function recuperarSenha() {
+  const usuario = document.getElementById("rec-usuario").value.trim().toLowerCase();
+  const email = document.getElementById("rec-email").value.trim().toLowerCase();
+  const res = document.getElementById("resultado-recuperacao");
+  const contas = JSON.parse(localStorage.getItem("gabaritei_contas") || "{}");
+
+  if (!usuario || !email) {
+    alert("Informe o nome de usuário e o e-mail cadastrado.");
+    return;
+  }
+
+  const conta = contas[usuario];
+  if (!conta || conta.email !== email) {
+    alert("Usuário ou e-mail não encontrados.");
+    return;
+  }
+
+  if (res) {
+    res.style.display = "block";
+    res.innerHTML = `Sua senha para <strong>${usuario}</strong> é: <strong>${conta.senha}</strong>`;
+  }
 }
