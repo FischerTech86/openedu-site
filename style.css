@@ -450,7 +450,7 @@ body {
   background-color: #e2e8f0;
 }
 
-/* TELA CHEIA: ESTÚDIO IA */
+/* TELA CHEIA: ESTÚDIO IA / NOVO BLOCO OU TEMA */
 .tela-cheia-ia {
   position: fixed;
   inset: 0;
@@ -462,27 +462,27 @@ body {
   padding: 4.5rem 1.5rem 2.5rem;
 }
 
-.tela-cheia-topo {
+.tela-cheia-topo-centro {
   max-width: 1120px;
   margin: 0 auto 1.75rem;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding-bottom: 1rem;
+  text-align: center;
+  gap: 6px;
+  padding-bottom: 1.15rem;
   border-bottom: 1px solid #1e293b;
 }
 
-.tela-cheia-topo h2 {
-  font-size: 1.4rem;
+.tela-cheia-topo-centro h2 {
+  font-size: 1.45rem;
   color: #ffffff;
 }
 
-.tela-cheia-topo p {
-  font-size: 0.85rem;
+.tela-cheia-topo-centro p {
+  font-size: 0.86rem;
   color: #93c5fd;
-  margin-top: 2px;
+  margin-bottom: 4px;
 }
 
 .btn-voltar-cheia {
@@ -490,8 +490,8 @@ body {
   color: #f8fafc;
   border: 1px solid #334155;
   border-radius: 8px;
-  padding: 9px 14px;
-  font-size: 0.84rem;
+  padding: 8px 16px;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -506,6 +506,7 @@ body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 
 @media (max-width: 860px) {
@@ -514,11 +515,23 @@ body {
   }
 }
 
+.ia-coluna-form,
+.ia-coluna-resultado {
+  display: flex;
+}
+
 .ia-bloco-card {
   background-color: #0b1224;
   border: 1px solid #1e293b;
   border-radius: 14px;
   padding: 1.4rem;
+}
+
+.ia-bloco-uniforme {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .ia-bloco-card h3 {
@@ -535,8 +548,7 @@ body {
   margin-bottom: 6px;
 }
 
-.ia-bloco-card input[type="text"],
-.ia-bloco-card input[type="file"] {
+.ia-bloco-card input[type="text"] {
   width: 100%;
   background-color: #070d1b;
   color: #f8fafc;
@@ -547,34 +559,105 @@ body {
   margin-bottom: 1rem;
 }
 
-.ia-preview-wrap {
+.ia-upload-linha {
   margin-bottom: 1rem;
-  background-color: #070d1b;
-  border: 1px solid #1e293b;
-  border-radius: 10px;
-  padding: 10px;
-  text-align: center;
 }
 
-.ia-preview-wrap img {
-  max-width: 100%;
-  max-height: 200px;
-  border-radius: 8px;
+.btn-selecione-imagem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: #070d1b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 0 !important;
+}
+
+.btn-selecione-imagem:hover {
+  border-color: #3b82f6;
+  background-color: #0e1830;
+}
+
+.ia-preview-quadrado-wrap {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ia-quadrado-imagem {
+  width: 92px;
+  height: 92px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background-color: #070d1b;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ia-quadrado-imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  margin: 0 auto 8px;
 }
 
 .btn-remover-img {
   background-color: #1e293b;
   color: #f8fafc;
   border: none;
-  border-radius: 6px;
-  padding: 5px 10px;
+  border-radius: 7px;
+  padding: 6px 10px;
   font-size: 0.76rem;
   cursor: pointer;
 }
 
+.ia-opcoes-modo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+
+.ia-radio-card {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 10px;
+  background-color: #070d1b;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 11px 12px;
+  cursor: pointer;
+  margin-bottom: 0 !important;
+}
+
+.ia-radio-card input[type="radio"] {
+  margin-top: 3px;
+}
+
+.ia-radio-card strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #f8fafc;
+}
+
+.ia-radio-card span {
+  display: block;
+  font-size: 0.76rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
 .ia-acoes-botoes {
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -610,11 +693,15 @@ body {
   background-color: #1d4ed8;
 }
 
+.ia-previa-preenchida {
+  flex: 1;
+}
+
 .ia-resultado-vazio {
   background-color: #070d1b;
   border: 1px dashed #1e293b;
   border-radius: 10px;
-  padding: 1.1rem;
+  padding: 1.15rem;
   color: #94a3b8;
   font-size: 0.84rem;
   line-height: 1.6;
@@ -624,10 +711,10 @@ body {
   background-color: #070d1b;
   border: 1px solid #1e293b;
   border-radius: 10px;
-  padding: 1.1rem;
+  padding: 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .ia-card-gerado h4 {
