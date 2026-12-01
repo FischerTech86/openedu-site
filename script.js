@@ -312,7 +312,7 @@ function renderizarDisciplinas(nivel) {
     .join("");
 
   const blocoAdicionar = `
-    <button type="button" class="card-materia card-adicionar-bloco" onclick="abrirOverlayCriarOpcoes()">
+    <button type="button" class="card-materia card-adicionar-bloco" onclick="abrirConstrutorIA('bloco_completo')">
       <span class="card-materia-icone">➕</span>
       <span>Adicionar Matéria ou Curso</span>
     </button>
@@ -321,17 +321,7 @@ function renderizarDisciplinas(nivel) {
   grid.innerHTML = cardsHtml + blocoAdicionar;
 }
 
-function abrirOverlayCriarOpcoes() {
-  document.getElementById("overlay-criar-opcoes").style.display = "flex";
-}
-
-function fecharOverlayCriarOpcoes() {
-  document.getElementById("overlay-criar-opcoes").style.display = "none";
-}
-
 function abrirConstrutorIA(modoPadrao) {
-  fecharOverlayCriarOpcoes();
-
   const dadosNivel = NIVEIS_DADOS[nivelAtual] || NIVEIS_DADOS.fund1;
   document.getElementById("ia-titulo-topo").textContent = "✨ Estúdio IA • Novo Bloco ou Tema";
   document.getElementById("ia-sub-topo").textContent = `Nível selecionado: ${dadosNivel.rotulo}`;
@@ -369,12 +359,34 @@ function resetarPreviaVaziaIA() {
       <div class="ilustra-varinha">🪄✦</div>
       <div class="ilustra-ideia">💭</div>
     </div>
+
     <p class="previa-texto-vazio">
       O resumo e as questões geradas pela IA aparecerão aqui após clicar em "Gerar com IA".
     </p>
-    <div class="previa-linhas-decorativas" aria-hidden="true">
-      <div class="linha-deco"></div>
-      <div class="linha-deco"></div>
+
+    <div class="previa-grade-rascunho" aria-hidden="true">
+      <div class="rascunho-bloco">
+        <div class="rascunho-linhas">
+          <span class="r-ponto"></span><span class="r-barra"></span>
+        </div>
+        <div class="rascunho-linhas">
+          <span class="r-ponto"></span><span class="r-barra"></span>
+        </div>
+        <div class="rascunho-linhas">
+          <span class="r-ponto"></span><span class="r-barra"></span>
+        </div>
+      </div>
+      <div class="rascunho-bloco">
+        <div class="rascunho-linhas">
+          <span class="r-quad"></span><span class="r-barra longa"></span>
+        </div>
+        <div class="rascunho-linhas">
+          <span class="r-barra"></span>
+        </div>
+        <div class="rascunho-linhas">
+          <span class="r-quad"></span><span class="r-barra longa"></span>
+        </div>
+      </div>
     </div>
   `;
 }
@@ -441,10 +453,10 @@ function gerarComInteligenciaArtificial() {
   const temImagem = Boolean(imagemEnviadaDataUrl);
 
   const resumoIA = temImagem
-    ? `Resumo gerada pela IA para "${nomeFinal}" (${dadosNivel.rotulo}) com base na imagem enviada: identifique os pontos principais mostrados na foto e conecte com os conceitos essenciais do tema.`
-    : `Resumo gerado pela IA para "${nomeFinal}" (${dadosNivel.rotulo}): revise o conceito central, os exemplos práticos e faça questões de fixação para consolidar o conteúdo.`;
+    ? `Resumo gerado pela IA para "${nomeFinal}" (${dadosNivel.rotulo}) com base na imagem selecionada: identifique os pontos principais da foto e relacione com o conteúdo.`
+    : `Resumo gerado pela IA para "${nomeFinal}" (${dadosNivel.rotulo}): revise o conceito central, os exemplos práticos e faça questões de fixação para consolidar o aprendizado.`;
 
-  const questaoIA = `1. Sobre "${nomeFinal}" em ${dadosNivel.rotulo}, qual estratégia ajuda mais na fixação? Resposta correta: associar a teoria a exemplos práticos e revisar ativamente.`;
+  const questaoIA = `1. Em estudos sobre "${nomeFinal}" (${dadosNivel.rotulo}), qual é a melhor forma de consolidar o conteúdo? Resposta correta: associar a teoria a exemplos práticos e revisar com perguntas.`;
 
   rascunhoIAGerado = {
     nome: nomeFinal,
