@@ -6,7 +6,15 @@ const SIMBOLOS_ESTUDO = [
 
 document.addEventListener("DOMContentLoaded", () => {
   criarChuvaEstudo();
+  atualizarSeloVisitante();
 });
+
+function atualizarSeloVisitante() {
+  const el = document.getElementById("status-visitante-texto");
+  if (!el) return;
+  const ativo = localStorage.getItem("gabaritei_user_ativo");
+  el.textContent = ativo ? `Visitante • ${ativo}` : "Visitante";
+}
 
 function criarChuvaEstudo() {
   const container = document.getElementById("fundo-estudo");
@@ -114,6 +122,7 @@ function criarConta() {
   contas[usuario] = garantirEstruturaConta({ email, senha }, usuario);
   salvarContas(contas);
   localStorage.setItem("gabaritei_user_ativo", usuario);
+  atualizarSeloVisitante();
   mostrarAviso("msg-cadastro", `Conta <strong>${usuario}</strong> criada com sucesso!`);
 }
 
@@ -131,6 +140,7 @@ function fazerLogin() {
     contas[usuario] = garantirEstruturaConta(contas[usuario], usuario);
     salvarContas(contas);
     localStorage.setItem("gabaritei_user_ativo", usuario);
+    atualizarSeloVisitante();
     mostrarAviso("msg-login", `Bem-vindo, <strong>${usuario}</strong>! Login confirmado.`);
   } else {
     mostrarAviso("msg-login", "Usuário ou senha incorretos.");
@@ -437,6 +447,7 @@ function excluirContaDefinitivamente() {
   if (localStorage.getItem("gabaritei_user_ativo") === usuario) {
     localStorage.removeItem("gabaritei_user_ativo");
   }
+  atualizarSeloVisitante();
   document.getElementById("cfg-confirmar-exclusao").value = "";
   fecharConfiguracoes();
 }
