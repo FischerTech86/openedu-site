@@ -62,6 +62,8 @@ let materiaAtual = "";
 let modoAtual = "Provas";
 let dificuldadeAtual = "facil";
 let respostasMarcadas = {};
+let imagemEnviadaDataUrl = "";
+let rascunhoIAGerado = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   criarChuvaEstudo();
@@ -254,6 +256,31 @@ function recuperarSenha() {
   mostrarAviso("resultado-recuperacao", `Sua senha para <strong>${usuario}</strong> é: <strong>${conta.senha}</strong>`);
 }
 
+/* BLOCOS PERSISTENTES E TEMAS DE USO ÚNICO */
+function chaveBlocosFixos(nivel) {
+  return `gabaritei_blocos_fixos_${nivel}`;
+}
+
+function chaveTemasUnicos(nivel) {
+  return `gabaritei_temas_unicos_${nivel}`;
+}
+
+function getBlocosFixos(nivel) {
+  return JSON.parse(localStorage.getItem(chaveBlocosFixos(nivel)) || "[]");
+}
+
+function salvarBlocosFixos(nivel, lista) {
+  localStorage.setItem(chaveBlocosFixos(nivel), JSON.stringify(lista));
+}
+
+function getTemasUnicos(nivel) {
+  return JSON.parse(localStorage.getItem(chaveTemasUnicos(nivel)) || "[]");
+}
+
+function salvarTemasUnicos(nivel, lista) {
+  localStorage.setItem(chaveTemasUnicos(nivel), JSON.stringify(lista));
+}
+
 /* NAVEGAÇÃO DE NÍVEIS, MATÉRIAS E MODOS */
 function selecionarNivel(nivel, botaoEl) {
   nivelAtual = nivel;
@@ -267,14 +294,165 @@ function renderizarDisciplinas(nivel) {
   if (!grid) return;
 
   const dados = NIVEIS_DADOS[nivel] || NIVEIS_DADOS.fund1;
-  grid.innerHTML = dados.materias
-    .map(m => `
-      <button type="button" class="card-materia" onclick="abrirSeletorModo('${m.nome.replace(/'/g, "\\'")}')">
-        <span class="card-materia-icone">${m.icone}</span>
-        <span>${m.nome}</span>
-      </button>
-    `)
+  const fixosExtras = getBlocosFixos(nivel);
+  const unicosExtras = getTemasUnicos(nivel);
+
+  const todas = [
+    ...dados.materias.map(m => ({ ...m, tipoItem: "padrao" })),
+    ...fixosExtras.map(m => ({ ...m, tipoItem: "fixo" })),
+    ...unicosExtras.map(m => ({ ...m, tipoItem: "unico" }))
+  ];
+
+  const cardsHtml = todas
+    .map(m => {
+      const seloUnico = m.tipoItem === "unico" ? `<span class="badge-tema-unico">Só 1 vez</span>` : "";
+      const nomeEscapado = m.nome.replace(/'/g, "\\'");
+      return `
+        <button type="button" class="card-materia" onclick="aoClicarDisciplina('${nomeEscapado}', '${m.tipoItem}')">
+          <span class="card-materia-icone">${m.icone || "📘"}</span>
+          <span>${m.nome}</span>
+          ${seloUnico}
+        </button>
+      `;
+    })
     .join("");
+
+  const blocoEspecialIA = `
+    <button type="button" class="card-materia card-materia-ia-especial" onclick="abrirTelaCheiaIA()">
+      <span class="card-materia-icone">✨</span>
+      <span>Criar com IA • Novo Bloco ou Tema</span>
+    </button>
+  `;
+
+  grid.innerHTML = cardsHtml + blocoEspecialIA;
+}
+
+function aoClicarDisciplina(nomeMateria, tipoItem) {
+  abrirSeletorModo(nomeMateria);
+  if (tipoItem === "unico") {
+    const restantes = getTemasUnicos(nivelAtual).filter(item => item.nome !== nomeMateria);
+    salvarTemasUnicos(nivelAtual, restantes);
+    renderizarDisciplinas(nivelAtual);
+  }
+}
+
+/* TELA CHEIA: IA, IMAGEM, NOVO BLOCO OU TEMA ÚNICO */
+function abrirTelaCheiaIA() {
+  const dadosNivel = NIVEIS_DADOS[nivelAtual] || NIVEIS_DADOS.fund1;
+  const sub = document.getElementById("ia-sub-nivel");
+  if (sub) sub.textContent = `Nível selecionado: ${dadosNivel.rotulo}`;
+
+  rascunhoIAGerado = null;
+  document.getElementById("ia-tema-input").value = "";
+  document.getElementById("ia-imagem-input").value = "";
+  removerImagemIA();
+  document.getElementById("ia-resultado-conteudo").className = "ia-resultado-vazio";
+  document.getElementById("ia-resultado-conteudo").innerHTML =
+    "Escreva um tema, envie uma imagem e clique em <strong>Gerar com IA</strong> para montar o resumo e as questões deste tema.";
+
+  document.getElementById("tela-cheia-ia").style.display = "block";
+}
+
+function fecharTelaCheiaIA() {
+  document.getElementById("tela-cheia-ia").style.display = "none";
+}
+
+function preVisualizarImagemIA(event) {
+  const arquivo = event.target.files && event.target.files[0];
+  if (!arquivo) return;
+
+  const leitor = new FileReader();
+  leitor.onload = () => {
+    imagemEnviadaDataUrl = String(leitor.result || "");
+    const wrap = document.getElementById("ia-preview-wrap");
+    const img = document.getElementById("ia-preview-img");
+    if (img) img.src = imagemEnviadaDataUrl;
+    if (wrap) wrap.style.display = "block";
+  };
+  leitor.readAsDataURL(arquivo);
+}
+
+function removerImagemIA() {
+  imagemEnviadaDataUrl = "";
+  const input = document.getElementById("ia-imagem-input");
+  const wrap = document.getElementById("ia-preview-wrap");
+  const img = document.getElementById("ia-preview-img");
+  if (input) input.value = "";
+  if (img) img.src = "";
+  if (wrap) wrap.style.display = "none";
+}
+
+function gerarComInteligenciaArtificial() {
+  const temaDigitado = document.getElementById("ia-tema-input").value.trim();
+  const tema = temaDigitado || (imagemEnviadaDataUrl ? "Conteúdo da Imagem Enviada" : "");
+
+  if (!tema) {
+    alert("Escreva um tema que não tem aí ou envie uma imagem.");
+    return;
+  }
+
+  const dadosNivel = NIVEIS_DADOS[nivelAtual] || NIVEIS_DADOS.fund1;
+  const temImagem = Boolean(imagemEnviadaDataUrl);
+
+  rascunhoIAGerado = {
+    nome: tema,
+    icone: temImagem ? "🖼️" : "🤖",
+    nivelRotulo: dadosNivel.rotulo,
+    imagem: imagemEnviadaDataUrl,
+    explicacao: temImagem
+      ? `A IA analisou o tema "${tema}" em conjunto com a imagem enviada para o nível ${dadosNivel.rotulo}. Observe os elementos principais, relacione a imagem ao conceito central e revise os pontos-chave antes de responder.`
+      : `A IA montou um guia rápido sobre "${tema}" para ${dadosNivel.rotulo}: divida o assunto em definição principal, aplicação prática e revisão ativa por questões.`,
+    questaoExemplo: `1. Em estudos sobre ${tema} (${dadosNivel.rotulo}), qual é a melhor forma de consolidar o aprendizado? Resposta correta: associar o conceito central a exemplos práticos e revisar com perguntas.`
+  };
+
+  const resEl = document.getElementById("ia-resultado-conteudo");
+  resEl.className = "ia-card-gerado";
+  resEl.innerHTML = `
+    <h4>${rascunhoIAGerado.icone} ${rascunhoIAGerado.nome}</h4>
+    <p>${rascunhoIAGerado.explicacao}</p>
+    ${temImagem ? `<img src="${imagemEnviadaDataUrl}" alt="Imagem anexada" style="max-width:100%;max-height:170px;border-radius:8px;">` : ""}
+    <div class="ia-questao-preview">${rascunhoIAGerado.questaoExemplo}</div>
+  `;
+}
+
+function salvarBlocoOuTemaIA() {
+  const temaDigitado = document.getElementById("ia-tema-input").value.trim();
+  const nomeFinal = (rascunhoIAGerado && rascunhoIAGerado.nome) || temaDigitado || (imagemEnviadaDataUrl ? "Tema da Imagem" : "");
+
+  if (!nomeFinal) {
+    alert("Escreva um tema ou envie uma imagem antes de aplicar.");
+    return;
+  }
+
+  if (!rascunhoIAGerado) {
+    gerarComInteligenciaArtificial();
+  }
+
+  const tipoSelecionado = document.querySelector('input[name="ia-tipo-criacao"]:checked')?.value || "bloco_completo";
+  const dadosConteudo = {
+    nome: nomeFinal,
+    icone: rascunhoIAGerado?.icone || "✨",
+    explicacao: rascunhoIAGerado?.explicacao || `Conteúdo gerado pela IA sobre ${nomeFinal}.`,
+    imagem: imagemEnviadaDataUrl || ""
+  };
+
+  localStorage.setItem(`gabaritei_ia_detalhe_${nivelAtual}_${nomeFinal}`, JSON.stringify(dadosConteudo));
+
+  if (tipoSelecionado === "bloco_completo") {
+    const fixos = getBlocosFixos(nivelAtual);
+    fixos.push({ nome: nomeFinal, icone: dadosConteudo.icone });
+    salvarBlocosFixos(nivelAtual, fixos);
+    fecharTelaCheiaIA();
+    renderizarDisciplinas(nivelAtual);
+    alert(`Novo bloco completo "${nomeFinal}" adicionado ao painel!`);
+  } else {
+    const unicos = getTemasUnicos(nivelAtual);
+    unicos.push({ nome: nomeFinal, icone: dadosConteudo.icone });
+    salvarTemasUnicos(nivelAtual, unicos);
+    fecharTelaCheiaIA();
+    renderizarDisciplinas(nivelAtual);
+    alert(`Tema "${nomeFinal}" criado para aparecer apenas uma vez!`);
+  }
 }
 
 function abrirSeletorModo(nomeMateria) {
@@ -375,7 +553,6 @@ function gerarBanco150Questoes(materia, nivelRotulo, dif) {
       explicacao: `Dominar os conceitos essenciais de ${materia} com leitura atenta e prática contínua garante segurança nas avaliações e consolidada compreensão do tema.`
     });
 
-    // Alterna a posição da resposta correta de forma determinística
     if (correta !== 0) {
       const temp = questoes[i - 1].alternativas[0];
       questoes[i - 1].alternativas[0] = questoes[i - 1].alternativas[correta];
@@ -472,11 +649,21 @@ function atualizarContadorRespondidas() {
 function renderizarExplicacoes() {
   const corpo = document.getElementById("corpo-conteudo-estudo");
   const dadosNivel = NIVEIS_DADOS[nivelAtual] || NIVEIS_DADOS.fund1;
+  const extraIA = JSON.parse(localStorage.getItem(`gabaritei_ia_detalhe_${nivelAtual}_${materiaAtual}`) || "null");
+
+  const imgHtml = extraIA && extraIA.imagem
+    ? `<img src="${extraIA.imagem}" alt="Imagem do tema" class="imagem-referencia-estudo">`
+    : "";
+
+  const textoPrincipal = extraIA && extraIA.explicacao
+    ? extraIA.explicacao
+    : `1. <strong>Conceito Central:</strong> Compreenda a estrutura básica de ${materiaAtual} identificando regras principais, definições e exemplos aplicados.`;
 
   corpo.innerHTML = `
     <div class="card-explicacao-tema">
       <h4>📘 Resumo Guiado — ${materiaAtual} (${dadosNivel.rotulo})</h4>
-      <p>1. <strong>Conceito Central:</strong> Compreenda a estrutura básica de ${materiaAtual} identificando regras principais, definições e exemplos aplicados.</p>
+      <p>${textoPrincipal}</p>
+      ${imgHtml}
     </div>
     <div class="card-explicacao-tema">
       <h4>🧠 Como Estudar com Eficiência</h4>
