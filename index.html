@@ -123,92 +123,127 @@
     </div>
   </section>
 
-  <!-- OVERLAY COM 4 QUADRADINHOS: CRIAR MATÉRIA, CRIAR CURSO, CRIAR TEMA, IA & IMAGEM -->
-  <div id="overlay-criar-opcoes" class="overlay-escuro" style="display: none;">
-    <div class="caixa-modo caixa-4-criacao">
-      <button type="button" class="btn-fechar-x" onclick="fecharOverlayCriarOpcoes()" aria-label="Fechar">✕</button>
-      <h3>Adicionar Matéria ou Curso</h3>
-      <p class="modo-sub">Escolha o que deseja criar com Inteligência Artificial:</p>
-
-      <div class="grid-4-modos">
-        <button type="button" class="btn-modo-item" onclick="abrirConstrutorIA('materia')">
-          <span class="icone-modo">📘</span>
-          <strong>Criar Matéria</strong>
-        </button>
-        <button type="button" class="btn-modo-item" onclick="abrirConstrutorIA('curso')">
-          <span class="icone-modo">🎓</span>
-          <strong>Criar Curso</strong>
-        </button>
-        <button type="button" class="btn-modo-item" onclick="abrirConstrutorIA('tema')">
-          <span class="icone-modo">💡</span>
-          <strong>Criar Tema</strong>
-        </button>
-        <button type="button" class="btn-modo-item" onclick="abrirConstrutorIA('materia')">
-          <span class="icone-modo">🤖</span>
-          <strong>IA / Imagem</strong>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TELA CHEIA: ESTÚDIO IA / NOVO BLOCO OU TEMA -->
+  <!-- TELA CHEIA: ESTÚDIO IA • NOVO BLOCO OU TEMA -->
   <section id="tela-cheia-ia" class="tela-cheia-ia" style="display: none;">
-    <div class="tela-cheia-topo-centro">
-      <h2 id="ia-titulo-topo">✨ Estúdio IA • Novo Bloco ou Tema</h2>
-      <p id="ia-sub-topo">Nível selecionado: Ensino Fundamental I</p>
-      <button type="button" class="btn-voltar-cheia" onclick="fecharTelaCheiaIA()">← Voltar ao Painel</button>
-    </div>
+    <div class="estudio-wrap">
+      <div class="estudio-cabecalho">
+        <h2 id="ia-titulo-topo">✨ Estúdio IA • Novo Bloco ou Tema</h2>
+        <p id="ia-sub-topo">Nível selecionado: Ensino Fundamental I</p>
+        <button type="button" class="btn-voltar-estudio" onclick="fecharTelaCheiaIA()">← Voltar ao Painel</button>
+      </div>
 
-    <div class="tela-cheia-corpo">
-      <div class="ia-coluna-form">
-        <div class="ia-bloco-card ia-bloco-uniforme">
-          <label id="ia-label-nome" for="ia-tema-input">Escreva um tema que não tem aí</label>
-          <input type="text" id="ia-tema-input" placeholder="Ex.: Tratado de Tordesilhas, Espanhol, Frações...">
-
-          <label>Ou envie uma imagem de referência (foto de caderno, exercício ou quadro)</label>
-          <div class="ia-upload-linha">
-            <label for="ia-imagem-input" class="btn-selecione-imagem">🖼️ Selecione a imagem</label>
-            <input type="file" id="ia-imagem-input" accept="image/*" style="display: none;" onchange="preVisualizarImagemIA(event)">
+      <div class="estudio-grid-principal">
+        <!-- COLUNA ESQUERDA: 3 BLOCOS SEPARADOS -->
+        <div class="estudio-coluna-esquerda">
+          <!-- 1. TEMA DO ESTUDO -->
+          <div class="estudio-card">
+            <label for="ia-tema-input" class="estudio-card-titulo">1. Tema do estudo</label>
+            <input type="text" id="ia-tema-input" class="estudio-input-tema" placeholder="Ex.: Tratado de Tordesilhas, Espanhol, Frações...">
           </div>
 
-          <div id="ia-preview-wrap" class="ia-preview-quadrado-wrap" style="display: none;">
-            <div class="ia-quadrado-imagem">
+          <!-- 2. IMAGEM DE REFERÊNCIA -->
+          <div class="estudio-card">
+            <div class="estudio-card-titulo">2. Imagem de referência</div>
+
+            <div
+              id="ia-dropzone"
+              class="estudio-dropzone"
+              onclick="document.getElementById('ia-imagem-input').click()"
+              ondragover="aoArrastarSobreDropzone(event)"
+              ondragleave="aoSairDropzone(event)"
+              ondrop="aoSoltarNaDropzone(event)"
+            >
+              <div class="dropzone-seta">↑</div>
+              <div class="dropzone-texto">Arraste ou clique para enviar foto de caderno, exercício ou quadro</div>
+            </div>
+
+            <input type="file" id="ia-imagem-input" accept="image/*" style="display: none;" onchange="preVisualizarImagemIA(event)">
+
+            <div class="dropzone-rodape-acao">
+              <button type="button" class="btn-selecione-img-acao" onclick="document.getElementById('ia-imagem-input').click()">
+                🖼️ Selecione a imagem
+              </button>
+              <button type="button" id="btn-remover-img-estudio" class="btn-remover-img-acao" style="display: none;" onclick="removerImagemIA()">
+                Remover
+              </button>
+            </div>
+
+            <div id="ia-preview-wrap" class="estudio-preview-box" style="display: none;">
               <img id="ia-preview-img" alt="Imagem selecionada">
             </div>
-            <button type="button" class="btn-remover-img" onclick="removerImagemIA()">Remover imagem</button>
           </div>
 
-          <label>Como deseja salvar?</label>
-          <div class="ia-opcoes-modo">
-            <label class="ia-radio-card">
-              <input type="radio" name="ia-tipo-criacao" value="bloco_completo" checked>
-              <div>
-                <strong>Criar novo bloco completo</strong>
-                <span>Adiciona um bloco fixo na grade deste nível para estudar sempre que quiser.</span>
-              </div>
-            </label>
+          <!-- 3. COMO DESEJA SALVAR? + BOTÕES -->
+          <div class="estudio-card estudio-card-salvar">
+            <div class="estudio-card-titulo">3. Como deseja salvar?</div>
 
-            <label class="ia-radio-card">
-              <input type="radio" name="ia-tipo-criacao" value="tema_unico">
-              <div>
-                <strong>Apenas um novo tema (aparece só uma vez)</strong>
-                <span>Gera o conteúdo agora para uso único e some após abrir ou concluir uma vez.</span>
-              </div>
-            </label>
-          </div>
+            <div class="estudio-opcoes-grid">
+              <button type="button" id="opt-bloco-completo" class="estudio-opcao-box selecionada" onclick="selecionarModoSalvarIA('bloco_completo')">
+                <span class="radio-bolinha"></span>
+                <span class="opcao-textos">
+                  <strong>Criar novo bloco completo</strong>
+                  <small>Adiciona um bloco fixo na grade deste nível para estudar sempre que quiser.</small>
+                </span>
+              </button>
 
-          <div class="ia-acoes-botoes">
-            <button type="button" class="btn-gerar-ia" onclick="gerarComInteligenciaArtificial()">🤖 Gerar com IA</button>
-            <button type="button" class="btn-salvar-bloco-ia" onclick="salvarCriacaoIA()">✅ Aplicar Escolha</button>
+              <button type="button" id="opt-tema-unico" class="estudio-opcao-box" onclick="selecionarModoSalvarIA('tema_unico')">
+                <span class="radio-bolinha"></span>
+                <span class="opcao-textos">
+                  <strong>Apenas um novo tema (aparece só uma vez)</strong>
+                  <small>Gera o conteúdo agora para uso único e some após abrir ou concluir uma vez.</small>
+                </span>
+              </button>
+            </div>
+
+            <div class="estudio-botoes-rodape">
+              <button type="button" class="btn-aplicar-escolha" onclick="salvarCriacaoIA()">✓ Aplicar Escolha</button>
+              <button type="button" class="btn-gerar-ia-estudio" onclick="gerarComInteligenciaArtificial()">🤖 Gerar com IA</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="ia-coluna-resultado">
-        <div class="ia-bloco-card ia-bloco-uniforme">
-          <h3>Prévia Gerada pela IA</h3>
-          <div id="ia-resultado-conteudo" class="ia-resultado-vazio ia-previa-preenchida">
-            Escreva um tema, selecione uma imagem se quiser e clique em <strong>Gerar com IA</strong> para montar o conteúdo na hora.
+        <!-- COLUNA DIREITA: PRÉVIA GERADA PELA IA -->
+        <div class="estudio-coluna-direita">
+          <div class="estudio-card estudio-previa-card">
+            <div class="estudio-previa-cabecalho">Prévia Gerada pela IA</div>
+            <div id="ia-resultado-conteudo" class="estudio-previa-vazia">
+              <div class="previa-ilustracao" aria-hidden="true">
+                <div class="ilustra-doc">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="ilustra-varinha">🪄✦</div>
+                <div class="ilustra-ideia">💭</div>
+              </div>
+
+              <p class="previa-texto-vazio">
+                O resumo e as questões geradas pela IA aparecerão aqui após clicar em "Gerar com IA".
+              </p>
+
+              <div class="previa-grade-rascunho" aria-hidden="true">
+                <div class="rascunho-bloco">
+                  <div class="rascunho-linhas">
+                    <span class="r-ponto"></span><span class="r-barra"></span>
+                  </div>
+                  <div class="rascunho-linhas">
+                    <span class="r-ponto"></span><span class="r-barra"></span>
+                  </div>
+                  <div class="rascunho-linhas">
+                    <span class="r-ponto"></span><span class="r-barra"></span>
+                  </div>
+                </div>
+                <div class="rascunho-bloco">
+                  <div class="rascunho-linhas">
+                    <span class="r-quad"></span><span class="r-barra longa"></span>
+                  </div>
+                  <div class="rascunho-linhas">
+                    <span class="r-barra"></span>
+                  </div>
+                  <div class="rascunho-linhas">
+                    <span class="r-quad"></span><span class="r-barra longa"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -393,7 +428,7 @@
   <!-- SECÇÃO INFERIOR: INFORMAÇÕES DO APP & GUIA COMPLETO -->
   <section id="secao-guia-app" class="secao-guia">
     <div class="guia-container">
-      <h2>🚀 Informações do App &amp; Guia Completo</h2>
+      <h2>🚀 Informações do App & Guia Completo</h2>
       <p class="sub-guia">Tudo o que você precisa saber sobre a plataforma Gabaritei</p>
 
       <div class="grid-guia">
