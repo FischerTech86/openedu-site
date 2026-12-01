@@ -63,6 +63,7 @@ let tipoItemAtual = "padrao";
 let modoAtual = "Provas";
 let dificuldadeAtual = "facil";
 let respostasMarcadas = {};
+let modoSalvarIA = "bloco_completo";
 let imagemEnviadaDataUrl = "";
 let rascunhoIAGerado = null;
 
@@ -328,30 +329,18 @@ function fecharOverlayCriarOpcoes() {
   document.getElementById("overlay-criar-opcoes").style.display = "none";
 }
 
-function abrirConstrutorIA(tipoAtalho) {
+function abrirConstrutorIA(modoPadrao) {
   fecharOverlayCriarOpcoes();
 
   const dadosNivel = NIVEIS_DADOS[nivelAtual] || NIVEIS_DADOS.fund1;
   document.getElementById("ia-titulo-topo").textContent = "✨ Estúdio IA • Novo Bloco ou Tema";
   document.getElementById("ia-sub-topo").textContent = `Nível selecionado: ${dadosNivel.rotulo}`;
 
-  const radios = document.querySelectorAll('input[name="ia-tipo-criacao"]');
-  radios.forEach(r => {
-    if (tipoAtalho === "tema") {
-      r.checked = r.value === "tema_unico";
-    } else {
-      r.checked = r.value === "bloco_completo";
-    }
-  });
-
+  selecionarModoSalvarIA(modoPadrao || "bloco_completo");
   rascunhoIAGerado = null;
   document.getElementById("ia-tema-input").value = "";
   removerImagemIA();
-
-  const resEl = document.getElementById("ia-resultado-conteudo");
-  resEl.className = "ia-resultado-vazio ia-previa-preenchida";
-  resEl.innerHTML =
-    "Escreva um tema, selecione uma imagem se quiser e clique em <strong>Gerar com IA</strong> para montar o conteúdo na hora.";
+  resetarPreviaVaziaIA();
 
   document.getElementById("tela-cheia-ia").style.display = "block";
 }
@@ -360,22 +349,69 @@ function fecharTelaCheiaIA() {
   document.getElementById("tela-cheia-ia").style.display = "none";
 }
 
-function getModoSalvarSelecionado() {
-  const marcado = document.querySelector('input[name="ia-tipo-criacao"]:checked');
-  return marcado ? marcado.value : "bloco_completo";
+function selecionarModoSalvarIA(modo) {
+  modoSalvarIA = modo;
+  const bBloco = document.getElementById("opt-bloco-completo");
+  const bTema = document.getElementById("opt-tema-unico");
+  if (bBloco) bBloco.classList.toggle("selecionada", modo === "bloco_completo");
+  if (bTema) bTema.classList.toggle("selecionada", modo === "tema_unico");
+}
+
+function resetarPreviaVaziaIA() {
+  const resEl = document.getElementById("ia-resultado-conteudo");
+  if (!resEl) return;
+  resEl.className = "estudio-previa-vazia";
+  resEl.innerHTML = `
+    <div class="previa-ilustracao" aria-hidden="true">
+      <div class="ilustra-doc">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="ilustra-varinha">🪄✦</div>
+      <div class="ilustra-ideia">💭</div>
+    </div>
+    <p class="previa-texto-vazio">
+      O resumo e as questões geradas pela IA aparecerão aqui após clicar em "Gerar com IA".
+    </p>
+    <div class="previa-linhas-decorativas" aria-hidden="true">
+      <div class="linha-deco"></div>
+      <div class="linha-deco"></div>
+    </div>
+  `;
+}
+
+function aoArrastarSobreDropzone(event) {
+  event.preventDefault();
+  const dz = document.getElementById("ia-dropzone");
+  if (dz) dz.classList.add("arrastando");
+}
+
+function aoSairDropzone() {
+  const dz = document.getElementById("ia-dropzone");
+  if (dz) dz.classList.remove("arrastando");
+}
+
+function aoSoltarNaDropzone(event) {
+  event.preventDefault();
+  aoSairDropzone();
+  const arquivo = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+  if (arquivo) carregarArquivoImagemIA(arquivo);
 }
 
 function preVisualizarImagemIA(event) {
   const arquivo = event.target.files && event.target.files[0];
-  if (!arquivo) return;
+  if (arquivo) carregarArquivoImagemIA(arquivo);
+}
 
+function carregarArquivoImagemIA(arquivo) {
   const leitor = new FileReader();
   leitor.onload = () => {
     imagemEnviadaDataUrl = String(leitor.result || "");
     const wrap = document.getElementById("ia-preview-wrap");
     const img = document.getElementById("ia-preview-img");
+    const btnRem = document.getElementById("btn-remover-img-estudio");
     if (img) img.src = imagemEnviadaDataUrl;
     if (wrap) wrap.style.display = "flex";
+    if (btnRem) btnRem.style.display = "inline-block";
   };
   leitor.readAsDataURL(arquivo);
 }
@@ -385,9 +421,11 @@ function removerImagemIA() {
   const input = document.getElementById("ia-imagem-input");
   const wrap = document.getElementById("ia-preview-wrap");
   const img = document.getElementById("ia-preview-img");
+  const btnRem = document.getElementById("btn-remover-img-estudio");
   if (input) input.value = "";
   if (img) img.src = "";
   if (wrap) wrap.style.display = "none";
+  if (btnRem) btnRem.style.display = "none";
 }
 
 function gerarComInteligenciaArtificial() {
@@ -395,36 +433,35 @@ function gerarComInteligenciaArtificial() {
   const nomeFinal = nomeDigitado || (imagemEnviadaDataUrl ? "Conteúdo da Imagem Enviada" : "");
 
   if (!nomeFinal) {
-    alert("Escreva um tema que não tem aí ou selecione uma imagem.");
+    alert("Escreva um tema do estudo ou selecione uma imagem.");
     return;
   }
 
   const dadosNivel = NIVEIS_DADOS[nivelAtual] || NIVEIS_DADOS.fund1;
-  const modoSalvar = getModoSalvarSelecionado();
   const temImagem = Boolean(imagemEnviadaDataUrl);
 
-  const explicacaoIA = temImagem
-    ? `A IA analisou "${nomeFinal}" junto com a imagem selecionada para ${dadosNivel.rotulo}. Observe os detalhes principais da imagem e conecte com os conceitos essenciais do tema.`
-    : `A IA montou um guia rápido sobre "${nomeFinal}" para ${dadosNivel.rotulo}: divida o assunto em definição principal, aplicação prática e revisão ativa por questões.`;
+  const resumoIA = temImagem
+    ? `Resumo gerada pela IA para "${nomeFinal}" (${dadosNivel.rotulo}) com base na imagem enviada: identifique os pontos principais mostrados na foto e conecte com os conceitos essenciais do tema.`
+    : `Resumo gerado pela IA para "${nomeFinal}" (${dadosNivel.rotulo}): revise o conceito central, os exemplos práticos e faça questões de fixação para consolidar o conteúdo.`;
 
-  const questaoExemplo = `1. Em estudos sobre ${nomeFinal} (${dadosNivel.rotulo}), qual é a melhor forma de consolidar o aprendizado? Resposta correta: associar o conceito central a exemplos práticos e revisar com perguntas.`;
+  const questaoIA = `1. Sobre "${nomeFinal}" em ${dadosNivel.rotulo}, qual estratégia ajuda mais na fixação? Resposta correta: associar a teoria a exemplos práticos e revisar ativamente.`;
 
   rascunhoIAGerado = {
     nome: nomeFinal,
-    tipoItem: modoSalvar,
-    icone: modoSalvar === "tema_unico" ? "💡" : (temImagem ? "🖼️" : "📘"),
-    explicacao: explicacaoIA,
-    questaoExemplo,
+    tipoItem: modoSalvarIA,
+    icone: modoSalvarIA === "tema_unico" ? "💡" : (temImagem ? "🖼️" : "📘"),
+    explicacao: resumoIA,
+    questaoExemplo: questaoIA,
     imagem: imagemEnviadaDataUrl || ""
   };
 
   const resEl = document.getElementById("ia-resultado-conteudo");
-  resEl.className = "ia-card-gerado ia-previa-preenchida";
+  resEl.className = "estudio-previa-ativa";
   resEl.innerHTML = `
     <h4>${rascunhoIAGerado.icone} ${rascunhoIAGerado.nome}</h4>
     <p>${rascunhoIAGerado.explicacao}</p>
-    ${temImagem ? `<img src="${imagemEnviadaDataUrl}" alt="Imagem anexada" style="max-width:100%;max-height:150px;border-radius:8px;object-fit:contain;">` : ""}
-    <div class="ia-questao-preview">${rascunhoIAGerado.questaoExemplo}</div>
+    ${temImagem ? `<img src="${imagemEnviadaDataUrl}" alt="Imagem selecionada" style="max-width:100%;max-height:140px;border-radius:8px;object-fit:contain;">` : ""}
+    <div class="estudio-previa-questao">${rascunhoIAGerado.questaoExemplo}</div>
   `;
 }
 
@@ -433,7 +470,7 @@ function salvarCriacaoIA() {
   const nomeFinal = (rascunhoIAGerado && rascunhoIAGerado.nome) || nomeDigitado || (imagemEnviadaDataUrl ? "Conteúdo da Imagem" : "");
 
   if (!nomeFinal) {
-    alert("Escreva um tema ou selecione uma imagem antes de aplicar.");
+    alert("Escreva um tema do estudo ou selecione uma imagem antes de aplicar.");
     return;
   }
 
@@ -441,11 +478,9 @@ function salvarCriacaoIA() {
     gerarComInteligenciaArtificial();
   }
 
-  const modoSalvar = getModoSalvarSelecionado();
-
   const itemObj = {
     nome: nomeFinal,
-    tipoItem: modoSalvar,
+    tipoItem: modoSalvarIA,
     icone: rascunhoIAGerado.icone,
     explicacao: rascunhoIAGerado.explicacao,
     questaoExemplo: rascunhoIAGerado.questaoExemplo,
@@ -470,7 +505,6 @@ function aoClicarDisciplina(nomeMateria, tipoItem) {
   materiaAtual = nomeMateria;
   tipoItemAtual = tipoItem;
 
-  // Se for "tema_unico", aparece apenas a Explicação e some após abrir uma vez
   if (tipoItem === "tema_unico") {
     abrirConteudoModo("Explicações");
     const atual = getItensCriados(nivelAtual).filter(item => !(item.nome === nomeMateria && item.tipoItem === "tema_unico"));
