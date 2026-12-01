@@ -151,42 +151,64 @@
     </div>
   </div>
 
-  <!-- TELA CHEIA: CRIADOR COM IA (MATÉRIA, CURSO OU TEMA + IMAGEM) -->
+  <!-- TELA CHEIA: ESTÚDIO IA / NOVO BLOCO OU TEMA -->
   <section id="tela-cheia-ia" class="tela-cheia-ia" style="display: none;">
-    <div class="tela-cheia-topo">
-      <div>
-        <h2 id="ia-titulo-topo">✨ Criar Matéria com IA</h2>
-        <p id="ia-sub-topo">Nível selecionado: Ensino Fundamental I • Inclui Provas, Explicações, Perguntas e Vídeos</p>
-      </div>
+    <div class="tela-cheia-topo-centro">
+      <h2 id="ia-titulo-topo">✨ Estúdio IA • Novo Bloco ou Tema</h2>
+      <p id="ia-sub-topo">Nível selecionado: Ensino Fundamental I</p>
       <button type="button" class="btn-voltar-cheia" onclick="fecharTelaCheiaIA()">← Voltar ao Painel</button>
     </div>
 
     <div class="tela-cheia-corpo">
       <div class="ia-coluna-form">
-        <div class="ia-bloco-card">
-          <label id="ia-label-nome" for="ia-tema-input">Nome da Matéria (ex.: Espanhol)</label>
-          <input type="text" id="ia-tema-input" placeholder="Ex.: Espanhol, Robótica, Redação, Frações...">
+        <div class="ia-bloco-card ia-bloco-uniforme">
+          <label id="ia-label-nome" for="ia-tema-input">Escreva um tema que não tem aí</label>
+          <input type="text" id="ia-tema-input" placeholder="Ex.: Tratado de Tordesilhas, Espanhol, Frações...">
 
-          <label for="ia-imagem-input">Enviar imagem de referência (opcional — foto de livro, caderno ou quadro)</label>
-          <input type="file" id="ia-imagem-input" accept="image/*" onchange="preVisualizarImagemIA(event)">
+          <label>Ou envie uma imagem de referência (foto de caderno, exercício ou quadro)</label>
+          <div class="ia-upload-linha">
+            <label for="ia-imagem-input" class="btn-selecione-imagem">🖼️ Selecione a imagem</label>
+            <input type="file" id="ia-imagem-input" accept="image/*" style="display: none;" onchange="preVisualizarImagemIA(event)">
+          </div>
 
-          <div id="ia-preview-wrap" class="ia-preview-wrap" style="display: none;">
-            <img id="ia-preview-img" alt="Pré-visualização da imagem enviada">
+          <div id="ia-preview-wrap" class="ia-preview-quadrado-wrap" style="display: none;">
+            <div class="ia-quadrado-imagem">
+              <img id="ia-preview-img" alt="Imagem selecionada">
+            </div>
             <button type="button" class="btn-remover-img" onclick="removerImagemIA()">Remover imagem</button>
+          </div>
+
+          <label>Como deseja salvar?</label>
+          <div class="ia-opcoes-modo">
+            <label class="ia-radio-card">
+              <input type="radio" name="ia-tipo-criacao" value="bloco_completo" checked>
+              <div>
+                <strong>Criar novo bloco completo</strong>
+                <span>Adiciona um bloco fixo na grade deste nível para estudar sempre que quiser.</span>
+              </div>
+            </label>
+
+            <label class="ia-radio-card">
+              <input type="radio" name="ia-tipo-criacao" value="tema_unico">
+              <div>
+                <strong>Apenas um novo tema (aparece só uma vez)</strong>
+                <span>Gera o conteúdo agora para uso único e some após abrir ou concluir uma vez.</span>
+              </div>
+            </label>
           </div>
 
           <div class="ia-acoes-botoes">
             <button type="button" class="btn-gerar-ia" onclick="gerarComInteligenciaArtificial()">🤖 Gerar com IA</button>
-            <button type="button" class="btn-salvar-bloco-ia" onclick="salvarCriacaoIA()">✅ Adicionar ao Painel</button>
+            <button type="button" class="btn-salvar-bloco-ia" onclick="salvarCriacaoIA()">✅ Aplicar Escolha</button>
           </div>
         </div>
       </div>
 
       <div class="ia-coluna-resultado">
-        <div class="ia-bloco-card">
+        <div class="ia-bloco-card ia-bloco-uniforme">
           <h3>Prévia Gerada pela IA</h3>
-          <div id="ia-resultado-conteudo" class="ia-resultado-vazio">
-            Digite o nome (ex.: <strong>Espanhol</strong>), envie uma imagem se quiser e clique em <strong>Gerar com IA</strong> para montar o conteúdo na hora.
+          <div id="ia-resultado-conteudo" class="ia-resultado-vazio ia-previa-preenchida">
+            Escreva um tema, selecione uma imagem se quiser e clique em <strong>Gerar com IA</strong> para montar o conteúdo na hora.
           </div>
         </div>
       </div>
