@@ -356,7 +356,7 @@ body {
   color: #dbeafe;
 }
 
-/* QUADRADOS MAIS LARGOS E PARECIDOS COM A IMAGEM */
+/* BLOCOS LARGOS DAS MATÉRIAS */
 .grid-disciplinas {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -406,25 +406,24 @@ body {
   flex-shrink: 0;
 }
 
-.badge-tema-unico {
+.badge-tipo-item {
   margin-left: auto;
   background-color: #172554;
   color: #93c5fd;
   border: 1px solid #2563eb;
   border-radius: 999px;
   padding: 2px 8px;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   flex-shrink: 0;
 }
 
-/* BLOCO ESPECIAL NO ESPAÇO QUE SOBRA / FINAL */
-.card-materia-ia-especial {
+.card-adicionar-bloco {
   background: linear-gradient(145deg, #0d1a36 0%, #091124 100%);
   border: 1px dashed #3b82f6;
 }
 
-.card-materia-ia-especial:hover {
+.card-adicionar-bloco:hover {
   border-style: solid;
   border-color: #60a5fa;
   background: linear-gradient(145deg, #122349 0%, #0b152c 100%);
@@ -451,7 +450,7 @@ body {
   background-color: #e2e8f0;
 }
 
-/* TELA CHEIA: ESTÚDIO IA / NOVO BLOCO / TEMA ÚNICO */
+/* TELA CHEIA: ESTÚDIO IA */
 .tela-cheia-ia {
   position: fixed;
   inset: 0;
@@ -573,42 +572,6 @@ body {
   padding: 5px 10px;
   font-size: 0.76rem;
   cursor: pointer;
-}
-
-.ia-opcoes-modo {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 1.25rem;
-}
-
-.ia-radio-card {
-  display: flex !important;
-  align-items: flex-start;
-  gap: 10px;
-  background-color: #070d1b;
-  border: 1px solid #1e293b;
-  border-radius: 10px;
-  padding: 11px 12px;
-  cursor: pointer;
-  margin-bottom: 0 !important;
-}
-
-.ia-radio-card input[type="radio"] {
-  margin-top: 3px;
-}
-
-.ia-radio-card strong {
-  display: block;
-  font-size: 0.86rem;
-  color: #f8fafc;
-}
-
-.ia-radio-card span {
-  display: block;
-  font-size: 0.76rem;
-  color: #94a3b8;
-  margin-top: 2px;
 }
 
 .ia-acoes-botoes {
