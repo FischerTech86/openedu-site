@@ -609,7 +609,6 @@ function construirQuestoesSobMedida(assunto, tamanho, lote = 1) {
       explicacao = `Em ${assunto}, o foco em "${eixo}" exige checar as condições do caso em vez de ir por impulso ou decorar frases isoladas.`;
     }
 
-    // Embaralha posições de forma determinística por questão para não ficar sempre na letra A
     const deslocamento = idx % 4;
     const altsRotacionadas = alts.map((_, pos) => alts[(pos + 4 - deslocamento) % 4]);
     const novaCorreta = (correta + deslocamento) % 4;
