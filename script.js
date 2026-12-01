@@ -63,7 +63,6 @@ let tipoItemAtual = "padrao";
 let modoAtual = "Provas";
 let dificuldadeAtual = "facil";
 let respostasMarcadas = {};
-let tipoCriacaoIA = "materia"; // "materia" | "curso" | "tema"
 let imagemEnviadaDataUrl = "";
 let rascunhoIAGerado = null;
 
@@ -271,7 +270,6 @@ function salvarItensCriados(nivel, lista) {
   localStorage.setItem(chaveItensCriados(nivel), JSON.stringify(lista));
 }
 
-/* NAVEGAÇÃO DE NÍVEIS, MATÉRIAS E BLOCO ADICIONAR MATÉRIA OU CURSO */
 function selecionarNivel(nivel, botaoEl) {
   nivelAtual = nivel;
   document.querySelectorAll(".btn-nivel").forEach(btn => btn.classList.remove("ativo"));
@@ -290,17 +288,16 @@ function renderizarDisciplinas(nivel) {
     ...dados.materias.map(m => ({ ...m, tipoItem: "padrao" })),
     ...criados.map(item => ({
       nome: item.nome,
-      icone: item.icone || (item.tipoItem === "curso" ? "🎓" : item.tipoItem === "tema" ? "💡" : "📘"),
-      tipoItem: item.tipoItem || "materia"
+      icone: item.icone || (item.tipoItem === "tema_unico" ? "💡" : "📘"),
+      tipoItem: item.tipoItem || "bloco_completo"
     }))
   ];
 
   const cardsHtml = todas
     .map(m => {
       let badge = "";
-      if (m.tipoItem === "curso") badge = `<span class="badge-tipo-item">Curso IA</span>`;
-      else if (m.tipoItem === "tema") badge = `<span class="badge-tipo-item">Só Explicação</span>`;
-      else if (m.tipoItem === "materia") badge = `<span class="badge-tipo-item">Matéria IA</span>`;
+      if (m.tipoItem === "tema_unico") badge = `<span class="badge-tipo-item">Tema Único</span>`;
+      else if (m.tipoItem === "bloco_completo") badge = `<span class="badge-tipo-item">Bloco IA</span>`;
 
       const nomeEscapado = m.nome.replace(/'/g, "\\'");
       return `
@@ -331,45 +328,41 @@ function fecharOverlayCriarOpcoes() {
   document.getElementById("overlay-criar-opcoes").style.display = "none";
 }
 
-function abrirConstrutorIA(tipo) {
-  tipoCriacaoIA = tipo;
+function abrirConstrutorIA(tipoAtalho) {
   fecharOverlayCriarOpcoes();
 
   const dadosNivel = NIVEIS_DADOS[nivelAtual] || NIVEIS_DADOS.fund1;
-  const tituloTopo = document.getElementById("ia-titulo-topo");
-  const subTopo = document.getElementById("ia-sub-topo");
-  const labelNome = document.getElementById("ia-label-nome");
-  const inputNome = document.getElementById("ia-tema-input");
+  document.getElementById("ia-titulo-topo").textContent = "✨ Estúdio IA • Novo Bloco ou Tema";
+  document.getElementById("ia-sub-topo").textContent = `Nível selecionado: ${dadosNivel.rotulo}`;
 
-  if (tipo === "materia") {
-    tituloTopo.textContent = "📘 Criar Matéria com IA";
-    subTopo.textContent = `${dadosNivel.rotulo} • Ao abrir, mostra os 4 quadradinhos: Provas, Explicações, Perguntas e Vídeos`;
-    labelNome.textContent = "Nome da Matéria (ex.: Espanhol)";
-    inputNome.placeholder = "Ex.: Espanhol, Redação, Robótica...";
-  } else if (tipo === "curso") {
-    tituloTopo.textContent = "🎓 Criar Curso com IA";
-    subTopo.textContent = `${dadosNivel.rotulo} • Ao abrir, mostra os 4 quadradinhos: Provas, Explicações, Perguntas e Vídeos`;
-    labelNome.textContent = "Nome do Curso";
-    inputNome.placeholder = "Ex.: Curso de Interpretação, Curso de Lógica...";
-  } else {
-    tituloTopo.textContent = "💡 Criar Tema com IA (Só Explicação)";
-    subTopo.textContent = `${dadosNivel.rotulo} • Ao clicar neste tema, aparece apenas a Explicação`;
-    labelNome.textContent = "Nome do Tema";
-    inputNome.placeholder = "Ex.: Verbos no Presente em Espanhol, Frações...";
-  }
+  const radios = document.querySelectorAll('input[name="ia-tipo-criacao"]');
+  radios.forEach(r => {
+    if (tipoAtalho === "tema") {
+      r.checked = r.value === "tema_unico";
+    } else {
+      r.checked = r.value === "bloco_completo";
+    }
+  });
 
   rascunhoIAGerado = null;
-  inputNome.value = "";
+  document.getElementById("ia-tema-input").value = "";
   removerImagemIA();
-  document.getElementById("ia-resultado-conteudo").className = "ia-resultado-vazio";
-  document.getElementById("ia-resultado-conteudo").innerHTML =
-    "Digite o nome, envie uma imagem se desejar e clique em <strong>Gerar com IA</strong> para criar o conteúdo.";
+
+  const resEl = document.getElementById("ia-resultado-conteudo");
+  resEl.className = "ia-resultado-vazio ia-previa-preenchida";
+  resEl.innerHTML =
+    "Escreva um tema, selecione uma imagem se quiser e clique em <strong>Gerar com IA</strong> para montar o conteúdo na hora.";
 
   document.getElementById("tela-cheia-ia").style.display = "block";
 }
 
 function fecharTelaCheiaIA() {
   document.getElementById("tela-cheia-ia").style.display = "none";
+}
+
+function getModoSalvarSelecionado() {
+  const marcado = document.querySelector('input[name="ia-tipo-criacao"]:checked');
+  return marcado ? marcado.value : "bloco_completo";
 }
 
 function preVisualizarImagemIA(event) {
@@ -382,7 +375,7 @@ function preVisualizarImagemIA(event) {
     const wrap = document.getElementById("ia-preview-wrap");
     const img = document.getElementById("ia-preview-img");
     if (img) img.src = imagemEnviadaDataUrl;
-    if (wrap) wrap.style.display = "block";
+    if (wrap) wrap.style.display = "flex";
   };
   leitor.readAsDataURL(arquivo);
 }
@@ -402,37 +395,36 @@ function gerarComInteligenciaArtificial() {
   const nomeFinal = nomeDigitado || (imagemEnviadaDataUrl ? "Conteúdo da Imagem Enviada" : "");
 
   if (!nomeFinal) {
-    alert("Escreva o nome da matéria, curso ou tema (ou envie uma imagem).");
+    alert("Escreva um tema que não tem aí ou selecione uma imagem.");
     return;
   }
 
   const dadosNivel = NIVEIS_DADOS[nivelAtual] || NIVEIS_DADOS.fund1;
+  const modoSalvar = getModoSalvarSelecionado();
   const temImagem = Boolean(imagemEnviadaDataUrl);
 
   const explicacaoIA = temImagem
-    ? `A IA analisou "${nomeFinal}" junto com a imagem enviada para ${dadosNivel.rotulo}. Observe os elementos da imagem, identifique a regra principal e relacione com exemplos do dia a dia.`
-    : `A IA gerou a base de estudo de "${nomeFinal}" para ${dadosNivel.rotulo}, organizando conceitos essenciais, exemplos práticos e revisão passo a passo.`;
+    ? `A IA analisou "${nomeFinal}" junto com a imagem selecionada para ${dadosNivel.rotulo}. Observe os detalhes principais da imagem e conecte com os conceitos essenciais do tema.`
+    : `A IA montou um guia rápido sobre "${nomeFinal}" para ${dadosNivel.rotulo}: divida o assunto em definição principal, aplicação prática e revisão ativa por questões.`;
+
+  const questaoExemplo = `1. Em estudos sobre ${nomeFinal} (${dadosNivel.rotulo}), qual é a melhor forma de consolidar o aprendizado? Resposta correta: associar o conceito central a exemplos práticos e revisar com perguntas.`;
 
   rascunhoIAGerado = {
     nome: nomeFinal,
-    tipoItem: tipoCriacaoIA,
-    icone: tipoCriacaoIA === "curso" ? "🎓" : tipoCriacaoIA === "tema" ? "💡" : (temImagem ? "🖼️" : "📘"),
+    tipoItem: modoSalvar,
+    icone: modoSalvar === "tema_unico" ? "💡" : (temImagem ? "🖼️" : "📘"),
     explicacao: explicacaoIA,
+    questaoExemplo,
     imagem: imagemEnviadaDataUrl || ""
   };
 
   const resEl = document.getElementById("ia-resultado-conteudo");
-  resEl.className = "ia-card-gerado";
-
-  const modoAviso = tipoCriacaoIA === "tema"
-    ? `<div class="ia-questao-preview"><strong>Modo do item:</strong> Ao clicar neste tema no painel, abrirá <strong>apenas a Explicação</strong> gerada pela IA.</div>`
-    : `<div class="ia-questao-preview"><strong>Modo do item:</strong> Ao clicar no painel, abrirá os <strong>4 quadradinhos</strong> completos (Provas, Explicações, Perguntas e Vídeos).</div>`;
-
+  resEl.className = "ia-card-gerado ia-previa-preenchida";
   resEl.innerHTML = `
     <h4>${rascunhoIAGerado.icone} ${rascunhoIAGerado.nome}</h4>
     <p>${rascunhoIAGerado.explicacao}</p>
-    ${temImagem ? `<img src="${imagemEnviadaDataUrl}" alt="Imagem anexada" style="max-width:100%;max-height:170px;border-radius:8px;">` : ""}
-    ${modoAviso}
+    ${temImagem ? `<img src="${imagemEnviadaDataUrl}" alt="Imagem anexada" style="max-width:100%;max-height:150px;border-radius:8px;object-fit:contain;">` : ""}
+    <div class="ia-questao-preview">${rascunhoIAGerado.questaoExemplo}</div>
   `;
 }
 
@@ -441,7 +433,7 @@ function salvarCriacaoIA() {
   const nomeFinal = (rascunhoIAGerado && rascunhoIAGerado.nome) || nomeDigitado || (imagemEnviadaDataUrl ? "Conteúdo da Imagem" : "");
 
   if (!nomeFinal) {
-    alert("Escreva um nome ou envie uma imagem antes de adicionar ao painel.");
+    alert("Escreva um tema ou selecione uma imagem antes de aplicar.");
     return;
   }
 
@@ -449,11 +441,14 @@ function salvarCriacaoIA() {
     gerarComInteligenciaArtificial();
   }
 
+  const modoSalvar = getModoSalvarSelecionado();
+
   const itemObj = {
     nome: nomeFinal,
-    tipoItem: tipoCriacaoIA,
+    tipoItem: modoSalvar,
     icone: rascunhoIAGerado.icone,
     explicacao: rascunhoIAGerado.explicacao,
+    questaoExemplo: rascunhoIAGerado.questaoExemplo,
     imagem: imagemEnviadaDataUrl || ""
   };
 
@@ -475,13 +470,15 @@ function aoClicarDisciplina(nomeMateria, tipoItem) {
   materiaAtual = nomeMateria;
   tipoItemAtual = tipoItem;
 
-  // Se foi criado como "tema", ao clicar aparece apenas a Explicação
-  if (tipoItem === "tema") {
+  // Se for "tema_unico", aparece apenas a Explicação e some após abrir uma vez
+  if (tipoItem === "tema_unico") {
     abrirConteudoModo("Explicações");
+    const atual = getItensCriados(nivelAtual).filter(item => !(item.nome === nomeMateria && item.tipoItem === "tema_unico"));
+    salvarItensCriados(nivelAtual, atual);
+    renderizarDisciplinas(nivelAtual);
     return;
   }
 
-  // Para matérias e cursos (padrão ou criados pela IA), abre os 4 quadradinhos completos
   abrirSeletorModo(nomeMateria);
 }
 
@@ -689,10 +686,10 @@ function renderizarExplicacoes() {
     ? extraIA.explicacao
     : `1. <strong>Conceito Central:</strong> Compreenda a estrutura básica de ${materiaAtual} identificando regras principais, definições e exemplos aplicados.`;
 
-  const dicaExtra = tipoItemAtual === "tema"
+  const dicaExtra = tipoItemAtual === "tema_unico"
     ? `<div class="card-explicacao-tema">
         <h4>💡 Explicação do Tema</h4>
-        <p>Este item foi criado como <strong>Tema</strong> para focar diretamente na explicação clara e objetiva de <strong>${materiaAtual}</strong>.</p>
+        <p>Este item foi gerado como <strong>Tema</strong> para focar diretamente na explicação de <strong>${materiaAtual}</strong>.</p>
       </div>`
     : `<div class="card-explicacao-tema">
         <h4>🧠 Como Estudar com Eficiência</h4>
