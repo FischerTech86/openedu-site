@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -113,12 +113,73 @@
         </button>
       </div>
 
-      <!-- GRELHA DE DISCIPLINAS -->
+      <!-- GRELHA DE DISCIPLINAS + BLOCO ESPECIAL IA -->
       <div id="grid-disciplinas" class="grid-disciplinas"></div>
 
       <!-- BOTÃO SAIR DO SISTEMA -->
       <div class="sair-wrap">
         <button type="button" class="btn-sair-sistema" onclick="sairDoSistema()">Sair do Sistema</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA CHEIA: ESTÚDIO IA / NOVO BLOCO / TEMA ÚNICO -->
+  <section id="tela-cheia-ia" class="tela-cheia-ia" style="display: none;">
+    <div class="tela-cheia-topo">
+      <div>
+        <h2>✨ Estúdio IA • Novo Bloco ou Tema</h2>
+        <p id="ia-sub-nivel">Nível selecionado: Ensino Fundamental I</p>
+      </div>
+      <button type="button" class="btn-voltar-cheia" onclick="fecharTelaCheiaIA()">← Voltar ao Painel</button>
+    </div>
+
+    <div class="tela-cheia-corpo">
+      <div class="ia-coluna-form">
+        <div class="ia-bloco-card">
+          <label for="ia-tema-input">Escreva um tema que não tem aí</label>
+          <input type="text" id="ia-tema-input" placeholder="Ex: Revolução Francesa, Frações, Fotossíntese, Circuitos...">
+
+          <label for="ia-imagem-input">Ou envie uma imagem de referência (foto de caderno, exercício ou quadro)</label>
+          <input type="file" id="ia-imagem-input" accept="image/*" onchange="preVisualizarImagemIA(event)">
+
+          <div id="ia-preview-wrap" class="ia-preview-wrap" style="display: none;">
+            <img id="ia-preview-img" alt="Pré-visualização da imagem enviada">
+            <button type="button" class="btn-remover-img" onclick="removerImagemIA()">Remover imagem</button>
+          </div>
+
+          <label>Como deseja salvar?</label>
+          <div class="ia-opcoes-modo">
+            <label class="ia-radio-card">
+              <input type="radio" name="ia-tipo-criacao" value="bloco_completo" checked>
+              <div>
+                <strong>Criar novo bloco completo</strong>
+                <span>Adiciona um bloco fixo na grade deste nível para estudar sempre que quiser.</span>
+              </div>
+            </label>
+
+            <label class="ia-radio-card">
+              <input type="radio" name="ia-tipo-criacao" value="tema_unico">
+              <div>
+                <strong>Apenas um novo tema (aparece só uma vez)</strong>
+                <span>Gera o conteúdo agora para uso único e some após abrir ou concluir uma vez.</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="ia-acoes-botoes">
+            <button type="button" class="btn-gerar-ia" onclick="gerarComInteligenciaArtificial()">🤖 Gerar com IA</button>
+            <button type="button" class="btn-salvar-bloco-ia" onclick="salvarBlocoOuTemaIA()">✅ Aplicar Escolha</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ia-coluna-resultado">
+        <div class="ia-bloco-card">
+          <h3>Prévia Gerada pela IA</h3>
+          <div id="ia-resultado-conteudo" class="ia-resultado-vazio">
+            Escreva um tema, envie uma imagem e clique em <strong>Gerar com IA</strong> para montar o resumo, o analogia/passo a passo e as questões deste tema.
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -159,23 +220,19 @@
       <h2 id="estudo-cabecalho-titulo">Provas de Língua Portuguesa</h2>
       <p id="estudo-cabecalho-sub" class="estudo-subtitulo">Modo: Provas - Ensino Fundamental I</p>
 
-      <!-- BOTÕES DE DIFICULDADE (PROVAS E PERGUNTAS) -->
       <div id="barra-dificuldades" class="barra-dificuldades">
         <button type="button" class="btn-dif ativo" data-dif="facil" onclick="selecionarDificuldade('facil', this)">Pequeno (Fácil)</button>
         <button type="button" class="btn-dif" data-dif="dificil" onclick="selecionarDificuldade('dificil', this)">Médio (Difícil)</button>
         <button type="button" class="btn-dif" data-dif="muito_dificil" onclick="selecionarDificuldade('muito_dificil', this)">Grande (Muito Difícil)</button>
       </div>
 
-      <!-- STATUS BANCO EXCLUSIVO -->
       <div id="barra-banco-questoes" class="barra-banco-questoes">
         <span id="contador-respondidas">Respondidas: 0/150</span>
         <span id="contador-banco">Banco Exclusivo: 150 Questões</span>
       </div>
 
-      <!-- CONTEÚDO DINÂMICO (QUESTÕES, EXPLICAÇÕES OU VÍDEOS) -->
       <div id="corpo-conteudo-estudo" class="corpo-conteudo-estudo"></div>
 
-      <!-- RODAPÉ DE AÇÕES (REINICIAR E SALVAR PROGRESSO) -->
       <div id="rodape-acoes-estudo" class="rodape-acoes-estudo">
         <button type="button" class="btn-reiniciar" onclick="reiniciarProgressoAtual()">↻ Reiniciar</button>
         <button type="button" class="btn-salvar-progresso" onclick="salvarProgressoAtual()">💾 Salvar Progresso</button>
