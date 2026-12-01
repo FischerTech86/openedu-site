@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gabaritei</title>
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
 </head>
 <body>
 
@@ -45,8 +45,8 @@
       <div id="msg-login" class="aviso-auth" style="display: none;"></div>
 
       <button type="button" class="btn-azul" onclick="fazerLogin()">Acessar o Gabaritei</button>
-      <a href="#" class="link-auth" onclick="alternarAuth('box-recuperar'); return false;">Esqueceu a senha?</a>
-      <a href="#" class="link-auth" onclick="alternarAuth('box-cadastro'); return false;">Você não tem outra conta? Crie uma aqui</a>
+      <button type="button" class="link-auth link-botao" onclick="alternarAuth('box-recuperar')">Esqueceu a senha?</button>
+      <button type="button" class="link-auth link-botao" onclick="alternarAuth('box-cadastro')">Você não tem outra conta? Crie uma aqui</button>
     </section>
 
     <!-- CARD CRIAR CONTA -->
@@ -66,7 +66,7 @@
       <div id="msg-cadastro" class="aviso-auth" style="display: none;"></div>
 
       <button type="button" class="btn-azul" onclick="criarConta()">Cadastrar e Acessar</button>
-      <a href="#" class="link-auth" onclick="alternarAuth('box-login'); return false;">Já tem uma conta? Acesse aqui</a>
+      <button type="button" class="link-auth link-botao" onclick="alternarAuth('box-login')">Já tem uma conta? Acesse aqui</button>
     </section>
 
     <!-- CARD RECUPERAR SENHA -->
@@ -83,7 +83,7 @@
       <div id="resultado-recuperacao" class="resultado-senha" style="display: none;"></div>
 
       <button type="button" class="btn-azul" onclick="recuperarSenha()">Recuperar Minha Senha</button>
-      <a href="#" class="link-auth" onclick="alternarAuth('box-login'); return false;">Voltar para o login</a>
+      <button type="button" class="link-auth link-botao" onclick="alternarAuth('box-login')">Voltar para o login</button>
     </section>
   </main>
 
@@ -141,7 +141,7 @@
           <!-- 1. TEMA DO ESTUDO -->
           <div class="estudio-card">
             <label for="ia-tema-input" class="estudio-card-titulo">1. Tema do estudo</label>
-            <input type="text" id="ia-tema-input" class="estudio-input-tema" placeholder="Ex.: Regra 3, Tratado de Tordesilhas, Frações...">
+            <input type="text" id="ia-tema-input" class="estudio-input-tema" placeholder="Ex.: Tratado de Tordesilhas, Espanhol, Frações...">
           </div>
 
           <!-- 2. IMAGEM DE REFERÊNCIA -->
@@ -295,7 +295,7 @@
       <!-- FILTRO DE TEMA ESPECÍFICO DENTRO DO CONTEÚDO -->
       <div class="barra-filtro-tema">
         <label for="filtro-tema-conteudo">Filtrar tema exato:</label>
-        <input type="text" id="filtro-tema-conteudo" placeholder="Ex.: regra de 3 composta, proporção, fotossíntese..." onkeydown="if(event.key==='Enter'){aplicarFiltroTemaConteudo();}">
+        <input type="text" id="filtro-tema-conteudo" placeholder="Digite o assunto exato..." onkeydown="if(event.key==='Enter'){aplicarFiltroTemaConteudo();}">
         <button type="button" class="btn-filtrar-tema" onclick="aplicarFiltroTemaConteudo()">Filtrar</button>
       </div>
 
@@ -307,7 +307,7 @@
       </div>
 
       <div id="barra-banco-questoes" class="barra-banco-questoes">
-        <span id="contador-respondidas">Respondidas: 0/12</span>
+        <span id="contador-respondidas">Respondidas: 0/5</span>
         <span id="contador-banco">Questões Sob Medida • Sem Repetição</span>
       </div>
 
@@ -325,7 +325,7 @@
 
         <div id="historico-tutor-ia" class="historico-tutor-ia">
           <div class="msg-tutor-ia">
-            Olá! Estou pronta para explicar o tema atual de forma clara, sem enrolação e sem respostas repetidas. Pergunte o que quiser!
+            IA Gabaritei pronta para ajudar no tema atual com explicações diretas e sem repetição.
           </div>
         </div>
 
@@ -422,4 +422,114 @@
       <div class="config-bloco">
         <h3>3. Dados do Perfil de Estudo</h3>
 
-        <label for="cfg-nome-exibicao">Nome de exibição<
+        <label for="cfg-nome-exibicao">Nome de exibição</label>
+        <input type="text" id="cfg-nome-exibicao" placeholder="Seu nome de exibição">
+
+        <label for="cfg-arroba">Nome de usuário (@usuario)</label>
+        <input type="text" id="cfg-arroba" placeholder="@usuario">
+
+        <label for="cfg-avatar-url">Foto de avatar (URL)</label>
+        <input type="text" id="cfg-avatar-url" placeholder="./avatar.png ou URL">
+
+        <label for="cfg-foco-estudo">Objetivo ou Nível</label>
+        <select id="cfg-foco-estudo">
+          <option value="ENEM">ENEM</option>
+          <option value="Concursos">Concursos</option>
+          <option value="Programação">Programação</option>
+          <option value="Idiomas">Idiomas</option>
+        </select>
+
+        <button type="button" class="btn-config-acao" onclick="salvarPerfilEstudo()">Salvar Perfil</button>
+      </div>
+
+      <div class="config-bloco">
+        <h3>4. Privacidade e Gerenciamento da Conta</h3>
+
+        <label class="toggle-linha">
+          <input type="checkbox" id="cfg-notif-login" onchange="salvarNotificacoes()">
+          <span>Avisos de novo login por e-mail</span>
+        </label>
+
+        <label class="toggle-linha">
+          <input type="checkbox" id="cfg-notif-estudo" onchange="salvarNotificacoes()">
+          <span>Lembretes de estudo por e-mail</span>
+        </label>
+
+        <div class="zona-perigo">
+          <h4>Zona de Perigo</h4>
+          <button type="button" class="btn-config-secundario" onclick="exportarDadosLGPD()">Exportar dados (LGPD)</button>
+
+          <div class="exclusao-dupla">
+            <label for="cfg-confirmar-exclusao">Digite <strong>EXCLUIR</strong> para confirmar:</label>
+            <input type="text" id="cfg-confirmar-exclusao" placeholder="Digite EXCLUIR">
+            <button type="button" class="btn-perigo" onclick="excluirContaDefinitivamente()">Excluir conta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SECÇÃO INFERIOR: INFORMAÇÕES DO APP & GUIA COMPLETO -->
+  <section id="secao-guia-app" class="secao-guia">
+    <div class="guia-container">
+      <h2>🚀 Informações do App &amp; Guia Completo</h2>
+      <p class="sub-guia">Tudo o que você precisa saber sobre a plataforma Gabaritei</p>
+
+      <div class="grid-guia">
+        <div class="card-guia">
+          <h4>💡 O que é o Gabaritei?</h4>
+          <p>O ecossistema definitivo de estudos e gamificação desenvolvido pela FichTeck. Projetado para otimizar sua rotina com cronogramas inteligentes, resumos e simulados.</p>
+        </div>
+
+        <div class="card-guia">
+          <h4>🔒 Segurança e Privacidade Total</h4>
+          <p>Seus dados e credenciais são armazenados localmente no seu dispositivo utilizando criptografia via LocalStorage.</p>
+        </div>
+
+        <div class="card-guia">
+          <h4>🧠 Metodologias de Aprendizado</h4>
+          <ul class="lista-metodologias">
+            <li><strong>Repetição Espaçada:</strong> Revisões nos momentos certos.</li>
+            <li><strong>Técnica Pomodoro:</strong> Blocos de estudo com foco máximo.</li>
+            <li><strong>Estudo Ativo:</strong> Simulação prática de provas.</li>
+          </ul>
+        </div>
+
+        <div class="card-guia">
+          <h4>🤖 IA Auxiliadora Gabaritei</h4>
+          <p>Nossa IA integrada responde às suas dúvidas, gera questões inéditas e monta videoaulas internas filtradas pelo tema que você escolher.</p>
+        </div>
+
+        <div class="card-guia">
+          <h4>🏆 Gamificação e Conquistas</h4>
+          <p>Acompanhe suas ofensivas diárias (streaks), ganhe pontos e desbloqueie insígnias conforme avança nas matérias.</p>
+        </div>
+
+        <div class="card-guia">
+          <h4>🔗 Links Rápidos e Termos</h4>
+          <div class="lista-links-rapidos">
+            <button type="button" onclick="abrirInfoGuia('Termos de Serviço', 'O uso da plataforma Gabaritei destina-se exclusivamente a fins educacionais e organização pessoal de estudos.')">📄 Termos de Serviço</button>
+            <button type="button" onclick="abrirInfoGuia('Política de Privacidade', 'Todos os seus dados de conta ficam salvos apenas no navegador do seu dispositivo (LocalStorage).')">🛡️ Política de Privacidade</button>
+            <button type="button" onclick="abrirInfoGuia('Manual do Estudante', '1. Acesse sua conta. 2. Escolha o seu nível de ensino e disciplina. 3. Pratique com Provas, Explicações, Perguntas e Vídeos internos com a IA.')">📖 Manual do Estudante</button>
+            <button type="button" onclick="abrirInfoGuia('Código de Conduta', 'Mantenha a disciplina nos estudos, respeite os prazos das suas revisões e utilize os simulados.')">🤝 Código de Conduta</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="caixa-info-guia" class="caixa-info-guia" style="display: none;">
+        <div class="topo-info-guia">
+          <strong id="titulo-info-guia"></strong>
+          <button type="button" onclick="fecharInfoGuia()">Fechar</button>
+        </div>
+        <p id="texto-info-guia"></p>
+      </div>
+
+      <footer class="rodape-fichteck">
+        © 2026 FichTeck. Todos os direitos reservados. Gabaritei é uma marca registrada.
+      </footer>
+    </div>
+  </section>
+
+  <script src="./script.js?v=4"></script>
+</body>
+</html>
