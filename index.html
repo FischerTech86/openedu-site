@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,26 +8,28 @@
 </head>
 <body>
 
-  <main class="auth-wrapper">
+  <!-- BARRA SUPERIOR FIXA -->
+  <header class="barra-topo-gabaritei" aria-label="Barra superior">
+    <div class="pill-marca">
+      <div class="marca-textos">
+        <strong>Gabaritei</strong>
+        <span>Operada por FichTeck</span>
+      </div>
+    </div>
+
+    <div class="pill-visitante">
+      <span class="bolinha-azul" aria-hidden="true"></span>
+      <span id="status-visitante-texto">Visitante</span>
+    </div>
+
+    <button type="button" id="btn-config-topo" class="pill-config" onclick="abrirConfiguracoes()">
+      ⚙️ Configurações
+    </button>
+  </header>
+
+  <!-- ÁREA DE AUTENTICAÇÃO (LOGIN / CADASTRO / RECUPERAÇÃO) -->
+  <main id="tela-auth" class="auth-wrapper">
     <div id="fundo-estudo" class="fundo-estudo" aria-hidden="true"></div>
-
-    <header class="barra-topo-gabaritei" aria-label="Barra superior">
-      <div class="pill-marca">
-        <div class="marca-textos">
-          <strong>Gabaritei</strong>
-          <span>Operada por FichTeck</span>
-        </div>
-      </div>
-
-      <div class="pill-visitante">
-        <span class="bolinha-azul" aria-hidden="true"></span>
-        <span id="status-visitante-texto">Visitante</span>
-      </div>
-
-      <button type="button" id="btn-config-topo" class="pill-config" onclick="abrirConfiguracoes()">
-        ⚙️ Configurações
-      </button>
-    </header>
 
     <!-- CARD LOGIN -->
     <section id="box-login" class="auth-card">
@@ -83,9 +85,108 @@
       <button type="button" class="btn-azul" onclick="recuperarSenha()">Recuperar Minha Senha</button>
       <a href="#" class="link-auth" onclick="alternarAuth('box-login'); return false;">Voltar para o login</a>
     </section>
+  </main>
 
-    <!-- PAINEL DE CONFIGURAÇÕES -->
-    <section id="box-configuracoes" class="config-panel" style="display: none;">
+  <!-- PAINEL INTERNO DO GABARITEI (APÓS LOGIN) -->
+  <section id="painel-interno" class="painel-interno" style="display: none;">
+    <div class="painel-container">
+      <h1 class="titulo-boas-vindas">Boas-vindas ao Gabaritei!</h1>
+      <p class="sub-boas-vindas">Escolha o seu nível de ensino abaixo para acessar os conteúdos</p>
+
+      <!-- 4 NÍVEIS DE ENSINO -->
+      <div class="niveis-grid">
+        <button type="button" class="btn-nivel ativo" data-nivel="fund1" onclick="selecionarNivel('fund1', this)">
+          <strong>1º ao 5º Ano</strong>
+          <span>FUNDAMENTAL I</span>
+        </button>
+        <button type="button" class="btn-nivel" data-nivel="fund2" onclick="selecionarNivel('fund2', this)">
+          <strong>6º ao 9º Ano</strong>
+          <span>FUNDAMENTAL II</span>
+        </button>
+        <button type="button" class="btn-nivel" data-nivel="medio" onclick="selecionarNivel('medio', this)">
+          <strong>1º ao 3º Ano</strong>
+          <span>ENSINO MÉDIO</span>
+        </button>
+        <button type="button" class="btn-nivel" data-nivel="superior" onclick="selecionarNivel('superior', this)">
+          <strong>Ensino Superior</strong>
+          <span>GRADUAÇÃO</span>
+        </button>
+      </div>
+
+      <!-- GRELHA DE DISCIPLINAS -->
+      <div id="grid-disciplinas" class="grid-disciplinas"></div>
+
+      <!-- BOTÃO SAIR DO SISTEMA -->
+      <div class="sair-wrap">
+        <button type="button" class="btn-sair-sistema" onclick="sairDoSistema()">Sair do Sistema</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERLAY: ESCOLHA DE MODO (PROVAS, EXPLICAÇÕES, PERGUNTAS, VÍDEOS) -->
+  <div id="overlay-modo" class="overlay-escuro" style="display: none;">
+    <div class="caixa-modo">
+      <button type="button" class="btn-fechar-x" onclick="fecharOverlayModo()" aria-label="Fechar">✕</button>
+      <h3 id="modo-titulo-materia">Língua Portuguesa</h3>
+      <p class="modo-sub">Selecione o tipo de conteúdo que deseja acessar:</p>
+
+      <div class="grid-4-modos">
+        <button type="button" class="btn-modo-item" onclick="abrirConteudoModo('Provas')">
+          <span class="icone-modo">📄</span>
+          <strong>Provas</strong>
+        </button>
+        <button type="button" class="btn-modo-item" onclick="abrirConteudoModo('Explicações')">
+          <span class="icone-modo">💡</span>
+          <strong>Explicações</strong>
+        </button>
+        <button type="button" class="btn-modo-item" onclick="abrirConteudoModo('Perguntas')">
+          <span class="icone-modo">❓</span>
+          <strong>Perguntas</strong>
+        </button>
+        <button type="button" class="btn-modo-item" onclick="abrirConteudoModo('Vídeos')">
+          <span class="icone-modo">▶️</span>
+          <strong>Vídeos</strong>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY: TELA DE PROVAS / PERGUNTAS / EXPLICAÇÕES / VÍDEOS -->
+  <div id="overlay-estudo" class="overlay-escuro" style="display: none;">
+    <div class="caixa-estudo-interno">
+      <button type="button" class="btn-fechar-x" onclick="fecharOverlayEstudo()" aria-label="Fechar">✕</button>
+
+      <h2 id="estudo-cabecalho-titulo">Provas de Língua Portuguesa</h2>
+      <p id="estudo-cabecalho-sub" class="estudo-subtitulo">Modo: Provas - Ensino Fundamental I</p>
+
+      <!-- BOTÕES DE DIFICULDADE (PROVAS E PERGUNTAS) -->
+      <div id="barra-dificuldades" class="barra-dificuldades">
+        <button type="button" class="btn-dif ativo" data-dif="facil" onclick="selecionarDificuldade('facil', this)">Pequeno (Fácil)</button>
+        <button type="button" class="btn-dif" data-dif="dificil" onclick="selecionarDificuldade('dificil', this)">Médio (Difícil)</button>
+        <button type="button" class="btn-dif" data-dif="muito_dificil" onclick="selecionarDificuldade('muito_dificil', this)">Grande (Muito Difícil)</button>
+      </div>
+
+      <!-- STATUS BANCO EXCLUSIVO -->
+      <div id="barra-banco-questoes" class="barra-banco-questoes">
+        <span id="contador-respondidas">Respondidas: 0/150</span>
+        <span id="contador-banco">Banco Exclusivo: 150 Questões</span>
+      </div>
+
+      <!-- CONTEÚDO DINÂMICO (QUESTÕES, EXPLICAÇÕES OU VÍDEOS) -->
+      <div id="corpo-conteudo-estudo" class="corpo-conteudo-estudo"></div>
+
+      <!-- RODAPÉ DE AÇÕES (REINICIAR E SALVAR PROGRESSO) -->
+      <div id="rodape-acoes-estudo" class="rodape-acoes-estudo">
+        <button type="button" class="btn-reiniciar" onclick="reiniciarProgressoAtual()">↻ Reiniciar</button>
+        <button type="button" class="btn-salvar-progresso" onclick="salvarProgressoAtual()">💾 Salvar Progresso</button>
+      </div>
+      <div id="msg-progresso-salvo" class="msg-progresso-salvo" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- PAINEL DE CONFIGURAÇÕES (ACESSÍVEL EM QUALQUER TELA) -->
+  <div id="overlay-configuracoes" class="overlay-escuro" style="display: none;">
+    <section id="box-configuracoes" class="config-panel">
       <div class="config-topo">
         <h2>⚙️ Configurações</h2>
         <button type="button" class="btn-fechar-config" onclick="fecharConfiguracoes()">Voltar</button>
@@ -199,8 +300,9 @@
         </div>
       </div>
     </section>
-  </main>
+  </div>
 
+  <!-- SECÇÃO INFERIOR: INFORMAÇÕES DO APP & GUIA COMPLETO -->
   <section id="secao-guia-app" class="secao-guia">
     <div class="guia-container">
       <h2>🚀 Informações do App &amp; Guia Completo</h2>
@@ -241,7 +343,7 @@
           <div class="lista-links-rapidos">
             <button type="button" onclick="abrirInfoGuia('Termos de Serviço', 'O uso da plataforma Gabaritei destina-se exclusivamente a fins educacionais e organização pessoal de estudos.')">📄 Termos de Serviço</button>
             <button type="button" onclick="abrirInfoGuia('Política de Privacidade', 'Todos os seus dados de conta ficam salvos apenas no navegador do seu dispositivo (LocalStorage).')">🛡️ Política de Privacidade</button>
-            <button type="button" onclick="abrirInfoGuia('Manual do Estudante', '1. Acesse sua conta. 2. Consulte o guia e as metodologias. 3. Organize sua rotina de estudos com foco e constância.')">📖 Manual do Estudante</button>
+            <button type="button" onclick="abrirInfoGuia('Manual do Estudante', '1. Acesse sua conta. 2. Escolha o seu nível de ensino e disciplina. 3. Pratique com Provas, Explicações, Perguntas e Vídeos.')">📖 Manual do Estudante</button>
             <button type="button" onclick="abrirInfoGuia('Código de Conduta', 'Mantenha a disciplina nos estudos, respeite os prazos das suas revisões e utilize os simulados.')">🤝 Código de Conduta</button>
           </div>
         </div>
