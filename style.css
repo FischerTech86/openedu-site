@@ -15,33 +15,118 @@ body {
   overflow: hidden;
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   background-color: #060b19;
   background-image: radial-gradient(#1e293b 1.25px, transparent 1.25px);
   background-size: 16px 16px;
-  padding: 3.5rem 1.25rem 1.5rem;
+  padding: 4.5rem 1.25rem 1.5rem;
 }
 
-/* Botão Configurações no canto superior direito */
-.btn-config-topo {
+/* Barra superior no formato pedido (sem sacola, Gabaritei, bolinha azul em Visitante, Configurações) */
+.barra-topo-gabaritei {
   position: fixed;
-  top: 14px;
-  right: 14px;
-  left: auto;
+  top: 12px;
+  left: 12px;
+  right: 12px;
   z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.pill-marca,
+.pill-visitante,
+.pill-config {
+  pointer-events: auto;
   background-color: #0b1224;
-  color: #f8fafc;
   border: 1px solid #1e293b;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 0.8rem;
+  border-radius: 999px;
+  color: #f8fafc;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.pill-marca {
+  display: flex;
+  align-items: center;
+  padding: 6px 14px;
+}
+
+.marca-textos {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.marca-textos strong {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.marca-textos span {
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+
+.pill-visitante {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.bolinha-azul {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #3b82f6;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.pill-config {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-.btn-config-topo:hover {
+.pill-config:hover {
   border-color: #3b82f6;
+}
+
+@media (max-width: 600px) {
+  .barra-topo-gabaritei {
+    gap: 6px;
+  }
+
+  .pill-marca {
+    padding: 5px 10px;
+  }
+
+  .marca-textos strong {
+    font-size: 0.78rem;
+  }
+
+  .marca-textos span {
+    font-size: 0.62rem;
+  }
+
+  .pill-visitante,
+  .pill-config {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+  }
 }
 
 .fundo-estudo {
