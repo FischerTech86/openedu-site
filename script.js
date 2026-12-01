@@ -4,16 +4,107 @@ const SIMBOLOS_ESTUDO = [
   "+", "−", "×", "÷", "=", "π", "∑", "√", "Δ", "∞", "α", "β", "H₂O", "E=mc²"
 ];
 
+const NIVEIS_DADOS = {
+  fund1: {
+    rotulo: "Ensino Fundamental I",
+    materias: [
+      { nome: "Alfabetização e Letramento", icone: "🧠" },
+      { nome: "Tabuada e Matemática Ilustrada", icone: "🧮" },
+      { nome: "Descoberta das Ciências", icone: "🌍" },
+      { nome: "Leitura de Contos e Interpretação", icone: "📖" },
+      { nome: "Jogos de Raciocínio Lógico", icone: "🧩" },
+      { nome: "Introdução à História e Linhas do Tempo", icone: "⏳" },
+      { nome: "Mapas, Climas e Regiões", icone: "🗺️" },
+      { nome: "Educação Financeira e Poupança", icone: "🪙" }
+    ]
+  },
+  fund2: {
+    rotulo: "Ensino Fundamental II",
+    materias: [
+      { nome: "Língua Portuguesa", icone: "📘" },
+      { nome: "Matemática", icone: "📐" },
+      { nome: "Ciências da Natureza", icone: "🧪" },
+      { nome: "História", icone: "🏛️" },
+      { nome: "Geografia", icone: "🌐" },
+      { nome: "Língua Inglesa", icone: "🗣️" },
+      { nome: "Artes", icone: "🎨" },
+      { nome: "Ensino Religioso", icone: "🕊️" }
+    ]
+  },
+  medio: {
+    rotulo: "Ensino Médio",
+    materias: [
+      { nome: "Língua Portuguesa e Literatura", icone: "📚" },
+      { nome: "Matemática e Suas Tecnologias", icone: "📊" },
+      { nome: "Física", icone: "⚡" },
+      { nome: "Química", icone: "⚗️" },
+      { nome: "Biologia", icone: "🧬" },
+      { nome: "História Geral e do Brasil", icone: "🏺" },
+      { nome: "Geografia e Atualidades", icone: "🧭" },
+      { nome: "Filosofia e Sociologia", icone: "🦉" }
+    ]
+  },
+  superior: {
+    rotulo: "Ensino Superior - Graduação",
+    materias: [
+      { nome: "Cálculo Diferencial e Integral", icone: "∫" },
+      { nome: "Algoritmos e Estrutura de Dados", icone: "💻" },
+      { nome: "Metodologia Científica", icone: "🔬" },
+      { nome: "Direito Constitucional", icone: "⚖️" },
+      { nome: "Administração e Gestão", icone: "📈" },
+      { nome: "Anatomia e Fisiologia", icone: "🩺" }
+    ]
+  }
+};
+
+let nivelAtual = "fund1";
+let materiaAtual = "";
+let modoAtual = "Provas";
+let dificuldadeAtual = "facil";
+let respostasMarcadas = {};
+
 document.addEventListener("DOMContentLoaded", () => {
   criarChuvaEstudo();
-  atualizarSeloVisitante();
+  verificarSessaoInicial();
 });
+
+function verificarSessaoInicial() {
+  const ativo = localStorage.getItem("gabaritei_user_ativo");
+  atualizarSeloVisitante();
+  if (ativo) {
+    mostrarPainelInterno();
+  } else {
+    mostrarTelaAuth();
+  }
+}
 
 function atualizarSeloVisitante() {
   const el = document.getElementById("status-visitante-texto");
   if (!el) return;
   const ativo = localStorage.getItem("gabaritei_user_ativo");
-  el.textContent = ativo ? `Visitante • ${ativo}` : "Visitante";
+  el.textContent = ativo ? ativo : "Visitante";
+}
+
+function mostrarTelaAuth() {
+  const auth = document.getElementById("tela-auth");
+  const painel = document.getElementById("painel-interno");
+  if (auth) auth.style.display = "flex";
+  if (painel) painel.style.display = "none";
+}
+
+function mostrarPainelInterno() {
+  const auth = document.getElementById("tela-auth");
+  const painel = document.getElementById("painel-interno");
+  if (auth) auth.style.display = "none";
+  if (painel) painel.style.display = "block";
+  renderizarDisciplinas(nivelAtual);
+}
+
+function sairDoSistema() {
+  localStorage.removeItem("gabaritei_user_ativo");
+  atualizarSeloVisitante();
+  alternarAuth("box-login");
+  mostrarTelaAuth();
 }
 
 function criarChuvaEstudo() {
@@ -42,9 +133,6 @@ function mostrarAviso(idElemento, texto) {
 }
 
 function alternarAuth(idBox) {
-  const config = document.getElementById("box-configuracoes");
-  if (config) config.style.display = "none";
-
   ["box-login", "box-cadastro", "box-recuperar"].forEach(id => {
     const box = document.getElementById(id);
     if (box) box.style.display = id === idBox ? "flex" : "none";
@@ -123,7 +211,7 @@ function criarConta() {
   salvarContas(contas);
   localStorage.setItem("gabaritei_user_ativo", usuario);
   atualizarSeloVisitante();
-  mostrarAviso("msg-cadastro", `Conta <strong>${usuario}</strong> criada com sucesso!`);
+  mostrarPainelInterno();
 }
 
 function fazerLogin() {
@@ -141,7 +229,7 @@ function fazerLogin() {
     salvarContas(contas);
     localStorage.setItem("gabaritei_user_ativo", usuario);
     atualizarSeloVisitante();
-    mostrarAviso("msg-login", `Bem-vindo, <strong>${usuario}</strong>! Login confirmado.`);
+    mostrarPainelInterno();
   } else {
     mostrarAviso("msg-login", "Usuário ou senha incorretos.");
   }
@@ -166,21 +254,261 @@ function recuperarSenha() {
   mostrarAviso("resultado-recuperacao", `Sua senha para <strong>${usuario}</strong> é: <strong>${conta.senha}</strong>`);
 }
 
-function abrirConfiguracoes() {
-  ["box-login", "box-cadastro", "box-recuperar"].forEach(id => {
-    const box = document.getElementById(id);
-    if (box) box.style.display = "none";
+/* NAVEGAÇÃO DE NÍVEIS, MATÉRIAS E MODOS */
+function selecionarNivel(nivel, botaoEl) {
+  nivelAtual = nivel;
+  document.querySelectorAll(".btn-nivel").forEach(btn => btn.classList.remove("ativo"));
+  if (botaoEl) botaoEl.classList.add("ativo");
+  renderizarDisciplinas(nivel);
+}
+
+function renderizarDisciplinas(nivel) {
+  const grid = document.getElementById("grid-disciplinas");
+  if (!grid) return;
+
+  const dados = NIVEIS_DADOS[nivel] || NIVEIS_DADOS.fund1;
+  grid.innerHTML = dados.materias
+    .map(m => `
+      <button type="button" class="card-materia" onclick="abrirSeletorModo('${m.nome.replace(/'/g, "\\'")}')">
+        <span class="card-materia-icone">${m.icone}</span>
+        <span>${m.nome}</span>
+      </button>
+    `)
+    .join("");
+}
+
+function abrirSeletorModo(nomeMateria) {
+  materiaAtual = nomeMateria;
+  document.getElementById("modo-titulo-materia").textContent = nomeMateria;
+  document.getElementById("overlay-modo").style.display = "flex";
+}
+
+function fecharOverlayModo() {
+  document.getElementById("overlay-modo").style.display = "none";
+}
+
+function abrirConteudoModo(modo) {
+  modoAtual = modo;
+  fecharOverlayModo();
+
+  const dadosNivel = NIVEIS_DADOS[nivelAtual] || NIVEIS_DADOS.fund1;
+  document.getElementById("estudo-cabecalho-titulo").textContent = `${modo} de ${materiaAtual}`;
+  document.getElementById("estudo-cabecalho-sub").textContent = `Modo: ${modo} - ${dadosNivel.rotulo}`;
+
+  const barraDif = document.getElementById("barra-dificuldades");
+  const barraBanco = document.getElementById("barra-banco-questoes");
+  const rodapeAcoes = document.getElementById("rodape-acoes-estudo");
+  const msgSalvo = document.getElementById("msg-progresso-salvo");
+  if (msgSalvo) msgSalvo.style.display = "none";
+
+  const ehModoQuestoes = modo === "Provas" || modo === "Perguntas";
+  barraDif.style.display = ehModoQuestoes ? "flex" : "none";
+  barraBanco.style.display = ehModoQuestoes ? "flex" : "none";
+  rodapeAcoes.style.display = ehModoQuestoes ? "flex" : "none";
+
+  if (ehModoQuestoes) {
+    carregarProgressoSalvo();
+    renderizarQuestoes();
+  } else if (modo === "Explicações") {
+    renderizarExplicacoes();
+  } else {
+    renderizarVideos();
+  }
+
+  document.getElementById("overlay-estudo").style.display = "flex";
+}
+
+function fecharOverlayEstudo() {
+  document.getElementById("overlay-estudo").style.display = "none";
+}
+
+function selecionarDificuldade(dif, btnEl) {
+  dificuldadeAtual = dif;
+  document.querySelectorAll(".btn-dif").forEach(b => b.classList.remove("ativo"));
+  if (btnEl) btnEl.classList.add("ativo");
+  carregarProgressoSalvo();
+  renderizarQuestoes();
+}
+
+function chaveProgresso() {
+  const user = localStorage.getItem("gabaritei_user_ativo") || "visitante";
+  return `gabaritei_prog_${user}_${nivelAtual}_${materiaAtual}_${modoAtual}_${dificuldadeAtual}`;
+}
+
+function carregarProgressoSalvo() {
+  respostasMarcadas = JSON.parse(localStorage.getItem(chaveProgresso()) || "{}");
+}
+
+function salvarProgressoAtual() {
+  localStorage.setItem(chaveProgresso(), JSON.stringify(respostasMarcadas));
+  const msg = document.getElementById("msg-progresso-salvo");
+  if (msg) {
+    msg.style.display = "block";
+    msg.textContent = "Progresso salvo neste dispositivo.";
+  }
+}
+
+function reiniciarProgressoAtual() {
+  respostasMarcadas = {};
+  localStorage.removeItem(chaveProgresso());
+  const msg = document.getElementById("msg-progresso-salvo");
+  if (msg) msg.style.display = "none";
+  renderizarQuestoes();
+}
+
+function gerarBanco150Questoes(materia, nivelRotulo, dif) {
+  const rotuloDif = dif === "facil" ? "Nível Fácil" : dif === "dificil" ? "Nível Difícil" : "Nível Muito Difícil";
+  const questoes = [];
+
+  for (let i = 1; i <= 150; i++) {
+    const correta = (i - 1) % 4;
+    questoes.push({
+      numero: i,
+      enunciado: `${i}. (${rotuloDif} — ${nivelRotulo}) Sobre os fundamentos e aplicações de ${materia}, assinale a alternativa correta:`,
+      alternativas: [
+        `A análise estruturada dos conceitos de ${materia} fortalece a interpretação e a resolução de problemas no cotidiano escolar.`,
+        `Os conteúdos de ${materia} não possuem relação com a prática nem com o desenvolvimento do raciocínio crítico.`,
+        `A memorização isolada sem compreensão substitui completamente a leitura e a revisão ativa em ${materia}.`,
+        `O estudo de ${materia} deve descartar exemplos práticos e exercícios progressivos de fixação.`
+      ],
+      correta: 0,
+      explicacao: `Dominar os conceitos essenciais de ${materia} com leitura atenta e prática contínua garante segurança nas avaliações e consolidada compreensão do tema.`
+    });
+
+    // Alterna a posição da resposta correta de forma determinística
+    if (correta !== 0) {
+      const temp = questoes[i - 1].alternativas[0];
+      questoes[i - 1].alternativas[0] = questoes[i - 1].alternativas[correta];
+      questoes[i - 1].alternativas[correta] = temp;
+      questoes[i - 1].correta = correta;
+    }
+  }
+
+  return questoes;
+}
+
+function renderizarQuestoes() {
+  const corpo = document.getElementById("corpo-conteudo-estudo");
+  const dadosNivel = NIVEIS_DADOS[nivelAtual] || NIVEIS_DADOS.fund1;
+  const questoes = gerarBanco150Questoes(materiaAtual, dadosNivel.rotulo, dificuldadeAtual);
+
+  atualizarContadorRespondidas();
+
+  corpo.innerHTML = questoes
+    .map(q => {
+      const escolhida = respostasMarcadas[q.numero];
+      const jaRespondeu = escolhida !== undefined;
+      const acertou = jaRespondeu && escolhida === q.correta;
+
+      const botoesHtml = q.alternativas
+        .map((alt, idx) => {
+          let classeExtra = "";
+          if (jaRespondeu) {
+            if (idx === q.correta) classeExtra = "correta";
+            else if (idx === escolhida) classeExtra = "errada";
+          }
+          return `<button type="button" class="btn-alternativa ${classeExtra}" onclick="responderQuestao(${q.numero}, ${idx}, ${q.correta})">${alt}</button>`;
+        })
+        .join("");
+
+      const feedbackHtml = jaRespondeu
+        ? `<div class="feedback-questao ${acertou ? "acerto" : "erro"}">
+            <span class="${acertou ? "feedback-titulo-acerto" : "feedback-titulo-erro"}">
+              ${acertou ? "✔ Você acertou!" : "✖ Você errou!"}
+            </span>
+            <span class="feedback-explicacao"><strong>Explicação:</strong> ${q.explicacao}</span>
+          </div>`
+        : "";
+
+      return `
+        <div class="bloco-questao" id="questao-bloco-${q.numero}">
+          <p class="enunciado-questao">${q.enunciado}</p>
+          <div class="lista-alternativas">${botoesHtml}</div>
+          ${feedbackHtml}
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function responderQuestao(numeroQuestao, indiceEscolhido, indiceCorreto) {
+  respostasMarcadas[numeroQuestao] = indiceEscolhido;
+  atualizarContadorRespondidas();
+
+  const bloco = document.getElementById(`questao-bloco-${numeroQuestao}`);
+  if (!bloco) return;
+
+  const botoes = bloco.querySelectorAll(".btn-alternativa");
+  botoes.forEach((btn, idx) => {
+    btn.classList.remove("correta", "errada");
+    if (idx === indiceCorreto) btn.classList.add("correta");
+    else if (idx === indiceEscolhido) btn.classList.add("errada");
   });
 
-  const painel = document.getElementById("box-configuracoes");
-  if (painel) painel.style.display = "block";
+  const acertou = indiceEscolhido === indiceCorreto;
+  const dadosNivel = NIVEIS_DADOS[nivelAtual] || NIVEIS_DADOS.fund1;
+  const questaoObj = gerarBanco150Questoes(materiaAtual, dadosNivel.rotulo, dificuldadeAtual)[numeroQuestao - 1];
+
+  let fb = bloco.querySelector(".feedback-questao");
+  if (!fb) {
+    fb = document.createElement("div");
+    bloco.appendChild(fb);
+  }
+  fb.className = `feedback-questao ${acertou ? "acerto" : "erro"}`;
+  fb.innerHTML = `
+    <span class="${acertou ? "feedback-titulo-acerto" : "feedback-titulo-erro"}">
+      ${acertou ? "✔ Você acertou!" : "✖ Você errou!"}
+    </span>
+    <span class="feedback-explicacao"><strong>Explicação:</strong> ${questaoObj.explicacao}</span>
+  `;
+}
+
+function atualizarContadorRespondidas() {
+  const totalResp = Object.keys(respostasMarcadas).length;
+  const el = document.getElementById("contador-respondidas");
+  if (el) el.textContent = `Respondidas: ${totalResp}/150`;
+}
+
+function renderizarExplicacoes() {
+  const corpo = document.getElementById("corpo-conteudo-estudo");
+  const dadosNivel = NIVEIS_DADOS[nivelAtual] || NIVEIS_DADOS.fund1;
+
+  corpo.innerHTML = `
+    <div class="card-explicacao-tema">
+      <h4>📘 Resumo Guiado — ${materiaAtual} (${dadosNivel.rotulo})</h4>
+      <p>1. <strong>Conceito Central:</strong> Compreenda a estrutura básica de ${materiaAtual} identificando regras principais, definições e exemplos aplicados.</p>
+    </div>
+    <div class="card-explicacao-tema">
+      <h4>🧠 Como Estudar com Eficiência</h4>
+      <p>• Leia a teoria em blocos curtos de 25 minutos (Pomodoro).<br>• Faça anotações com suas próprias palavras.<br>• Resolva ao menos 10 questões no modo <strong>Provas</strong> ou <strong>Perguntas</strong> logo após a leitura.</p>
+    </div>
+  `;
+}
+
+function renderizarVideos() {
+  const corpo = document.getElementById("corpo-conteudo-estudo");
+  const dadosNivel = NIVEIS_DADOS[nivelAtual] || NIVEIS_DADOS.fund1;
+  const termoBusca = encodeURIComponent(`aula ${materiaAtual} ${dadosNivel.rotulo}`);
+
+  corpo.innerHTML = `
+    <div class="card-video-tema">
+      <h4>🎬 Videoaulas Recomendadas — ${materiaAtual}</h4>
+      <p>Acesse aulas selecionadas para o nível <strong>${dadosNivel.rotulo}</strong> e acompanhe com seu caderno de resumo.</p>
+      <a class="link-video-estudo" href="https://www.youtube.com/results?search_query=${termoBusca}" target="_blank" rel="noopener noreferrer">
+        Abrir Videoaulas de ${materiaAtual}
+      </a>
+    </div>
+  `;
+}
+
+/* CONFIGURAÇÕES */
+function abrirConfiguracoes() {
+  document.getElementById("overlay-configuracoes").style.display = "flex";
   carregarDadosConfiguracoes();
 }
 
 function fecharConfiguracoes() {
-  const painel = document.getElementById("box-configuracoes");
-  if (painel) painel.style.display = "none";
-  alternarAuth("box-login");
+  document.getElementById("overlay-configuracoes").style.display = "none";
 }
 
 function carregarDadosConfiguracoes() {
@@ -450,6 +778,7 @@ function excluirContaDefinitivamente() {
   atualizarSeloVisitante();
   document.getElementById("cfg-confirmar-exclusao").value = "";
   fecharConfiguracoes();
+  mostrarTelaAuth();
 }
 
 function abrirInfoGuia(titulo, texto) {
