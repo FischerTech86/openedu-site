@@ -312,31 +312,48 @@ function renderizarDisciplinas(nivel) {
     .join("");
 
   const blocoAdicionar = `
-    <button type="button" class="card-materia card-adicionar-bloco" onclick="abrirConstrutorIA('bloco_completo')">
+    <button type="button" id="btn-adicionar-materia-curso" class="card-materia card-adicionar-bloco">
       <span class="card-materia-icone">➕</span>
       <span>Adicionar Matéria ou Curso</span>
     </button>
   `;
 
   grid.innerHTML = cardsHtml + blocoAdicionar;
+
+  const btnAdd = document.getElementById("btn-adicionar-materia-curso");
+  if (btnAdd) {
+    btnAdd.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      abrirConstrutorIA("bloco_completo");
+    });
+  }
 }
 
 function abrirConstrutorIA(modoPadrao) {
+  const telaIA = document.getElementById("tela-cheia-ia");
+  if (!telaIA) return;
+
   const dadosNivel = NIVEIS_DADOS[nivelAtual] || NIVEIS_DADOS.fund1;
-  document.getElementById("ia-titulo-topo").textContent = "✨ Estúdio IA • Novo Bloco ou Tema";
-  document.getElementById("ia-sub-topo").textContent = `Nível selecionado: ${dadosNivel.rotulo}`;
+  const tituloTopo = document.getElementById("ia-titulo-topo");
+  const subTopo = document.getElementById("ia-sub-topo");
+  const temaInput = document.getElementById("ia-tema-input");
+
+  if (tituloTopo) tituloTopo.textContent = "✨ Estúdio IA • Novo Bloco ou Tema";
+  if (subTopo) subTopo.textContent = `Nível selecionado: ${dadosNivel.rotulo}`;
+  if (temaInput) temaInput.value = "";
 
   selecionarModoSalvarIA(modoPadrao || "bloco_completo");
   rascunhoIAGerado = null;
-  document.getElementById("ia-tema-input").value = "";
   removerImagemIA();
   resetarPreviaVaziaIA();
 
-  document.getElementById("tela-cheia-ia").style.display = "block";
+  telaIA.style.display = "block";
 }
 
 function fecharTelaCheiaIA() {
-  document.getElementById("tela-cheia-ia").style.display = "none";
+  const telaIA = document.getElementById("tela-cheia-ia");
+  if (telaIA) telaIA.style.display = "none";
 }
 
 function selecionarModoSalvarIA(modo) {
