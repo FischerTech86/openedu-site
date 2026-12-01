@@ -262,6 +262,13 @@ body {
   text-decoration: underline;
 }
 
+.link-botao {
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
 .resultado-senha,
 .aviso-auth {
   background: #eff6ff;
