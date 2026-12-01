@@ -113,7 +113,7 @@
         </button>
       </div>
 
-      <!-- GRELHA DE DISCIPLINAS + BLOCO ESPECIAL IA -->
+      <!-- GRELHA DE DISCIPLINAS + BLOCO ADICIONAR MATÉRIA OU CURSO -->
       <div id="grid-disciplinas" class="grid-disciplinas"></div>
 
       <!-- BOTÃO SAIR DO SISTEMA -->
@@ -123,12 +123,40 @@
     </div>
   </section>
 
-  <!-- TELA CHEIA: ESTÚDIO IA / NOVO BLOCO / TEMA ÚNICO -->
+  <!-- OVERLAY COM 4 QUADRADINHOS: CRIAR MATÉRIA, CRIAR CURSO, CRIAR TEMA, IA & IMAGEM -->
+  <div id="overlay-criar-opcoes" class="overlay-escuro" style="display: none;">
+    <div class="caixa-modo caixa-4-criacao">
+      <button type="button" class="btn-fechar-x" onclick="fecharOverlayCriarOpcoes()" aria-label="Fechar">✕</button>
+      <h3>Adicionar Matéria ou Curso</h3>
+      <p class="modo-sub">Escolha o que deseja criar com Inteligência Artificial:</p>
+
+      <div class="grid-4-modos">
+        <button type="button" class="btn-modo-item" onclick="abrirConstrutorIA('materia')">
+          <span class="icone-modo">📘</span>
+          <strong>Criar Matéria</strong>
+        </button>
+        <button type="button" class="btn-modo-item" onclick="abrirConstrutorIA('curso')">
+          <span class="icone-modo">🎓</span>
+          <strong>Criar Curso</strong>
+        </button>
+        <button type="button" class="btn-modo-item" onclick="abrirConstrutorIA('tema')">
+          <span class="icone-modo">💡</span>
+          <strong>Criar Tema</strong>
+        </button>
+        <button type="button" class="btn-modo-item" onclick="abrirConstrutorIA('materia')">
+          <span class="icone-modo">🤖</span>
+          <strong>IA / Imagem</strong>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA CHEIA: CRIADOR COM IA (MATÉRIA, CURSO OU TEMA + IMAGEM) -->
   <section id="tela-cheia-ia" class="tela-cheia-ia" style="display: none;">
     <div class="tela-cheia-topo">
       <div>
-        <h2>✨ Estúdio IA • Novo Bloco ou Tema</h2>
-        <p id="ia-sub-nivel">Nível selecionado: Ensino Fundamental I</p>
+        <h2 id="ia-titulo-topo">✨ Criar Matéria com IA</h2>
+        <p id="ia-sub-topo">Nível selecionado: Ensino Fundamental I • Inclui Provas, Explicações, Perguntas e Vídeos</p>
       </div>
       <button type="button" class="btn-voltar-cheia" onclick="fecharTelaCheiaIA()">← Voltar ao Painel</button>
     </div>
@@ -136,10 +164,10 @@
     <div class="tela-cheia-corpo">
       <div class="ia-coluna-form">
         <div class="ia-bloco-card">
-          <label for="ia-tema-input">Escreva um tema que não tem aí</label>
-          <input type="text" id="ia-tema-input" placeholder="Ex: Revolução Francesa, Frações, Fotossíntese, Circuitos...">
+          <label id="ia-label-nome" for="ia-tema-input">Nome da Matéria (ex.: Espanhol)</label>
+          <input type="text" id="ia-tema-input" placeholder="Ex.: Espanhol, Robótica, Redação, Frações...">
 
-          <label for="ia-imagem-input">Ou envie uma imagem de referência (foto de caderno, exercício ou quadro)</label>
+          <label for="ia-imagem-input">Enviar imagem de referência (opcional — foto de livro, caderno ou quadro)</label>
           <input type="file" id="ia-imagem-input" accept="image/*" onchange="preVisualizarImagemIA(event)">
 
           <div id="ia-preview-wrap" class="ia-preview-wrap" style="display: none;">
@@ -147,28 +175,9 @@
             <button type="button" class="btn-remover-img" onclick="removerImagemIA()">Remover imagem</button>
           </div>
 
-          <label>Como deseja salvar?</label>
-          <div class="ia-opcoes-modo">
-            <label class="ia-radio-card">
-              <input type="radio" name="ia-tipo-criacao" value="bloco_completo" checked>
-              <div>
-                <strong>Criar novo bloco completo</strong>
-                <span>Adiciona um bloco fixo na grade deste nível para estudar sempre que quiser.</span>
-              </div>
-            </label>
-
-            <label class="ia-radio-card">
-              <input type="radio" name="ia-tipo-criacao" value="tema_unico">
-              <div>
-                <strong>Apenas um novo tema (aparece só uma vez)</strong>
-                <span>Gera o conteúdo agora para uso único e some após abrir ou concluir uma vez.</span>
-              </div>
-            </label>
-          </div>
-
           <div class="ia-acoes-botoes">
             <button type="button" class="btn-gerar-ia" onclick="gerarComInteligenciaArtificial()">🤖 Gerar com IA</button>
-            <button type="button" class="btn-salvar-bloco-ia" onclick="salvarBlocoOuTemaIA()">✅ Aplicar Escolha</button>
+            <button type="button" class="btn-salvar-bloco-ia" onclick="salvarCriacaoIA()">✅ Adicionar ao Painel</button>
           </div>
         </div>
       </div>
@@ -177,14 +186,14 @@
         <div class="ia-bloco-card">
           <h3>Prévia Gerada pela IA</h3>
           <div id="ia-resultado-conteudo" class="ia-resultado-vazio">
-            Escreva um tema, envie uma imagem e clique em <strong>Gerar com IA</strong> para montar o resumo, o analogia/passo a passo e as questões deste tema.
+            Digite o nome (ex.: <strong>Espanhol</strong>), envie uma imagem se quiser e clique em <strong>Gerar com IA</strong> para montar o conteúdo na hora.
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- OVERLAY: ESCOLHA DE MODO (PROVAS, EXPLICAÇÕES, PERGUNTAS, VÍDEOS) -->
+  <!-- OVERLAY COM 4 QUADRADINHOS DA MATÉRIA/CURSO (PROVAS, EXPLICAÇÕES, PERGUNTAS, VÍDEOS) -->
   <div id="overlay-modo" class="overlay-escuro" style="display: none;">
     <div class="caixa-modo">
       <button type="button" class="btn-fechar-x" onclick="fecharOverlayModo()" aria-label="Fechar">✕</button>
