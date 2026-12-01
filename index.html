@@ -11,9 +11,23 @@
   <main class="auth-wrapper">
     <div id="fundo-estudo" class="fundo-estudo" aria-hidden="true"></div>
 
-    <button type="button" id="btn-config-topo" class="btn-config-topo" onclick="abrirConfiguracoes()">
-      ⚙️ Configurações
-    </button>
+    <header class="barra-topo-gabaritei" aria-label="Barra superior">
+      <div class="pill-marca">
+        <div class="marca-textos">
+          <strong>Gabaritei</strong>
+          <span>Operada por FichTeck</span>
+        </div>
+      </div>
+
+      <div class="pill-visitante">
+        <span class="bolinha-azul" aria-hidden="true"></span>
+        <span id="status-visitante-texto">Visitante</span>
+      </div>
+
+      <button type="button" id="btn-config-topo" class="pill-config" onclick="abrirConfiguracoes()">
+        ⚙️ Configurações
+      </button>
+    </header>
 
     <!-- CARD LOGIN -->
     <section id="box-login" class="auth-card">
@@ -134,7 +148,7 @@
         <p class="config-sub" style="margin-top: 10px;">Sessões Ativas:</p>
         <ul id="lista-sessoes-ativas" class="lista-sessoes"></ul>
 
-        <button type="button" class="btn-config-secundario" onclick="sairOutrosDispositivos()">Sair de todos os dispositivos</button>
+        <button type="button" class="btn-config-secundario" onclick="sairOutrosDispositivos()">Sair de todos os outros dispositivos</button>
       </div>
 
       <div class="config-bloco">
