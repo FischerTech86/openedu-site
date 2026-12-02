@@ -3,117 +3,215 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EstudaIA - Plataforma Completa de Estudos</title>
+  <title>Gabaritei! - Plataforma Completa de Estudos</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-container">
-    <!-- MENU LATERAL (SIDEBAR) -->
+  <div class="app-layout">
+    <!-- MENU LATERAL FIXO -->
     <aside class="sidebar">
-      <div class="sidebar-header">
-        <div class="logo">🎓 <span>Estuda<strong>IA</strong></span></div>
+      <div class="sidebar-brand">
+        <span class="brand-icon">🎓</span>
+        <span class="brand-name">Gabaritei<strong>!</strong></span>
       </div>
 
-      <nav class="sidebar-nav">
-        <button class="nav-item active" data-section="materias">📚 Matérias & Cursos</button>
-        <button class="nav-item" data-section="questoes">📝 Banco de Questões</button>
-        <button class="nav-item" data-section="redacao">✍️ Central de Redação</button>
-        <button class="nav-item" data-section="biblioteca">📖 Biblioteca de Livros</button>
-        <button class="nav-item" data-section="revisao">🧠 Revisão & Cronograma</button>
+      <nav class="sidebar-menu">
+        <button class="menu-btn active" onclick="trocarSecao('materias', this)">📚 Matérias & Cursos</button>
+        <button class="menu-btn" onclick="trocarSecao('redacao', this)">✍️ Central de Redação</button>
+        <button class="menu-btn" onclick="trocarSecao('biblioteca', this)">📖 Biblioteca de Livros</button>
+        <button class="menu-btn" onclick="abrirModalCriarIA()">🤖 Gerador IA Web</button>
       </nav>
 
       <!-- RODAPÉ LATERAL FIXO -->
       <div class="sidebar-footer">
-        <button class="footer-btn" onclick="abrirModalIA('Pergunta Rápida')">🤖 Perguntar à IA</button>
-        <button class="footer-btn" onclick="alert('Central de Ajuda: Envie sua dúvida ou reporte um erro.')">❓ Central de Ajuda</button>
-        <button class="footer-btn" id="theme-toggle">🌙 Modo Escuro</button>
-        <button class="footer-btn" onclick="alert('Configurações de metas e notificações.')">⚙️ Configurações</button>
-        <div class="user-profile">
-          <div class="avatar">AL</div>
-          <div class="user-info">
-            <span class="user-name">Aluno Estudante</span>
-            <span class="user-role">Plano Completo</span>
+        <button class="side-foot-btn" onclick="abrirModalCriarIA()">✨ Criar Conteúdo com IA</button>
+        <button class="side-foot-btn" onclick="alert('Central de Ajuda: Envie sua dúvida ou reporte um erro.')">❓ Ajuda & Suporte</button>
+        <button class="side-foot-btn" onclick="alert('Configurações de conta e metas.')">⚙️ Configurações</button>
+        <div class="user-card">
+          <div class="user-avatar">AL</div>
+          <div class="user-meta">
+            <strong>Aluno Estudante</strong>
+            <span>Acesso Completo</span>
           </div>
-          <button class="logout-btn" title="Sair" onclick="alert('Saindo da conta...')">🚪</button>
+          <button class="btn-exit" title="Sair do Sistema" onclick="alert('Saindo do sistema...')">🚪</button>
         </div>
       </div>
     </aside>
 
-    <!-- ÁREA PRINCIPAL (MEIO DO SITE) -->
-    <main class="main-content">
-      <!-- VISÃO 1: GRADE DE SÉRIES E MATÉRIAS -->
-      <div id="view-grade" class="view-section active">
-        <header class="top-header">
-          <h1>Escolha seu Ano Escolar</h1>
-          <p>Conteúdos alinhados à BNCC e gerados com pesquisa em tempo real.</p>
-          
-          <!-- Filtro de Ciclos -->
-          <div class="cycle-tabs">
-            <button class="cycle-btn active" data-cycle="fund1">Fundamental I (1º ao 5º)</button>
-            <button class="cycle-btn" data-cycle="fund2">Fundamental II (6º ao 9º)</button>
-            <button class="cycle-btn" data-cycle="medio">Ensino Médio (1º ao 3º)</button>
+    <!-- ÁREA PRINCIPAL CENTRALIZADA -->
+    <main class="main-area">
+      <div class="content-container">
+        <!-- SEÇÃO 1: MATÉRIAS E ENSINO SUPERIOR -->
+        <section id="sec-materias" class="page-section active">
+          <header class="hero-header">
+            <h1>Boas-vindas ao Gabaritei!</h1>
+            <p>Escolha o seu nível de ensino abaixo para acessar os conteúdos organizados por disciplina</p>
+
+            <div class="level-selector">
+              <button class="level-card active" data-level="fund1">
+                <strong>1º ao 5º Ano</strong>
+                <span>FUNDAMENTAL I</span>
+              </button>
+              <button class="level-card" data-level="fund2">
+                <strong>6º ao 9º Ano</strong>
+                <span>FUNDAMENTAL II</span>
+              </button>
+              <button class="level-card" data-level="medio">
+                <strong>1º ao 3º Ano</strong>
+                <span>ENSINO MÉDIO</span>
+              </button>
+              <button class="level-card" data-level="superior">
+                <strong>Ensino Superior</strong>
+                <span>GRADUAÇÃO</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Grade de Matérias -->
+          <div id="catalog-container"></div>
+
+          <!-- Botão Centralizado "Sair do Sistema" -->
+          <div class="logout-center-wrap">
+            <button class="btn-logout-pill" onclick="alert('Saindo do Sistema...')">Sair do Sistema</button>
+          </div>
+        </section>
+
+        <!-- SEÇÃO 2: CENTRAL DE REDAÇÃO -->
+        <section id="sec-redacao" class="page-section">
+          <header class="hero-header">
+            <h1>Central de Redação</h1>
+            <p>Modelos nota 1000, propostas de todos os gêneros e geração de temas inéditos com IA conectada</p>
+          </header>
+          <div class="cards-grid" id="redacao-grid"></div>
+        </section>
+
+        <!-- SEÇÃO 3: BIBLIOTECA DE LIVROS REAIS -->
+        <section id="sec-biblioteca" class="page-section">
+          <header class="hero-header">
+            <h1>Biblioteca Digital de Livros</h1>
+            <p>Obras literárias reais, clássicos de vestibulares e pesquisa de livros via IA conectada à internet</p>
+          </header>
+          <div class="cards-grid" id="biblioteca-grid"></div>
+        </section>
+
+        <!-- RODAPÉ COMPLETO: INFORMAÇÕES DO APP & GUIA COMPLETO -->
+        <footer class="app-guide-footer">
+          <div class="guide-header">
+            <h2>📌 Informações do App & Guia Completo</h2>
+            <p>Tudo o que você precisa saber sobre a plataforma Gabaritei</p>
           </div>
 
-          <!-- Filtro de Séries -->
-          <div class="grade-tabs" id="grade-tabs"></div>
-        </header>
+          <div class="guide-grid">
+            <div class="guide-card">
+              <h3>💡 O que é o Gabaritei?</h3>
+              <p>O ecossistema definitivo de estudos e gamificação desenvolvido pela <strong>FichTeck</strong>. Projetado para otimizar sua rotina com cronogramas inteligentes, resumos e simulados.</p>
+            </div>
 
-        <!-- Grade de Blocos das Matérias + Botão Adicionar -->
-        <section class="subjects-grid" id="subjects-grid"></section>
-      </div>
+            <div class="guide-card">
+              <h3>🔒 Segurança e Privacidade Total</h3>
+              <p>Seus dados e credenciais são armazenados localmente no seu dispositivo utilizando criptografia via <strong>LocalStorage</strong>.</p>
+            </div>
 
-      <!-- VISÃO 2: DENTRO DA MATÉRIA (VÍDEOS, EXPLICAÇÕES, LIÇÕES, PROVAS) -->
-      <div id="view-subject-detail" class="view-section">
-        <button class="back-btn" onclick="voltarParaGrade()">← Voltar para Matérias</button>
-        
-        <div class="subject-banner">
-          <span class="badge-ia" id="detail-badge">🌐 Conectado à Internet</span>
-          <h2 id="detail-title">Nome da Matéria</h2>
-          <p id="detail-subtitle">Série / Categoria</p>
-        </div>
+            <div class="guide-card">
+              <h3>🧠 Metodologias de Aprendizado</h3>
+              <ul class="guide-list">
+                <li><strong>Repetição Espaçada:</strong> Revisões nos momentos certos.</li>
+                <li><strong>Técnica Pomodoro:</strong> Blocos de estudo com foco máximo.</li>
+                <li><strong>Estudo Ativo:</strong> Simulação prática de provas.</li>
+              </ul>
+            </div>
 
-        <!-- 4 Guias Obrigatórias da Matéria -->
-        <div class="content-tabs">
-          <button class="ctab-btn active" data-tab="explicacoes">📘 Explicações</button>
-          <button class="ctab-btn" data-tab="videos">🎥 Vídeos</button>
-          <button class="ctab-btn" data-tab="licoes">✍️ Lições</button>
-          <button class="ctab-btn" data-tab="provas">📋 Provas</button>
-        </div>
+            <div class="guide-card">
+              <h3>🤖 IA Auxiliadora Gabaritei</h3>
+              <p>Nossa IA integrada nas videoaulas responde às suas dúvidas e cria resumos instantâneos conectada à internet sobre qualquer assunto estudado.</p>
+            </div>
 
-        <div class="tab-body" id="tab-body"></div>
-      </div>
+            <div class="guide-card">
+              <h3>🏆 Gamificação e Conquistas</h3>
+              <p>Acompanhe suas ofensivas diárias (<em>streaks</em>), ganhe pontos e desbloqueie insígnias conforme avança nas matérias.</p>
+            </div>
 
-      <!-- RODAPÉ INTERNO DO APP (SEMPRE EMBAIXO DE QUALQUER GUIA OU BLOCO) -->
-      <footer class="app-footer">
-        <div class="app-footer-top">
-          <span><strong>EstudaIA v1.0</strong> • IA Conectada à Web <span class="status-dot"></span> Online</span>
-          <div class="app-footer-links">
-            <a href="#">Suporte Técnico</a>
-            <a href="#">Termos de Uso</a>
-            <a href="#">Privacidade & Direitos Autorais</a>
-            <a href="#">Sobre o App</a>
+            <div class="guide-card">
+              <h3>🔗 Links Rápidos e Termos</h3>
+              <div class="quick-links-stack">
+                <button class="quick-link-btn" onclick="alert('Termos de Serviço - Gabaritei / FichTeck')">📘 Termos de Serviço</button>
+                <button class="quick-link-btn" onclick="alert('Política de Privacidade')">🛡️ Política de Privacidade</button>
+                <button class="quick-link-btn" onclick="alert('Manual do Estudante')">📖 Manual do Estudante</button>
+                <button class="quick-link-btn" onclick="alert('Código de Conduta')">🤝 Código de Conduta</button>
+              </div>
+            </div>
           </div>
-        </div>
-        <p class="app-footer-disclaimer">
-          Aviso: Explicações, vídeos, lições e provas são gerados com apoio de Inteligência Artificial conectada à internet em tempo real. Sempre confira as fontes citadas. © 2026 EstudaIA.
-        </p>
-      </footer>
+
+          <div class="guide-copyright">
+            © 2026 FichTeck. Todos os direitos reservados. Gabaritei é uma marca registrada.
+          </div>
+        </footer>
+      </div>
     </main>
   </div>
 
-  <!-- MODAL PARA ADICIONAR MATÉRIA / CURSO COM IA -->
-  <div class="modal-overlay" id="ia-modal">
-    <div class="modal-box">
-      <h3>✨ Criar Matéria ou Curso com IA</h3>
-      <p>Digite qualquer matéria, curso ou tema que não está na lista. Nossa IA buscará fontes reais na internet para montar explicações, vídeos, lições e provas.</p>
-      <input type="text" id="new-subject-input" placeholder="Ex: Educação Financeira, Python, Astronomia, Redação ENEM...">
-      <div class="modal-actions">
-        <button class="btn-cancel" onclick="fecharModalIA()">Cancelar</button>
-        <button class="btn-confirm" onclick="criarMateriaComIA()">🌐 Pesquisar e Criar</button>
+  <!-- MODAL 1: ESCOLHA DE MODO -->
+  <div class="modal-backdrop" id="mode-modal">
+    <div class="modal-window mode-window">
+      <button class="modal-close" onclick="fecharModal('mode-modal')">✕</button>
+      <h2 id="mode-modal-title">Língua Portuguesa</h2>
+      <p class="modal-sub">Selecione o tipo de conteúdo que deseja acessar:</p>
+
+      <div class="mode-grid">
+        <button class="mode-option" onclick="abrirEstudo('Provas')">
+          <span class="mode-icon">📄</span>
+          <strong>Provas</strong>
+        </button>
+        <button class="mode-option" onclick="abrirEstudo('Explicações')">
+          <span class="mode-icon">💡</span>
+          <strong>Explicações</strong>
+        </button>
+        <button class="mode-option" onclick="abrirEstudo('Perguntas')">
+          <span class="mode-icon">❓</span>
+          <strong>Perguntas</strong>
+        </button>
+        <button class="mode-option" onclick="abrirEstudo('Vídeos')">
+          <span class="mode-icon">▶️</span>
+          <strong>Vídeos</strong>
+        </button>
       </div>
     </div>
   </div>
 
-  <script src="script.js"></script>
-</body>
-</html>
+  <!-- MODAL 2: TELA DE PROVAS / PERGUNTAS / EXPLICAÇÕES / VÍDEOS -->
+  <div class="modal-backdrop" id="study-modal">
+    <div class="modal-window study-window">
+      <button class="modal-close" onclick="fecharModal('study-modal')">✕</button>
+      
+      <div class="study-header">
+        <h2 id="study-title">Provas de Artes</h2>
+        <p id="study-subtitle">Modo: Provas - Ensino Fundamental I</p>
+
+        <div class="difficulty-bar" id="difficulty-bar">
+          <button class="diff-btn active" onclick="selecionarDificuldade('Pequeno (Fácil)', this)">Pequeno (Fácil)</button>
+          <button class="diff-btn" onclick="selecionarDificuldade('Médio (Difícil)', this)">Médio (Difícil)</button>
+          <button class="diff-btn" onclick="selecionarDificuldade('Grande (Muito Difícil)', this)">Grande (Muito Difícil)</button>
+        </div>
+
+        <div class="status-bar" id="status-bar">
+          <span>Respondidas: <strong id="answered-count">0</strong>/150</span>
+          <span>Banco Exclusivo: <strong>150 Questões</strong></span>
+        </div>
+      </div>
+
+      <div class="study-body" id="study-body"></div>
+
+      <div class="study-footer" id="study-footer">
+        <button class="btn-reset" onclick="reiniciarProgresso()">↻ Reiniciar</button>
+        <button class="btn-save" onclick="salvarProgresso()">💾 Salvar Progresso</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ADICIONAR COM IA -->
+  <div class="modal-backdrop" id="ia-create-modal">
+    <div class="modal-window mode-window">
+      <button class="modal-close" onclick="fecharModal('ia-create-modal')">✕</button>
+      <h2>✨ Adicionar com IA Conectada</h2>
+      <p class="modal-sub">Digite qualquer matéria, curso, tema de redação ou livro que não está na lista. Nossa IA pesquisará na internet para gerar o conteúdo completo.</p>
+      <input type="text" id="ia-topic-input" class="ia-input" placeholder="Ex: Programação Python, Astrofísica, Redação sobre IA, Dom Casmurro...">
