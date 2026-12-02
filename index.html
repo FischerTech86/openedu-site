@@ -1,217 +1,589 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gabaritei! - Plataforma Completa de Estudos</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="app-layout">
-    <!-- MENU LATERAL FIXO -->
-    <aside class="sidebar">
-      <div class="sidebar-brand">
-        <span class="brand-icon">🎓</span>
-        <span class="brand-name">Gabaritei<strong>!</strong></span>
-      </div>
+:root {
+  --bg-main: #090d16;
+  --bg-sidebar: #0c111d;
+  --bg-card: #101726;
+  --bg-card-hover: #151f33;
+  --bg-modal: #0e1523;
+  --border-color: #1e293b;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --text-white: #f8fafc;
+  --text-gray: #94a3b8;
+  --success: #22c55e;
+  --danger: #ef4444;
+}
 
-      <nav class="sidebar-menu">
-        <button class="menu-btn active" onclick="trocarSecao('materias', this)">📚 Matérias & Cursos</button>
-        <button class="menu-btn" onclick="trocarSecao('redacao', this)">✍️ Central de Redação</button>
-        <button class="menu-btn" onclick="trocarSecao('biblioteca', this)">📖 Biblioteca de Livros</button>
-        <button class="menu-btn" onclick="abrirModalCriarIA()">🤖 Gerador IA Web</button>
-      </nav>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
 
-      <!-- RODAPÉ LATERAL FIXO -->
-      <div class="sidebar-footer">
-        <button class="side-foot-btn" onclick="abrirModalCriarIA()">✨ Criar Conteúdo com IA</button>
-        <button class="side-foot-btn" onclick="alert('Central de Ajuda: Envie sua dúvida ou reporte um erro.')">❓ Ajuda & Suporte</button>
-        <button class="side-foot-btn" onclick="alert('Configurações de conta e metas.')">⚙️ Configurações</button>
-        <div class="user-card">
-          <div class="user-avatar">AL</div>
-          <div class="user-meta">
-            <strong>Aluno Estudante</strong>
-            <span>Acesso Completo</span>
-          </div>
-          <button class="btn-exit" title="Sair do Sistema" onclick="alert('Saindo do sistema...')">🚪</button>
-        </div>
-      </div>
-    </aside>
+html, body {
+  background: radial-gradient(circle at top, #0d162c 0%, var(--bg-main) 55%);
+  color: var(--text-white);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
 
-    <!-- ÁREA PRINCIPAL CENTRALIZADA -->
-    <main class="main-area">
-      <div class="content-container">
-        <!-- SEÇÃO 1: MATÉRIAS E ENSINO SUPERIOR -->
-        <section id="sec-materias" class="page-section active">
-          <header class="hero-header">
-            <h1>Boas-vindas ao Gabaritei!</h1>
-            <p>Escolha o seu nível de ensino abaixo para acessar os conteúdos organizados por disciplina</p>
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
 
-            <div class="level-selector">
-              <button class="level-card active" data-level="fund1">
-                <strong>1º ao 5º Ano</strong>
-                <span>FUNDAMENTAL I</span>
-              </button>
-              <button class="level-card" data-level="fund2">
-                <strong>6º ao 9º Ano</strong>
-                <span>FUNDAMENTAL II</span>
-              </button>
-              <button class="level-card" data-level="medio">
-                <strong>1º ao 3º Ano</strong>
-                <span>ENSINO MÉDIO</span>
-              </button>
-              <button class="level-card" data-level="superior">
-                <strong>Ensino Superior</strong>
-                <span>GRADUAÇÃO</span>
-              </button>
-            </div>
-          </header>
+/* MENU LATERAL TRAVADO À ESQUERDA */
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 20;
+}
 
-          <!-- Grade de Matérias -->
-          <div id="catalog-container"></div>
+.sidebar-brand {
+  padding: 22px 20px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+}
 
-          <!-- Botão Centralizado "Sair do Sistema" -->
-          <div class="logout-center-wrap">
-            <button class="btn-logout-pill" onclick="alert('Saindo do Sistema...')">Sair do Sistema</button>
-          </div>
-        </section>
+.brand-name strong {
+  color: var(--primary);
+}
 
-        <!-- SEÇÃO 2: CENTRAL DE REDAÇÃO -->
-        <section id="sec-redacao" class="page-section">
-          <header class="hero-header">
-            <h1>Central de Redação</h1>
-            <p>Modelos nota 1000, propostas de todos os gêneros e geração de temas inéditos com IA conectada</p>
-          </header>
-          <div class="cards-grid" id="redacao-grid"></div>
-        </section>
+.sidebar-menu {
+  padding: 15px 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+}
 
-        <!-- SEÇÃO 3: BIBLIOTECA DE LIVROS REAIS -->
-        <section id="sec-biblioteca" class="page-section">
-          <header class="hero-header">
-            <h1>Biblioteca Digital de Livros</h1>
-            <p>Obras literárias reais, clássicos de vestibulares e pesquisa de livros via IA conectada à internet</p>
-          </header>
-          <div class="cards-grid" id="biblioteca-grid"></div>
-        </section>
+.menu-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-gray);
+  padding: 12px 14px;
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: 0.2s;
+  width: 100%;
+}
 
-        <!-- RODAPÉ COMPLETO: INFORMAÇÕES DO APP & GUIA COMPLETO -->
-        <footer class="app-guide-footer">
-          <div class="guide-header">
-            <h2>📌 Informações do App & Guia Completo</h2>
-            <p>Tudo o que você precisa saber sobre a plataforma Gabaritei</p>
-          </div>
+.menu-btn:hover, .menu-btn.active {
+  background-color: rgba(37, 99, 235, 0.16);
+  color: var(--text-white);
+}
 
-          <div class="guide-grid">
-            <div class="guide-card">
-              <h3>💡 O que é o Gabaritei?</h3>
-              <p>O ecossistema definitivo de estudos e gamificação desenvolvido pela <strong>FichTeck</strong>. Projetado para otimizar sua rotina com cronogramas inteligentes, resumos e simulados.</p>
-            </div>
+.sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 
-            <div class="guide-card">
-              <h3>🔒 Segurança e Privacidade Total</h3>
-              <p>Seus dados e credenciais são armazenados localmente no seu dispositivo utilizando criptografia via <strong>LocalStorage</strong>.</p>
-            </div>
+.side-foot-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-gray);
+  padding: 8px 10px;
+  text-align: left;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  width: 100%;
+}
 
-            <div class="guide-card">
-              <h3>🧠 Metodologias de Aprendizado</h3>
-              <ul class="guide-list">
-                <li><strong>Repetição Espaçada:</strong> Revisões nos momentos certos.</li>
-                <li><strong>Técnica Pomodoro:</strong> Blocos de estudo com foco máximo.</li>
-                <li><strong>Estudo Ativo:</strong> Simulação prática de provas.</li>
-              </ul>
-            </div>
+.side-foot-btn:hover {
+  background-color: var(--bg-card);
+  color: var(--text-white);
+}
 
-            <div class="guide-card">
-              <h3>🤖 IA Auxiliadora Gabaritei</h3>
-              <p>Nossa IA integrada nas videoaulas responde às suas dúvidas e cria resumos instantâneos conectada à internet sobre qualquer assunto estudado.</p>
-            </div>
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px solid var(--border-color);
+}
 
-            <div class="guide-card">
-              <h3>🏆 Gamificação e Conquistas</h3>
-              <p>Acompanhe suas ofensivas diárias (<em>streaks</em>), ganhe pontos e desbloqueie insígnias conforme avança nas matérias.</p>
-            </div>
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
 
-            <div class="guide-card">
-              <h3>🔗 Links Rápidos e Termos</h3>
-              <div class="quick-links-stack">
-                <button class="quick-link-btn" onclick="alert('Termos de Serviço - Gabaritei / FichTeck')">📘 Termos de Serviço</button>
-                <button class="quick-link-btn" onclick="alert('Política de Privacidade')">🛡️ Política de Privacidade</button>
-                <button class="quick-link-btn" onclick="alert('Manual do Estudante')">📖 Manual do Estudante</button>
-                <button class="quick-link-btn" onclick="alert('Código de Conduta')">🤝 Código de Conduta</button>
-              </div>
-            </div>
-          </div>
+.user-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
 
-          <div class="guide-copyright">
-            © 2026 FichTeck. Todos os direitos reservados. Gabaritei é uma marca registrada.
-          </div>
-        </footer>
-      </div>
-    </main>
-  </div>
+.user-meta strong {
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-  <!-- MODAL 1: ESCOLHA DE MODO -->
-  <div class="modal-backdrop" id="mode-modal">
-    <div class="modal-window mode-window">
-      <button class="modal-close" onclick="fecharModal('mode-modal')">✕</button>
-      <h2 id="mode-modal-title">Língua Portuguesa</h2>
-      <p class="modal-sub">Selecione o tipo de conteúdo que deseja acessar:</p>
+.user-meta span {
+  font-size: 0.72rem;
+  color: var(--text-gray);
+}
 
-      <div class="mode-grid">
-        <button class="mode-option" onclick="abrirEstudo('Provas')">
-          <span class="mode-icon">📄</span>
-          <strong>Provas</strong>
-        </button>
-        <button class="mode-option" onclick="abrirEstudo('Explicações')">
-          <span class="mode-icon">💡</span>
-          <strong>Explicações</strong>
-        </button>
-        <button class="mode-option" onclick="abrirEstudo('Perguntas')">
-          <span class="mode-icon">❓</span>
-          <strong>Perguntas</strong>
-        </button>
-        <button class="mode-option" onclick="abrirEstudo('Vídeos')">
-          <span class="mode-icon">▶️</span>
-          <strong>Vídeos</strong>
-        </button>
-      </div>
-    </div>
-  </div>
+.btn-exit {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.05rem;
+}
 
-  <!-- MODAL 2: TELA DE PROVAS / PERGUNTAS / EXPLICAÇÕES / VÍDEOS -->
-  <div class="modal-backdrop" id="study-modal">
-    <div class="modal-window study-window">
-      <button class="modal-close" onclick="fecharModal('study-modal')">✕</button>
-      
-      <div class="study-header">
-        <h2 id="study-title">Provas de Artes</h2>
-        <p id="study-subtitle">Modo: Provas - Ensino Fundamental I</p>
+/* ÁREA PRINCIPAL CENTRALIZADA E ALINHADA */
+.main-area {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  padding: 40px 30px;
+  display: flex;
+  justify-content: center;
+}
 
-        <div class="difficulty-bar" id="difficulty-bar">
-          <button class="diff-btn active" onclick="selecionarDificuldade('Pequeno (Fácil)', this)">Pequeno (Fácil)</button>
-          <button class="diff-btn" onclick="selecionarDificuldade('Médio (Difícil)', this)">Médio (Difícil)</button>
-          <button class="diff-btn" onclick="selecionarDificuldade('Grande (Muito Difícil)', this)">Grande (Muito Difícil)</button>
-        </div>
+.content-container {
+  width: 100%;
+  max-width: 1080px;
+}
 
-        <div class="status-bar" id="status-bar">
-          <span>Respondidas: <strong id="answered-count">0</strong>/150</span>
-          <span>Banco Exclusivo: <strong>150 Questões</strong></span>
-        </div>
-      </div>
+.page-section {
+  display: none;
+  width: 100%;
+}
 
-      <div class="study-body" id="study-body"></div>
+.page-section.active {
+  display: block;
+}
 
-      <div class="study-footer" id="study-footer">
-        <button class="btn-reset" onclick="reiniciarProgresso()">↻ Reiniciar</button>
-        <button class="btn-save" onclick="salvarProgresso()">💾 Salvar Progresso</button>
-      </div>
-    </div>
-  </div>
+.hero-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
 
-  <!-- MODAL 3: ADICIONAR COM IA -->
-  <div class="modal-backdrop" id="ia-create-modal">
-    <div class="modal-window mode-window">
-      <button class="modal-close" onclick="fecharModal('ia-create-modal')">✕</button>
-      <h2>✨ Adicionar com IA Conectada</h2>
-      <p class="modal-sub">Digite qualquer matéria, curso, tema de redação ou livro que não está na lista. Nossa IA pesquisará na internet para gerar o conteúdo completo.</p>
-      <input type="text" id="ia-topic-input" class="ia-input" placeholder="Ex: Programação Python, Astrofísica, Redação sobre IA, Dom Casmurro...">
+.hero-header h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.hero-header p {
+  color: var(--text-gray);
+  font-size: 0.94rem;
+  margin-bottom: 24px;
+}
+
+/* SELETOR DE NÍVEIS */
+.level-selector {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.level-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-white);
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 145px;
+  transition: 0.2s;
+}
+
+.level-card strong {
+  font-size: 0.94rem;
+  margin-bottom: 3px;
+}
+
+.level-card span {
+  font-size: 0.68rem;
+  color: var(--text-gray);
+  letter-spacing: 0.6px;
+}
+
+.level-card:hover {
+  border-color: var(--primary);
+}
+
+.level-card.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.level-card.active span {
+  color: #dbeafe;
+}
+
+/* TÍTULOS DE CATEGORIA (ENSINO SUPERIOR) */
+.category-heading {
+  margin: 32px 0 16px 0;
+  font-size: 1.12rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-heading span {
+  font-size: 0.84rem;
+  color: var(--text-gray);
+  font-weight: normal;
+}
+
+/* GRADE TRAVADA EM 3 COLUNAS EXATAS */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.subject-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.subject-box:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  background-color: var(--bg-card-hover);
+}
+
+.subject-box-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.subject-box-header h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.topic-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.topic-list li {
+  font-size: 0.82rem;
+  color: var(--text-gray);
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 1.4;
+}
+
+.topic-list li::before {
+  content: "•";
+  color: var(--primary);
+  font-weight: bold;
+}
+
+/* ÚLTIMO BLOCO: ADICIONAR COM IA */
+.add-ia-box {
+  border: 2px dashed var(--primary);
+  background: rgba(37, 99, 235, 0.05);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 165px;
+}
+
+.add-ia-box:hover {
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.plus-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* BOTÃO CENTRALIZADO "SAIR DO SISTEMA" */
+.logout-center-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.btn-logout-pill {
+  background: transparent;
+  border: 1px solid #334155;
+  color: var(--text-white);
+  padding: 10px 28px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-logout-pill:hover {
+  border-color: var(--primary);
+  background: rgba(37, 99, 235, 0.1);
+}
+
+/* RODAPÉ COMPLETO: INFORMAÇÕES DO APP & GUIA COMPLETO (3 COLUNAS EXATAS) */
+.app-guide-footer {
+  margin-top: 50px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border-color);
+  width: 100%;
+}
+
+.guide-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.guide-header h2 {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.guide-header p {
+  font-size: 0.85rem;
+  color: var(--text-gray);
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.guide-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.guide-card h3 {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: #60a5fa;
+}
+
+.guide-card p {
+  font-size: 0.82rem;
+  color: var(--text-gray);
+  line-height: 1.55;
+}
+
+.guide-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guide-list li {
+  font-size: 0.82rem;
+  color: var(--text-gray);
+  line-height: 1.45;
+}
+
+.guide-list li strong {
+  color: var(--text-white);
+}
+
+.quick-links-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.quick-link-btn {
+  background-color: #161f33;
+  border: 1px solid #26334d;
+  color: #93c5fd;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.2s;
+  width: 100%;
+}
+
+.quick-link-btn:hover {
+  background-color: #1e2a45;
+  border-color: var(--primary);
+}
+
+.guide-copyright {
+  text-align: center;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(30, 41, 59, 0.6);
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+/* MODAIS */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-window {
+  background-color: var(--bg-modal);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: none;
+  border: none;
+  color: var(--text-gray);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: #fff;
+}
+
+.mode-window {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+  text-align: center;
+}
+
+.mode-window h2 {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.modal-sub {
+  color: var(--text-gray);
+  font-size: 0.85rem;
+  margin-bottom: 22px;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mode-option {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-white);
+  padding: 20px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+}
+
+.mode-option:hover {
+  border-color: var(--primary);
+  background-color: var(--bg-card-hover);
+}
+
+.mode-icon {
+  font-size: 1.5rem;
+}
+
+.study-window {
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.study-header {
+  padding: 24px 28px 16px 28px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.study-header h2 {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.study-header p {
