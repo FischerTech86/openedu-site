@@ -3,533 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gabaritei</title>
-  <link rel="stylesheet" href="./style.css?v=4">
+  <title>EstudaIA - Plataforma Completa de Estudos</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- BARRA SUPERIOR FIXA -->
-  <header class="barra-topo-gabaritei" aria-label="Barra superior">
-    <div class="pill-marca">
-      <div class="marca-textos">
-        <strong>Gabaritei</strong>
-        <span>Operada por FichTeck</span>
-      </div>
-    </div>
-
-    <div class="pill-visitante">
-      <span class="bolinha-azul" aria-hidden="true"></span>
-      <span id="status-visitante-texto">Visitante</span>
-    </div>
-
-    <button type="button" id="btn-config-topo" class="pill-config" onclick="abrirConfiguracoes()">
-      ⚙️ Configurações
-    </button>
-  </header>
-
-  <!-- ÁREA DE AUTENTICAÇÃO (LOGIN / CADASTRO / RECUPERAÇÃO) -->
-  <main id="tela-auth" class="auth-wrapper">
-    <div id="fundo-estudo" class="fundo-estudo" aria-hidden="true"></div>
-
-    <!-- CARD LOGIN -->
-    <section id="box-login" class="auth-card">
-      <h1 class="logo-azul">GABARITEI</h1>
-      <div class="badge-boas-vindas">Bem-vindo ao Gabaritei</div>
-
-      <label for="login-usuario">Usuário</label>
-      <input type="text" id="login-usuario" placeholder="Seu usuário">
-
-      <label for="login-senha">Senha</label>
-      <input type="password" id="login-senha" placeholder="•••">
-
-      <div id="msg-login" class="aviso-auth" style="display: none;"></div>
-
-      <button type="button" class="btn-azul" onclick="fazerLogin()">Acessar o Gabaritei</button>
-      <button type="button" class="link-auth link-botao" onclick="alternarAuth('box-recuperar')">Esqueceu a senha?</button>
-      <button type="button" class="link-auth link-botao" onclick="alternarAuth('box-cadastro')">Você não tem outra conta? Crie uma aqui</button>
-    </section>
-
-    <!-- CARD CRIAR CONTA -->
-    <section id="box-cadastro" class="auth-card" style="display: none;">
-      <h1 class="logo-azul">GABARITEI</h1>
-      <h3 class="subtitulo-auth">Criar Conta</h3>
-
-      <label for="cad-usuario">Nome de Usuário</label>
-      <input type="text" id="cad-usuario" placeholder="Escolha um nome de usuário">
-
-      <label for="cad-email">E-mail</label>
-      <input type="email" id="cad-email" placeholder="Seu melhor e-mail">
-
-      <label for="cad-senha">Senha</label>
-      <input type="password" id="cad-senha" placeholder="Crie uma senha">
-
-      <div id="msg-cadastro" class="aviso-auth" style="display: none;"></div>
-
-      <button type="button" class="btn-azul" onclick="criarConta()">Cadastrar e Acessar</button>
-      <button type="button" class="link-auth link-botao" onclick="alternarAuth('box-login')">Já tem uma conta? Acesse aqui</button>
-    </section>
-
-    <!-- CARD RECUPERAR SENHA -->
-    <section id="box-recuperar" class="auth-card" style="display: none;">
-      <h1 class="logo-azul">GABARITEI</h1>
-      <h3 class="subtitulo-auth">Recuperar Senha</h3>
-
-      <label for="rec-usuario">Nome de Usuário</label>
-      <input type="text" id="rec-usuario" placeholder="Seu usuário">
-
-      <label for="rec-email">E-mail</label>
-      <input type="email" id="rec-email" placeholder="Seu e-mail cadastrado">
-
-      <div id="resultado-recuperacao" class="resultado-senha" style="display: none;"></div>
-
-      <button type="button" class="btn-azul" onclick="recuperarSenha()">Recuperar Minha Senha</button>
-      <button type="button" class="link-auth link-botao" onclick="alternarAuth('box-login')">Voltar para o login</button>
-    </section>
-  </main>
-
-  <!-- PAINEL INTERNO DO GABARITEI (APÓS LOGIN) -->
-  <section id="painel-interno" class="painel-interno" style="display: none;">
-    <div class="painel-container">
-      <h1 class="titulo-boas-vindas">Boas-vindas ao Gabaritei!</h1>
-      <p class="sub-boas-vindas">Escolha o seu nível de ensino abaixo para acessar os conteúdos</p>
-
-      <!-- 4 NÍVEIS DE ENSINO -->
-      <div class="niveis-grid">
-        <button type="button" class="btn-nivel ativo" data-nivel="fund1" onclick="selecionarNivel('fund1', this)">
-          <strong>1º ao 5º Ano</strong>
-          <span>FUNDAMENTAL I</span>
-        </button>
-        <button type="button" class="btn-nivel" data-nivel="fund2" onclick="selecionarNivel('fund2', this)">
-          <strong>6º ao 9º Ano</strong>
-          <span>FUNDAMENTAL II</span>
-        </button>
-        <button type="button" class="btn-nivel" data-nivel="medio" onclick="selecionarNivel('medio', this)">
-          <strong>1º ao 3º Ano</strong>
-          <span>ENSINO MÉDIO</span>
-        </button>
-        <button type="button" class="btn-nivel" data-nivel="superior" onclick="selecionarNivel('superior', this)">
-          <strong>Ensino Superior</strong>
-          <span>GRADUAÇÃO</span>
-        </button>
+  <div class="app-container">
+    <!-- MENU LATERAL (SIDEBAR) -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">🎓 <span>Estuda<strong>IA</strong></span></div>
       </div>
 
-      <!-- GRELHA DE DISCIPLINAS + BLOCO ADICIONAR MATÉRIA OU CURSO -->
-      <div id="grid-disciplinas" class="grid-disciplinas"></div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="materias">📚 Matérias & Cursos</button>
+        <button class="nav-item" data-section="questoes">📝 Banco de Questões</button>
+        <button class="nav-item" data-section="redacao">✍️ Central de Redação</button>
+        <button class="nav-item" data-section="biblioteca">📖 Biblioteca de Livros</button>
+        <button class="nav-item" data-section="revisao">🧠 Revisão & Cronograma</button>
+      </nav>
 
-      <!-- BOTÃO SAIR DO SISTEMA -->
-      <div class="sair-wrap">
-        <button type="button" class="btn-sair-sistema" onclick="sairDoSistema()">Sair do Sistema</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- TELA CHEIA: ESTÚDIO IA • NOVO BLOCO OU TEMA -->
-  <section id="tela-cheia-ia" class="tela-cheia-ia" style="display: none;">
-    <div class="estudio-wrap">
-      <div class="estudio-cabecalho-linha">
-        <div class="estudio-cabecalho">
-          <h2 id="ia-titulo-topo">✨ Estúdio IA • Novo Bloco ou Tema</h2>
-          <p id="ia-sub-topo">Nível selecionado: Ensino Fundamental I</p>
-          <button type="button" class="btn-voltar-estudio" onclick="fecharTelaCheiaIA()">← Voltar ao Painel</button>
+      <!-- RODAPÉ LATERAL FIXO -->
+      <div class="sidebar-footer">
+        <button class="footer-btn" onclick="abrirModalIA('Pergunta Rápida')">🤖 Perguntar à IA</button>
+        <button class="footer-btn" onclick="alert('Central de Ajuda: Envie sua dúvida ou reporte um erro.')">❓ Central de Ajuda</button>
+        <button class="footer-btn" id="theme-toggle">🌙 Modo Escuro</button>
+        <button class="footer-btn" onclick="alert('Configurações de metas e notificações.')">⚙️ Configurações</button>
+        <div class="user-profile">
+          <div class="avatar">AL</div>
+          <div class="user-info">
+            <span class="user-name">Aluno Estudante</span>
+            <span class="user-role">Plano Completo</span>
+          </div>
+          <button class="logout-btn" title="Sair" onclick="alert('Saindo da conta...')">🚪</button>
         </div>
-        <button type="button" class="btn-fechar-topo-fixo" onclick="fecharTelaCheiaIA()" aria-label="Fechar Estúdio IA">✕</button>
       </div>
+    </aside>
 
-      <div class="estudio-grid-principal">
-        <!-- COLUNA ESQUERDA: 3 BLOCOS SEPARADOS -->
-        <div class="estudio-coluna-esquerda">
-          <!-- 1. TEMA DO ESTUDO -->
-          <div class="estudio-card">
-            <label for="ia-tema-input" class="estudio-card-titulo">1. Tema do estudo</label>
-            <input type="text" id="ia-tema-input" class="estudio-input-tema" placeholder="Ex.: Tratado de Tordesilhas, Espanhol, Frações...">
+    <!-- ÁREA PRINCIPAL (MEIO DO SITE) -->
+    <main class="main-content">
+      <!-- VISÃO 1: GRADE DE SÉRIES E MATÉRIAS -->
+      <div id="view-grade" class="view-section active">
+        <header class="top-header">
+          <h1>Escolha seu Ano Escolar</h1>
+          <p>Conteúdos alinhados à BNCC e gerados com pesquisa em tempo real.</p>
+          
+          <!-- Filtro de Ciclos -->
+          <div class="cycle-tabs">
+            <button class="cycle-btn active" data-cycle="fund1">Fundamental I (1º ao 5º)</button>
+            <button class="cycle-btn" data-cycle="fund2">Fundamental II (6º ao 9º)</button>
+            <button class="cycle-btn" data-cycle="medio">Ensino Médio (1º ao 3º)</button>
           </div>
 
-          <!-- 2. IMAGEM DE REFERÊNCIA -->
-          <div class="estudio-card">
-            <div class="estudio-card-titulo">2. Imagem de referência</div>
+          <!-- Filtro de Séries -->
+          <div class="grade-tabs" id="grade-tabs"></div>
+        </header>
 
-            <div
-              id="ia-dropzone"
-              class="estudio-dropzone"
-              onclick="document.getElementById('ia-imagem-input').click()"
-              ondragover="aoArrastarSobreDropzone(event)"
-              ondragleave="aoSairDropzone(event)"
-              ondrop="aoSoltarNaDropzone(event)"
-            >
-              <div class="dropzone-seta">↑</div>
-              <div class="dropzone-texto">Arraste ou clique para enviar foto de caderno, exercício ou quadro</div>
-            </div>
+        <!-- Grade de Blocos das Matérias + Botão Adicionar -->
+        <section class="subjects-grid" id="subjects-grid"></section>
+      </div>
 
-            <input type="file" id="ia-imagem-input" accept="image/*" style="display: none;" onchange="preVisualizarImagemIA(event)">
+      <!-- VISÃO 2: DENTRO DA MATÉRIA (VÍDEOS, EXPLICAÇÕES, LIÇÕES, PROVAS) -->
+      <div id="view-subject-detail" class="view-section">
+        <button class="back-btn" onclick="voltarParaGrade()">← Voltar para Matérias</button>
+        
+        <div class="subject-banner">
+          <span class="badge-ia" id="detail-badge">🌐 Conectado à Internet</span>
+          <h2 id="detail-title">Nome da Matéria</h2>
+          <p id="detail-subtitle">Série / Categoria</p>
+        </div>
 
-            <div class="dropzone-rodape-acao">
-              <button type="button" class="btn-selecione-img-acao" onclick="document.getElementById('ia-imagem-input').click()">
-                🖼️ Selecione a imagem
-              </button>
-              <button type="button" id="btn-remover-img-estudio" class="btn-remover-img-acao" style="display: none;" onclick="removerImagemIA()">
-                Remover
-              </button>
-            </div>
+        <!-- 4 Guias Obrigatórias da Matéria -->
+        <div class="content-tabs">
+          <button class="ctab-btn active" data-tab="explicacoes">📘 Explicações</button>
+          <button class="ctab-btn" data-tab="videos">🎥 Vídeos</button>
+          <button class="ctab-btn" data-tab="licoes">✍️ Lições</button>
+          <button class="ctab-btn" data-tab="provas">📋 Provas</button>
+        </div>
 
-            <div id="ia-preview-wrap" class="estudio-preview-box" style="display: none;">
-              <img id="ia-preview-img" alt="Imagem selecionada">
-            </div>
-          </div>
+        <div class="tab-body" id="tab-body"></div>
+      </div>
 
-          <!-- 3. COMO DESEJA SALVAR? + BOTÕES -->
-          <div class="estudio-card estudio-card-salvar">
-            <div class="estudio-card-titulo">3. Como deseja salvar?</div>
-
-            <div class="estudio-opcoes-grid">
-              <button type="button" id="opt-bloco-completo" class="estudio-opcao-box selecionada" onclick="selecionarModoSalvarIA('bloco_completo')">
-                <span class="radio-bolinha"></span>
-                <span class="opcao-textos">
-                  <strong>Criar novo bloco completo</strong>
-                  <small>Adiciona um bloco fixo na grade deste nível para estudar sempre que quiser.</small>
-                </span>
-              </button>
-
-              <button type="button" id="opt-tema-unico" class="estudio-opcao-box" onclick="selecionarModoSalvarIA('tema_unico')">
-                <span class="radio-bolinha"></span>
-                <span class="opcao-textos">
-                  <strong>Apenas um novo tema (aparece só uma vez)</strong>
-                  <small>Gera o conteúdo agora para uso único e some após abrir ou concluir uma vez.</small>
-                </span>
-              </button>
-            </div>
-
-            <div class="estudio-botoes-rodape">
-              <button type="button" class="btn-aplicar-escolha" onclick="salvarCriacaoIA()">✓ Aplicar Escolha</button>
-              <button type="button" class="btn-gerar-ia-estudio" onclick="gerarComInteligenciaArtificial()">🤖 Gerar com IA</button>
-            </div>
+      <!-- RODAPÉ INTERNO DO APP (SEMPRE EMBAIXO DE QUALQUER GUIA OU BLOCO) -->
+      <footer class="app-footer">
+        <div class="app-footer-top">
+          <span><strong>EstudaIA v1.0</strong> • IA Conectada à Web <span class="status-dot"></span> Online</span>
+          <div class="app-footer-links">
+            <a href="#">Suporte Técnico</a>
+            <a href="#">Termos de Uso</a>
+            <a href="#">Privacidade & Direitos Autorais</a>
+            <a href="#">Sobre o App</a>
           </div>
         </div>
-
-        <!-- COLUNA DIREITA: PRÉVIA GERADA PELA IA -->
-        <div class="estudio-coluna-direita">
-          <div class="estudio-card estudio-previa-card">
-            <div class="estudio-previa-cabecalho">Prévia Gerada pela IA</div>
-            <div id="ia-resultado-conteudo" class="estudio-previa-vazia">
-              <div class="previa-ilustracao" aria-hidden="true">
-                <div class="ilustra-doc">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="ilustra-varinha">🪄✦</div>
-                <div class="ilustra-ideia">💭</div>
-              </div>
-
-              <p class="previa-texto-vazio">
-                O resumo e as questões geradas pela IA aparecerão aqui após clicar em "Gerar com IA".
-              </p>
-
-              <div class="previa-grade-rascunho" aria-hidden="true">
-                <div class="rascunho-bloco">
-                  <div class="rascunho-linhas">
-                    <span class="r-ponto"></span><span class="r-barra"></span>
-                  </div>
-                  <div class="rascunho-linhas">
-                    <span class="r-ponto"></span><span class="r-barra"></span>
-                  </div>
-                  <div class="rascunho-linhas">
-                    <span class="r-ponto"></span><span class="r-barra"></span>
-                  </div>
-                </div>
-                <div class="rascunho-bloco">
-                  <div class="rascunho-linhas">
-                    <span class="r-quad"></span><span class="r-barra longa"></span>
-                  </div>
-                  <div class="rascunho-linhas">
-                    <span class="r-barra"></span>
-                  </div>
-                  <div class="rascunho-linhas">
-                    <span class="r-quad"></span><span class="r-barra longa"></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- OVERLAY COM 4 QUADRADINHOS DA MATÉRIA/CURSO (PROVAS, EXPLICAÇÕES, PERGUNTAS, VÍDEOS) -->
-  <div id="overlay-modo" class="overlay-escuro" style="display: none;">
-    <div class="caixa-modo">
-      <button type="button" class="btn-fechar-x" onclick="fecharOverlayModo()" aria-label="Fechar">✕</button>
-      <h3 id="modo-titulo-materia">Língua Portuguesa</h3>
-      <p class="modo-sub">Selecione o tipo de conteúdo que deseja acessar:</p>
-
-      <div class="grid-4-modos">
-        <button type="button" class="btn-modo-item" onclick="abrirConteudoModo('Provas')">
-          <span class="icone-modo">📄</span>
-          <strong>Provas</strong>
-        </button>
-        <button type="button" class="btn-modo-item" onclick="abrirConteudoModo('Explicações')">
-          <span class="icone-modo">💡</span>
-          <strong>Explicações</strong>
-        </button>
-        <button type="button" class="btn-modo-item" onclick="abrirConteudoModo('Perguntas')">
-          <span class="icone-modo">❓</span>
-          <strong>Perguntas</strong>
-        </button>
-        <button type="button" class="btn-modo-item" onclick="abrirConteudoModo('Vídeos')">
-          <span class="icone-modo">▶️</span>
-          <strong>Vídeos</strong>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- OVERLAY: TELA DE PROVAS / PERGUNTAS / EXPLICAÇÕES / VÍDEOS -->
-  <div id="overlay-estudo" class="overlay-escuro" style="display: none;">
-    <div class="caixa-estudo-interno">
-      <div class="estudo-topo-barra">
-        <span id="badge-ia-status" class="badge-ia-topo">✦ IA Gabaritei Ativa</span>
-        <button type="button" id="btn-fechar-conteudo-x" class="btn-fechar-x-estudo" onclick="fecharOverlayEstudo()" aria-label="Fechar conteúdo">✕</button>
-      </div>
-
-      <h2 id="estudo-cabecalho-titulo">Provas de Língua Portuguesa</h2>
-      <p id="estudo-cabecalho-sub" class="estudo-subtitulo">Modo: Provas - Ensino Fundamental I</p>
-
-      <!-- FILTRO DE TEMA ESPECÍFICO DENTRO DO CONTEÚDO -->
-      <div class="barra-filtro-tema">
-        <label for="filtro-tema-conteudo">Filtrar tema exato:</label>
-        <input type="text" id="filtro-tema-conteudo" placeholder="Digite o assunto exato..." onkeydown="if(event.key==='Enter'){aplicarFiltroTemaConteudo();}">
-        <button type="button" class="btn-filtrar-tema" onclick="aplicarFiltroTemaConteudo()">Filtrar</button>
-      </div>
-
-      <!-- TAMANHOS: PEQUENA / MÉDIA / GRANDE -->
-      <div id="barra-dificuldades" class="barra-dificuldades">
-        <button type="button" class="btn-dif ativo" data-dif="pequena" onclick="selecionarDificuldade('pequena', this)">Pequena</button>
-        <button type="button" class="btn-dif" data-dif="media" onclick="selecionarDificuldade('media', this)">Média</button>
-        <button type="button" class="btn-dif" data-dif="grande" onclick="selecionarDificuldade('grande', this)">Grande</button>
-      </div>
-
-      <div id="barra-banco-questoes" class="barra-banco-questoes">
-        <span id="contador-respondidas">Respondidas: 0/5</span>
-        <span id="contador-banco">Questões Sob Medida • Sem Repetição</span>
-      </div>
-
-      <div id="corpo-conteudo-estudo" class="corpo-conteudo-estudo"></div>
-
-      <!-- TUTOR IA INTERATIVO EM TODOS OS MODOS (PROVAS, PERGUNTAS, EXPLICAÇÕES E VÍDEOS) -->
-      <section id="box-tutor-ia-modo" class="box-tutor-ia-modo" aria-label="Assistente IA do tema">
-        <div class="tutor-ia-topo">
-          <div>
-            <h4>🤖 IA Gabaritei • Pergunte sobre este tema</h4>
-            <small id="tutor-ia-contexto">Tire dúvidas, peça exemplos práticos ou gere novas questões na hora.</small>
-          </div>
-          <button type="button" class="btn-gerar-mais-ia" onclick="gerarMaisConteudoComIA()">⚡ Gerar Mais com IA</button>
-        </div>
-
-        <div id="historico-tutor-ia" class="historico-tutor-ia">
-          <div class="msg-tutor-ia">
-            IA Gabaritei pronta para ajudar no tema atual com explicações diretas e sem repetição.
-          </div>
-        </div>
-
-        <div class="linha-pergunta-tutor">
-          <input type="text" id="input-pergunta-tutor" placeholder="Faça sua pergunta sobre o tema ou vídeo..." onkeydown="if(event.key==='Enter'){enviarPerguntaTutorIA();}">
-          <button type="button" class="btn-enviar-tutor" onclick="enviarPerguntaTutorIA()">Perguntar à IA</button>
-        </div>
-      </section>
-
-      <div id="rodape-acoes-estudo" class="rodape-acoes-estudo">
-        <button type="button" class="btn-reiniciar" onclick="reiniciarProgressoAtual()">↻ Reiniciar</button>
-        <button type="button" class="btn-salvar-progresso" onclick="salvarProgressoAtual()">💾 Salvar Progresso</button>
-      </div>
-      <div id="msg-progresso-salvo" class="msg-progresso-salvo" style="display: none;"></div>
-    </div>
-  </div>
-
-  <!-- PAINEL DE CONFIGURAÇÕES (ACESSÍVEL EM QUALQUER TELA) -->
-  <div id="overlay-configuracoes" class="overlay-escuro" style="display: none;">
-    <section id="box-configuracoes" class="config-panel">
-      <div class="config-topo">
-        <h2>⚙️ Configurações</h2>
-        <button type="button" class="btn-fechar-config" onclick="fecharConfiguracoes()">✕ Fechar</button>
-      </div>
-
-      <div id="msg-config" class="aviso-config" style="display: none;"></div>
-
-      <div class="config-bloco">
-        <h3>0. Conexão IA &amp; Pesquisa Online (Gemini API)</h3>
-        <p class="config-sub">Se inserir uma chave da Gemini API, a IA consulta respostas atualizadas online; sem chave, usa o motor inteligente local avançado.</p>
-        <label for="cfg-gemini-key">Chave Gemini API (opcional)</label>
-        <input type="password" id="cfg-gemini-key" placeholder="AIza...">
-        <button type="button" class="btn-config-acao" onclick="salvarChaveIA()">Salvar Conexão IA</button>
-      </div>
-
-      <div class="config-bloco">
-        <h3>1. Credenciais e Acesso</h3>
-        <p class="config-sub">E-mail principal atual: <strong id="config-email-atual">Nenhuma conta ativa</strong></p>
-
-        <label for="cfg-novo-email">Novo e-mail principal</label>
-        <input type="email" id="cfg-novo-email" placeholder="Novo e-mail">
-
-        <label for="cfg-confirmar-email">Confirmar novo e-mail</label>
-        <input type="email" id="cfg-confirmar-email" placeholder="Confirmar novo e-mail">
-
-        <label for="cfg-senha-atual-email">Senha atual</label>
-        <input type="password" id="cfg-senha-atual-email" placeholder="Digite sua senha atual">
-
-        <button type="button" class="btn-config-acao" onclick="alterarEmailPrincipal()">Salvar Novo E-mail</button>
-
-        <hr class="config-divisor">
-
-        <label for="cfg-senha-atual">Senha atual</label>
-        <input type="password" id="cfg-senha-atual" placeholder="Senha atual">
-
-        <label for="cfg-nova-senha">Nova senha</label>
-        <input type="password" id="cfg-nova-senha" placeholder="Nova senha" oninput="atualizarForcaSenha()">
-
-        <div class="forca-senha-wrap">
-          <div id="barra-forca-senha" class="barra-forca-senha"></div>
-        </div>
-        <span id="texto-forca-senha" class="texto-forca-senha">Força da senha: --</span>
-
-        <label for="cfg-confirmar-senha">Confirmar nova senha</label>
-        <input type="password" id="cfg-confirmar-senha" placeholder="Confirmar nova senha">
-
-        <button type="button" class="btn-config-acao" onclick="alterarSenhaConta()">Alterar Senha</button>
-
-        <hr class="config-divisor">
-
-        <p class="config-sub">Login Social (OAuth):</p>
-        <div class="linha-botoes-config">
-          <button type="button" id="btn-oauth-google" class="btn-config-secundario" onclick="alternarOAuth('google')">Google: Desvinculado</button>
-          <button type="button" id="btn-oauth-apple" class="btn-config-secundario" onclick="alternarOAuth('apple')">Apple: Desvinculado</button>
-        </div>
-      </div>
-
-      <div class="config-bloco">
-        <h3>2. Segurança da Conta</h3>
-
-        <label for="cfg-2fa-metodo">Autenticação em Dois Fatores (2FA)</label>
-        <select id="cfg-2fa-metodo" onchange="salvarSeguranca2FA()">
-          <option value="desativado">Desativado</option>
-          <option value="app">Aplicativo autenticador</option>
-          <option value="email">Código por e-mail</option>
-        </select>
-
-        <p class="config-sub" style="margin-top: 10px;">Sessões Ativas:</p>
-        <ul id="lista-sessoes-ativas" class="lista-sessoes"></ul>
-
-        <button type="button" class="btn-config-secundario" onclick="sairOutrosDispositivos()">Sair de todos os outros dispositivos</button>
-      </div>
-
-      <div class="config-bloco">
-        <h3>3. Dados do Perfil de Estudo</h3>
-
-        <label for="cfg-nome-exibicao">Nome de exibição</label>
-        <input type="text" id="cfg-nome-exibicao" placeholder="Seu nome de exibição">
-
-        <label for="cfg-arroba">Nome de usuário (@usuario)</label>
-        <input type="text" id="cfg-arroba" placeholder="@usuario">
-
-        <label for="cfg-avatar-url">Foto de avatar (URL)</label>
-        <input type="text" id="cfg-avatar-url" placeholder="./avatar.png ou URL">
-
-        <label for="cfg-foco-estudo">Objetivo ou Nível</label>
-        <select id="cfg-foco-estudo">
-          <option value="ENEM">ENEM</option>
-          <option value="Concursos">Concursos</option>
-          <option value="Programação">Programação</option>
-          <option value="Idiomas">Idiomas</option>
-        </select>
-
-        <button type="button" class="btn-config-acao" onclick="salvarPerfilEstudo()">Salvar Perfil</button>
-      </div>
-
-      <div class="config-bloco">
-        <h3>4. Privacidade e Gerenciamento da Conta</h3>
-
-        <label class="toggle-linha">
-          <input type="checkbox" id="cfg-notif-login" onchange="salvarNotificacoes()">
-          <span>Avisos de novo login por e-mail</span>
-        </label>
-
-        <label class="toggle-linha">
-          <input type="checkbox" id="cfg-notif-estudo" onchange="salvarNotificacoes()">
-          <span>Lembretes de estudo por e-mail</span>
-        </label>
-
-        <div class="zona-perigo">
-          <h4>Zona de Perigo</h4>
-          <button type="button" class="btn-config-secundario" onclick="exportarDadosLGPD()">Exportar dados (LGPD)</button>
-
-          <div class="exclusao-dupla">
-            <label for="cfg-confirmar-exclusao">Digite <strong>EXCLUIR</strong> para confirmar:</label>
-            <input type="text" id="cfg-confirmar-exclusao" placeholder="Digite EXCLUIR">
-            <button type="button" class="btn-perigo" onclick="excluirContaDefinitivamente()">Excluir conta</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- SECÇÃO INFERIOR: INFORMAÇÕES DO APP & GUIA COMPLETO -->
-  <section id="secao-guia-app" class="secao-guia">
-    <div class="guia-container">
-      <h2>🚀 Informações do App &amp; Guia Completo</h2>
-      <p class="sub-guia">Tudo o que você precisa saber sobre a plataforma Gabaritei</p>
-
-      <div class="grid-guia">
-        <div class="card-guia">
-          <h4>💡 O que é o Gabaritei?</h4>
-          <p>O ecossistema definitivo de estudos e gamificação desenvolvido pela FichTeck. Projetado para otimizar sua rotina com cronogramas inteligentes, resumos e simulados.</p>
-        </div>
-
-        <div class="card-guia">
-          <h4>🔒 Segurança e Privacidade Total</h4>
-          <p>Seus dados e credenciais são armazenados localmente no seu dispositivo utilizando criptografia via LocalStorage.</p>
-        </div>
-
-        <div class="card-guia">
-          <h4>🧠 Metodologias de Aprendizado</h4>
-          <ul class="lista-metodologias">
-            <li><strong>Repetição Espaçada:</strong> Revisões nos momentos certos.</li>
-            <li><strong>Técnica Pomodoro:</strong> Blocos de estudo com foco máximo.</li>
-            <li><strong>Estudo Ativo:</strong> Simulação prática de provas.</li>
-          </ul>
-        </div>
-
-        <div class="card-guia">
-          <h4>🤖 IA Auxiliadora Gabaritei</h4>
-          <p>Nossa IA integrada responde às suas dúvidas, gera questões inéditas e monta videoaulas internas filtradas pelo tema que você escolher.</p>
-        </div>
-
-        <div class="card-guia">
-          <h4>🏆 Gamificação e Conquistas</h4>
-          <p>Acompanhe suas ofensivas diárias (streaks), ganhe pontos e desbloqueie insígnias conforme avança nas matérias.</p>
-        </div>
-
-        <div class="card-guia">
-          <h4>🔗 Links Rápidos e Termos</h4>
-          <div class="lista-links-rapidos">
-            <button type="button" onclick="abrirInfoGuia('Termos de Serviço', 'O uso da plataforma Gabaritei destina-se exclusivamente a fins educacionais e organização pessoal de estudos.')">📄 Termos de Serviço</button>
-            <button type="button" onclick="abrirInfoGuia('Política de Privacidade', 'Todos os seus dados de conta ficam salvos apenas no navegador do seu dispositivo (LocalStorage).')">🛡️ Política de Privacidade</button>
-            <button type="button" onclick="abrirInfoGuia('Manual do Estudante', '1. Acesse sua conta. 2. Escolha o seu nível de ensino e disciplina. 3. Pratique com Provas, Explicações, Perguntas e Vídeos internos com a IA.')">📖 Manual do Estudante</button>
-            <button type="button" onclick="abrirInfoGuia('Código de Conduta', 'Mantenha a disciplina nos estudos, respeite os prazos das suas revisões e utilize os simulados.')">🤝 Código de Conduta</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="caixa-info-guia" class="caixa-info-guia" style="display: none;">
-        <div class="topo-info-guia">
-          <strong id="titulo-info-guia"></strong>
-          <button type="button" onclick="fecharInfoGuia()">Fechar</button>
-        </div>
-        <p id="texto-info-guia"></p>
-      </div>
-
-      <footer class="rodape-fichteck">
-        © 2026 FichTeck. Todos os direitos reservados. Gabaritei é uma marca registrada.
+        <p class="app-footer-disclaimer">
+          Aviso: Explicações, vídeos, lições e provas são gerados com apoio de Inteligência Artificial conectada à internet em tempo real. Sempre confira as fontes citadas. © 2026 EstudaIA.
+        </p>
       </footer>
-    </div>
-  </section>
+    </main>
+  </div>
 
-  <script src="./script.js?v=4"></script>
+  <!-- MODAL PARA ADICIONAR MATÉRIA / CURSO COM IA -->
+  <div class="modal-overlay" id="ia-modal">
+    <div class="modal-box">
+      <h3>✨ Criar Matéria ou Curso com IA</h3>
+      <p>Digite qualquer matéria, curso ou tema que não está na lista. Nossa IA buscará fontes reais na internet para montar explicações, vídeos, lições e provas.</p>
+      <input type="text" id="new-subject-input" placeholder="Ex: Educação Financeira, Python, Astronomia, Redação ENEM...">
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="fecharModalIA()">Cancelar</button>
+        <button class="btn-confirm" onclick="criarMateriaComIA()">🌐 Pesquisar e Criar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
