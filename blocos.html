@@ -1,1 +1,201 @@
-blocos.html
+<style>
+  .blocos-wrapper {
+    padding: 32px;
+    color: #f8fafc;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .blocos-header {
+    margin-bottom: 24px;
+  }
+
+  .blocos-header h2 {
+    font-size: 22px;
+    margin-bottom: 4px;
+    color: #f8fafc;
+  }
+
+  .blocos-header p {
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .grade-blocos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+  }
+
+  .bloco-card {
+    background-color: #131b2e;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    height: 115px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .bloco-card:hover {
+    background-color: #19233b;
+    border-color: #2563eb;
+    transform: translateY(-2px);
+  }
+
+  .bloco-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #60a5fa;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .bloco-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f8fafc;
+    margin: 0;
+  }
+
+  /* Estilo exclusivo do bloco de adicionar */
+  .bloco-card.bloco-adicionar {
+    border: 1px dashed #334155;
+    background-color: transparent;
+  }
+
+  .bloco-card.bloco-adicionar:hover {
+    border-color: #2563eb;
+    background-color: rgba(37, 99, 235, 0.08);
+  }
+
+  .bloco-card.bloco-adicionar .icone-mais {
+    font-size: 26px;
+    color: #2563eb;
+    line-height: 1;
+    margin-bottom: 6px;
+    font-weight: bold;
+  }
+</style>
+
+<section class="blocos-wrapper">
+  <div class="blocos-header">
+    <h2>Selecione um Bloco</h2>
+    <p>Escolha uma etapa ou adicione um novo bloco personalizado</p>
+  </div>
+
+  <div class="grade-blocos" id="grade-blocos">
+    <!-- Ensino Fundamental I -->
+    <div class="bloco-card" data-nivel="Fundamental I" data-nome="1º Ano" onclick="selecionarBloco(this)">
+      <span class="bloco-tag">Fundamental I</span>
+      <h3>1º Ano</h3>
+    </div>
+
+    <div class="bloco-card" data-nivel="Fundamental I" data-nome="2º Ano" onclick="selecionarBloco(this)">
+      <span class="bloco-tag">Fundamental I</span>
+      <h3>2º Ano</h3>
+    </div>
+
+    <div class="bloco-card" data-nivel="Fundamental I" data-nome="3º Ano" onclick="selecionarBloco(this)">
+      <span class="bloco-tag">Fundamental I</span>
+      <h3>3º Ano</h3>
+    </div>
+
+    <div class="bloco-card" data-nivel="Fundamental I" data-nome="4º Ano" onclick="selecionarBloco(this)">
+      <span class="bloco-tag">Fundamental I</span>
+      <h3>4º Ano</h3>
+    </div>
+
+    <div class="bloco-card" data-nivel="Fundamental I" data-nome="5º Ano" onclick="selecionarBloco(this)">
+      <span class="bloco-tag">Fundamental I</span>
+      <h3>5º Ano</h3>
+    </div>
+
+    <!-- Ensino Fundamental II -->
+    <div class="bloco-card" data-nivel="Fundamental II" data-nome="6º Ano" onclick="selecionarBloco(this)">
+      <span class="bloco-tag">Fundamental II</span>
+      <h3>6º Ano</h3>
+    </div>
+
+    <div class="bloco-card" data-nivel="Fundamental II" data-nome="7º Ano" onclick="selecionarBloco(this)">
+      <span class="bloco-tag">Fundamental II</span>
+      <h3>7º Ano</h3>
+    </div>
+
+    <div class="bloco-card" data-nivel="Fundamental II" data-nome="8º Ano" onclick="selecionarBloco(this)">
+      <span class="bloco-tag">Fundamental II</span>
+      <h3>8º Ano</h3>
+    </div>
+
+    <div class="bloco-card" data-nivel="Fundamental II" data-nome="9º Ano" onclick="selecionarBloco(this)">
+      <span class="bloco-tag">Fundamental II</span>
+      <h3>9º Ano</h3>
+    </div>
+
+    <!-- Ensino Médio -->
+    <div class="bloco-card" data-nivel="Ensino Médio" data-nome="1º Ano" onclick="selecionarBloco(this)">
+      <span class="bloco-tag">Ensino Médio</span>
+      <h3>1º Ano</h3>
+    </div>
+
+    <div class="bloco-card" data-nivel="Ensino Médio" data-nome="2º Ano" onclick="selecionarBloco(this)">
+      <span class="bloco-tag">Ensino Médio</span>
+      <h3>2º Ano</h3>
+    </div>
+
+    <div class="bloco-card" data-nivel="Ensino Médio" data-nome="3º Ano" onclick="selecionarBloco(this)">
+      <span class="bloco-tag">Ensino Médio</span>
+      <h3>3º Ano</h3>
+    </div>
+
+    <!-- Ensino Superior -->
+    <div class="bloco-card" data-nivel="Graduação" data-nome="Ensino Superior" onclick="selecionarBloco(this)">
+      <span class="bloco-tag">Graduação</span>
+      <h3>Ensino Superior</h3>
+    </div>
+
+    <!-- Bloco de Adicionar -->
+    <div class="bloco-card bloco-adicionar" id="btn-adicionar-bloco" onclick="criarNovoBloco()">
+      <span class="icone-mais">+</span>
+      <h3>Adicionar</h3>
+    </div>
+  </div>
+</section>
+
+<script>
+  function selecionarBloco(elemento) {
+    const nivel = elemento.getAttribute('data-nivel');
+    const nome = elemento.getAttribute('data-nome');
+    // Dispara um evento personalizado para o restante do sistema capturar
+    document.dispatchEvent(new CustomEvent('blocoSelecionado', {
+      detail: { nivel, nome }
+    }));
+  }
+
+  function criarNovoBloco() {
+    const titulo = prompt('Digite o nome do novo bloco:');
+    if (!titulo || titulo.trim() === '') return;
+
+    const categoria = prompt('Digite a etiqueta/categoria (ex: Curso, Loja, Matéria):') || 'Personalizado';
+    const grade = document.getElementById('grade-blocos');
+    const btnAdicionar = document.getElementById('btn-adicionar-bloco');
+
+    const novoCard = document.createElement('div');
+    novoCard.className = 'bloco-card';
+    novoCard.setAttribute('data-nivel', categoria.trim());
+    novoCard.setAttribute('data-nome', titulo.trim());
+    novoCard.onclick = function() { selecionarBloco(this); };
+
+    novoCard.innerHTML = `
+      <span class="bloco-tag">${categoria.trim()}</span>
+      <h3>${titulo.trim()}</h3>
+    `;
+
+    grade.insertBefore(novoCard, btnAdicionar);
+  }
+</script>
